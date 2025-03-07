@@ -1,0 +1,20 @@
+.ellipsis-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px; /* 限制文本最大宽度，根据需要调整 */
+}
+
+.ellipsis-text-2 {
+  max-width: 450px; /* 限制文本最大宽度，根据需要调整 */
+}
+
+:global {
+  .spin-container-index {
+    .ant-spin-nested-loading {
+      .ant-spin-blur {
+        height: 300px;
+      }
+    }
+  }
+}

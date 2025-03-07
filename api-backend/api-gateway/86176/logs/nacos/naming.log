@@ -1,0 +1,852 @@
+2024-09-28 16:05:22.767 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:05:22.769 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:05:22.773 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:05:23.327 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:05:24.488 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:24.548 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:05:24.560 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:05:24.578 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:24.592 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:05:24.592 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:05:24.606 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:24.606 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:24.857 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:05:24.858 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:05:24.858 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:05:25.175 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:05:25.481 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:05:26.750 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:26.775 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:05:26.776 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:05:26.785 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:05:26.986 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:05:26.987 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:05:27.314 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:05:27.315 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:05:27.315 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:05:27.315 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:05:27.315 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:05:27.315 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:05:27.316 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:05:27.317 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:05:27.317 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:05:27.317 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:05:27.317 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:05:27.317 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:05:27.317 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:05:27.317 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:05:27.318 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:05:27.329 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@3de7c3cb[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:05:27.333 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:06:33.789 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:06:33.790 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:06:33.791 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:06:34.128 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:06:34.765 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:34.837 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:06:34.844 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:06:34.852 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:34.859 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:06:34.860 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:06:34.873 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:34.873 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:35.033 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:06:35.033 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:06:35.033 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:06:35.311 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:06:35.608 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:06:36.428 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:36.448 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1 -> []
+2024-09-28 16:06:36.448 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1 -> []
+2024-09-28 16:06:36.458 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:06:36.640 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:06:36.644 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:06:36.976 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:06:36.977 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:06:36.977 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:06:36.977 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:06:36.977 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:06:36.978 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:06:36.978 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:06:36.978 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:06:36.978 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:06:36.978 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:06:36.979 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:06:36.979 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:06:36.979 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:06:36.979 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:06:36.979 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:06:36.995 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@3caeb8d4[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:06:36.998 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:16:56.516 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:16:56.517 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:16:56.518 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:16:56.894 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:16:57.606 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:57.651 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:16:57.665 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:16:57.674 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:57.689 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:16:57.689 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:16:57.702 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:57.703 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:57.856 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:16:57.857 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:16:57.857 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:16:58.108 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:16:58.421 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:16:59.335 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:59.355 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:16:59.356 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:16:59.367 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:16:59.519 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:16:59.519 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:16:59.842 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:16:59.842 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:16:59.843 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:16:59.843 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:16:59.843 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:16:59.843 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:16:59.843 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:16:59.859 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@11a6db9f[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:16:59.861 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:19:23.478 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:19:23.480 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:19:23.481 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:19:24.734 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:19:25.816 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:25.879 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:19:25.894 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:19:25.930 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:26.224 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:19:26.225 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:19:26.239 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:26.239 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:26.643 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:19:26.644 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:19:26.644 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:19:27.254 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:19:28.263 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:19:29.583 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:29.757 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:19:29.758 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:19:29.765 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:19:29.982 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:19:29.982 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:19:30.318 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:19:30.319 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:19:30.319 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:19:30.319 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:19:30.319 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:19:30.319 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:19:30.320 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:19:30.320 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:19:30.320 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:19:30.321 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:19:30.321 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:19:30.322 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:19:30.323 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:19:30.323 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:19:30.323 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:19:30.351 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@7eb0b50f[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2024-09-28 16:19:30.353 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:21:10.358 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:21:10.359 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:21:10.359 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:21:10.936 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:21:11.430 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:11.462 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:21:11.473 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:21:11.482 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:11.501 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:21:11.501 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:21:11.515 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:11.516 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:11.686 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:21:11.686 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:21:11.686 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:21:12.065 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:21:12.561 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:21:13.675 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:13.689 INFO [com.alibaba.nacos.client.naming.grpc.redo.0:c.a.n.c.naming] Redo subscriber operation REGISTER for DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1#
+2024-09-28 16:21:13.766 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1 -> []
+2024-09-28 16:21:13.767 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1 -> []
+2024-09-28 16:21:13.776 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:21:14.182 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:21:14.183 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:21:14.535 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:21:14.535 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:21:14.535 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:21:14.535 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:21:14.535 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:21:14.536 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:21:14.536 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:21:14.536 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:21:14.536 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:21:14.536 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:21:14.537 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:21:14.537 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:21:14.537 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:21:14.537 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:21:14.537 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:21:14.547 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@2e263ed7[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:21:14.547 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:25:20.167 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:25:20.168 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:25:20.169 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:25:20.676 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:25:21.485 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:21.553 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:25:21.576 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService:: -> []
+2024-09-28 16:25:21.586 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:21.619 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:25:21.620 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.api.apigateway.project.provider.DemoService -> []
+2024-09-28 16:25:21.659 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:21.662 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.api.apigateway.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:21.875 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:25:21.875 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:25:21.875 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:25:22.232 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:25:22.604 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.api.apigateway.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:25:25.893 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:25.911 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:25:25.913 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:25:25.920 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:25:26.269 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:25:26.278 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:25:26.819 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:25:26.820 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:25:26.820 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:25:26.820 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:25:26.820 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:25:26.820 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:25:26.820 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:25:26.821 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:25:26.824 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:25:26.825 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:25:26.825 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:25:26.825 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:25:26.825 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:25:26.825 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:25:26.825 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:25:26.884 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@47cf476c[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2024-09-28 16:25:26.888 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:31:30.963 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:31:31.152 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:31:31.154 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:31:32.318 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:31:32.925 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:32.957 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:31:32.965 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:31:32.974 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:32.988 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:31:32.988 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:31:33.002 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:33.003 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:33.185 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:31:33.185 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:31:33.185 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:31:33.427 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:31:33.888 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:31:35.050 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:35.073 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:31:35.073 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:31:35.081 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:31:35.278 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:31:35.279 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:31:35.634 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:31:35.634 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:31:35.635 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:31:35.636 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:31:35.637 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:31:35.637 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:31:35.638 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:31:35.639 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:31:35.639 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:31:35.640 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:31:35.640 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:31:35.641 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:31:35.641 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:31:35.641 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:31:35.641 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:31:35.654 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@4cb8f9d9[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:31:35.655 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:31:35.662 WARN [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection disconnect, mark to redo
+2024-09-28 16:31:35.670 WARN [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] mark to redo completed
+2024-09-28 16:33:17.375 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:33:17.379 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:33:17.381 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:33:17.794 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:33:18.165 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:18.194 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:33:18.206 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:33:18.213 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:18.229 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:33:18.230 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:33:18.242 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:18.243 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:18.448 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:33:18.448 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:33:18.449 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:33:18.701 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:33:19.034 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:33:20.469 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:20.524 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:33:20.524 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:33:20.533 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:33:21.215 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:33:21.215 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:33:21.568 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:33:21.568 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:33:21.568 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:33:21.568 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:33:21.568 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:33:21.569 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:33:21.569 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:33:21.569 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:33:21.569 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:33:21.569 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:33:21.625 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@25f5ae8c[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2024-09-28 16:33:21.627 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:36:01.827 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:36:01.829 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:36:01.831 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:36:02.205 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:36:02.515 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:36:02.541 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:36:02.548 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:36:02.556 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:36:02.564 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:36:02.565 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:36:02.575 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:36:02.575 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:36:02.714 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:36:02.714 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:36:02.714 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:36:03.372 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:36:04.304 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:36:04.316 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:36:04.317 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:36:04.323 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:07.829 INFO [DubboShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:37:07.834 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:37:07.847 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:37:07.847 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:37:07.847 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:37:07.848 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:37:07.848 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:37:07.848 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:37:07.849 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:37:07.849 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:37:07.849 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:37:07.849 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:37:07.849 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:37:07.857 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@51a984c1[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 21]
+2024-09-28 16:37:07.859 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:37:45.012 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:37:45.013 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:37:45.014 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:37:45.287 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:37:45.567 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:45.592 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:37:45.604 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:37:45.613 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:45.634 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:37:45.634 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:37:45.645 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:45.645 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:45.752 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:37:45.753 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:37:45.753 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:37:45.952 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:37:46.923 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:37:46.931 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:37:46.932 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:37:46.939 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:38:25.451 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:38:25.451 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:38:25.451 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:38:25.452 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:38:25.452 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:38:25.453 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:38:25.453 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:38:25.453 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:38:25.453 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:38:25.453 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:38:25.453 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:38:25.453 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:38:25.453 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:38:25.461 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@1243844a[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 13]
+2024-09-28 16:38:25.462 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:39:11.237 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:39:11.238 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:39:11.240 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:39:11.543 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:39:11.891 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:11.913 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:39:11.919 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:39:11.925 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:11.932 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:39:11.933 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:39:11.943 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:11.944 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:12.057 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:39:12.058 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:39:12.058 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:39:12.262 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:39:13.034 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:13.040 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:39:13.040 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:39:13.048 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:29.287 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:39:29.288 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:39:29.289 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:39:29.291 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:39:29.291 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:39:29.291 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:39:29.291 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:39:29.291 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:39:29.301 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@5816163b[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 5]
+2024-09-28 16:39:29.302 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:39:59.168 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:39:59.169 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:39:59.170 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:39:59.464 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:39:59.755 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:59.774 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:39:59.781 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:39:59.789 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:59.797 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:39:59.798 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:39:59.808 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:59.808 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:39:59.925 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:39:59.925 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:39:59.925 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:40:00.141 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:40:01.113 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:40:01.119 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:40:01.120 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 16:40:01.127 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:40:03.117 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:40:03.120 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:40:03.121 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:40:03.446 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:40:03.447 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:40:03.447 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:40:03.447 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:40:03.447 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:40:03.447 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:40:03.457 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@76459f09[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2024-09-28 16:40:03.458 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:42:52.431 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:42:52.435 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:42:52.436 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:42:52.809 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:42:53.158 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:53.192 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:42:53.203 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:42:53.213 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:53.233 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:42:53.235 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:42:53.250 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:53.251 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:53.388 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:42:53.388 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:42:53.388 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:42:53.617 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:42:53.893 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:42:54.354 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:54.359 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 16:42:54.360 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 16:42:54.368 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:42:54.435 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:42:54.435 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:42:54.757 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:42:54.758 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:42:54.758 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:42:54.758 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:42:54.758 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:42:54.758 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:42:54.767 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@7a1b1300[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:42:54.768 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 16:45:27.978 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:45:27.980 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:45:27.982 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:45:28.241 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:45:28.572 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:28.594 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:45:28.601 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 16:45:28.608 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:28.615 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:45:28.616 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 16:45:28.625 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:28.626 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:28.726 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 16:45:28.726 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 16:45:28.726 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 16:45:28.926 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 16:45:29.152 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 16:45:29.955 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:30.008 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 16:45:30.010 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 16:45:30.020 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 16:45:30.283 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 16:45:30.285 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 16:45:30.618 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 16:45:30.619 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 16:45:30.621 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 16:45:30.622 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 16:45:30.637 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 16:45:30.639 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 16:45:30.641 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:45:30.642 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:45:30.644 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 16:45:30.647 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 16:45:30.648 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 16:45:30.651 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 16:45:30.652 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 16:45:30.652 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 16:45:30.652 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 16:45:30.682 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@296a3b91[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 16:45:30.685 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:02:57.638 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:02:57.640 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:02:57.640 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:02:58.000 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:02:58.186 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:02:58.186 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:02:58.186 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:02:58.790 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:02:58.814 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:02:59.125 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:02:59.134 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:02:59.146 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:03:41.427 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 17:03:41.428 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 17:03:41.429 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 17:03:41.429 WARN [SpringApplicationShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:03:41.430 WARN [SpringApplicationShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:03:41.430 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 17:03:41.430 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 17:03:41.431 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 17:03:41.431 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 17:03:41.431 WARN [SpringApplicationShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:03:41.431 WARN [SpringApplicationShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:03:41.431 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 17:03:41.441 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@4cc2f293[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 14]
+2024-09-28 17:03:41.442 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:05:00.573 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:05:00.574 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:05:00.575 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:05:00.840 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:05:01.154 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:01.171 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:05:01.176 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:05:01.184 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:01.191 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:05:01.192 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:05:01.203 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:01.203 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:01.280 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:05:01.280 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:05:01.280 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:05:01.456 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:05:01.687 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 17:05:02.232 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:02.241 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 17:05:02.242 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer -> []
+2024-09-28 17:05:02.251 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:05:02.403 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 17:05:02.403 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 17:05:02.721 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 17:05:02.722 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 17:05:02.722 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 17:05:02.722 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 17:05:02.722 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 17:05:02.723 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 17:05:02.723 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:05:02.724 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:05:02.724 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 17:05:02.724 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 17:05:02.724 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 17:05:02.724 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 17:05:02.724 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:05:02.724 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:05:02.724 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 17:05:02.739 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@3bf5dfa[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 17:05:02.741 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:06:50.059 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:06:50.060 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:06:50.060 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:06:50.464 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:06:50.739 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:50.786 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:06:50.792 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:06:50.799 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:50.805 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:06:50.806 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:06:50.816 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:50.816 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:50.892 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:06:50.893 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:06:50.893 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:06:51.098 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:06:51.358 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 17:06:52.045 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:52.055 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:06:52.055 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:06:52.064 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:06:52.251 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 17:06:52.252 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 17:06:52.580 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 17:06:52.581 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 17:06:52.581 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 17:06:52.581 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 17:06:52.581 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 17:06:52.581 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 17:06:52.581 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:06:52.582 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:06:52.582 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 17:06:52.582 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 17:06:52.582 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 17:06:52.582 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 17:06:52.582 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:06:52.582 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:06:52.582 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 17:06:52.595 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@610e9c99[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 17:06:52.599 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:10:03.658 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:10:03.659 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:10:03.660 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:10:03.966 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:10:04.267 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:04.311 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:10:04.320 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService:: -> []
+2024-09-28 17:10:04.329 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:04.346 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:10:04.347 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.DemoService -> []
+2024-09-28 17:10:04.358 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:04.358 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:04.464 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:10:04.465 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:10:04.465 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:10:04.673 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:10:04.931 INFO [restartedMain:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 17:10:05.720 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:05.882 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:10:05.883 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:10:05.890 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:10:06.179 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 17:10:06.180 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 17:10:06.521 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 17:10:06.522 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 17:10:06.523 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 17:10:06.523 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 17:10:06.524 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 17:10:06.524 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 17:10:06.525 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:10:06.525 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:10:06.526 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 17:10:06.526 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 17:10:06.526 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 17:10:06.526 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 17:10:06.526 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:10:06.526 WARN [restartedMain:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:10:06.526 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 17:10:06.552 INFO [restartedMain:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@14132682[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 0]
+2024-09-28 17:10:06.555 INFO [restartedMain:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:11:08.560 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:11:08.562 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:11:08.562 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:11:08.775 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:11:09.077 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:09.107 INFO [restartedMain:c.a.n.c.naming] init new ips(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"31620","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727513992323"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2024-09-28 17:11:09.111 INFO [restartedMain:c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"31620","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727513992323"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2024-09-28 17:11:09.115 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:09.124 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 17:11:09.125 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 17:11:09.463 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:09.464 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:09.552 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 17:11:09.552 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 17:11:09.552 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 17:11:09.742 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 17:11:09.974 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:09.985 INFO [restartedMain:c.a.n.c.naming] init new ips(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727513992323"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2024-09-28 17:11:09.986 INFO [restartedMain:c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727513992323"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2024-09-28 17:11:11.386 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:11.874 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:11:11.905 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:11:11.906 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 17:11:11.912 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 17:16:14.205 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 17:16:14.207 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 17:16:14.208 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 17:16:14.209 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 17:16:14.210 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 17:16:14.210 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 17:16:14.210 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 17:16:14.545 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 17:16:14.546 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:16:14.546 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 17:16:14.546 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 17:16:14.546 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 17:16:14.546 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 17:16:14.558 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@fd1ce5a[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 101]
+2024-09-28 17:16:14.560 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 17:16:16.115 INFO [nacos-grpc-client-executor-localhost-85:c.a.n.c.naming] removed ips(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"31620","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727513992323"},"instanceHeartBeatInterval":5000,"instanceHeartBeatTimeOut":15000,"ipDeleteTimeout":30000}]
+2024-09-28 17:16:16.117 INFO [nacos-grpc-client-executor-localhost-85:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> []
+2024-09-28 18:42:54.669 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 18:42:54.671 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 18:42:54.671 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 18:42:54.969 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 18:42:55.201 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:55.231 INFO [restartedMain:c.a.n.c.naming] init new ips(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"22836","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 18:42:55.235 INFO [restartedMain:c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"22836","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 18:42:55.239 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:55.248 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 18:42:55.248 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 18:42:55.702 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:55.703 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:55.871 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 18:42:55.871 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 18:42:55.871 INFO [restartedMain:c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 18:42:56.066 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 18:42:56.928 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:56.946 INFO [restartedMain:c.a.n.c.naming] modified ips(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 18:42:56.948 INFO [restartedMain:c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 18:42:57.420 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 18:42:57.440 INFO [restartedMain:c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 18:42:57.441 INFO [restartedMain:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 18:42:57.449 INFO [restartedMain:c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:16:51.970 INFO [nacos-grpc-client-executor-localhost-1241:c.a.n.c.naming] removed ips(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"22836","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 20:16:51.970 INFO [nacos-grpc-client-executor-localhost-1125:c.a.n.c.naming] removed ips(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727520042053"},"ipDeleteTimeout":30000,"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000}]
+2024-09-28 20:16:51.970 INFO [nacos-grpc-client-executor-localhost-1241:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> []
+2024-09-28 20:16:51.970 INFO [nacos-grpc-client-executor-localhost-1125:c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> []
+2024-09-28 20:16:55.612 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 20:16:55.612 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 20:16:55.614 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 20:16:55.614 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 20:16:55.614 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 20:16:55.614 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 20:16:55.621 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 20:16:56.019 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 20:16:56.020 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 20:16:56.020 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 20:16:56.020 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 20:16:56.021 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 20:16:56.021 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 20:16:56.021 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 20:16:56.021 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 20:16:56.021 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 20:16:56.021 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 20:16:56.021 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 20:16:56.044 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@6941e68f[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1874]
+2024-09-28 20:16:56.051 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop
+2024-09-28 20:22:21.339 INFO [main :c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 20:22:21.345 INFO [main :c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 20:22:21.346 INFO [main :c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 20:22:22.180 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 20:22:23.488 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:23.572 INFO [main :c.a.n.c.naming] init new ips(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"31176","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727525952791"},"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000,"ipDeleteTimeout":30000}]
+2024-09-28 20:22:23.589 INFO [main :c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService:: -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService::","metadata":{"side":"provider","release":"3.0.9","methods":"sayHello,sayHelloAsync,sayHello2","deprecated":"false","dubbo":"2.0.2","pid":"31176","interface":"com.yupi.project.provider.DemoService","service-name-mapping":"true","generic":"false","path":"com.yupi.project.provider.DemoService","protocol":"dubbo","application":"dubbo-springboot-demo-provider","background":"false","dynamic":"true","category":"providers","anyhost":"true","timestamp":"1727525952791"},"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000,"ipDeleteTimeout":30000}]
+2024-09-28 20:22:23.594 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:23.642 INFO [main :c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 20:22:23.644 INFO [main :c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:com.yupi.project.provider.DemoService -> []
+2024-09-28 20:22:24.945 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService::, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:24.945 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:com.yupi.project.provider.DemoService, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:25.216 INFO [main :c.a.n.c.naming] initializer namespace from System Property : null
+2024-09-28 20:22:25.217 INFO [main :c.a.n.c.naming] initializer namespace from System Environment :null
+2024-09-28 20:22:25.217 INFO [main :c.a.n.c.naming] initializer namespace from System Property :null
+2024-09-28 20:22:25.515 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.naming] Grpc connection connect
+2024-09-28 20:22:25.595 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:25.611 INFO [main :c.a.n.c.naming] init new ips(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727525952791"},"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000,"ipDeleteTimeout":30000}]
+2024-09-28 20:22:25.613 INFO [main :c.a.n.c.naming] current ips:(1) service: DEFAULT_GROUP@@dubbo-springboot-demo-provider -> [{"ip":"192.168.150.1","port":20880,"weight":1.0,"healthy":true,"enabled":true,"ephemeral":true,"clusterName":"DEFAULT","serviceName":"DEFAULT_GROUP@@dubbo-springboot-demo-provider","metadata":{"dubbo.metadata-service.url-params":"{\"connections\":\"1\",\"version\":\"1.0.0\",\"dubbo\":\"2.0.2\",\"release\":\"3.0.9\",\"side\":\"provider\",\"port\":\"20880\",\"protocol\":\"dubbo\"}","dubbo.endpoints":"[{\"port\":20880,\"protocol\":\"dubbo\"}]","dubbo.metadata.revision":"13be99901644da8835350d8ea4d32734","dubbo.metadata.storage-type":"local","timestamp":"1727525952791"},"instanceHeartBeatTimeOut":15000,"instanceHeartBeatInterval":5000,"ipDeleteTimeout":30000}]
+2024-09-28 20:22:25.771 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:26.914 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:26.921 INFO [main :c.a.n.c.naming] init new ips(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 20:22:26.923 INFO [main :c.a.n.c.naming] current ips:(0) service: DEFAULT_GROUP@@providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider -> []
+2024-09-28 20:22:26.934 INFO [main :c.a.n.c.naming] [SUBSCRIBE-SERVICE] service:providers:org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider, group:DEFAULT_GROUP, clusters: 
+2024-09-28 20:22:53.098 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown begin
+2024-09-28 20:22:53.099 INFO [SpringApplicationShutdownHook:c.a.n.c.naming] [DEREGISTER-SERVICE] public deregistering service consumers:com.yupi.project.provider.DemoService:: with instance: Instance{instanceId='null', ip='192.168.150.1', port=0, weight=1.0, healthy=true, enabled=true, ephemeral=true, clusterName='DEFAULT', serviceName='null', metadata={}}
+2024-09-28 20:22:53.099 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown begin
+2024-09-28 20:22:53.101 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.backups.FailoverReactor do shutdown stop
+2024-09-28 20:22:53.101 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.cache.ServiceInfoHolder do shutdown stop
+2024-09-28 20:22:53.101 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown begin
+2024-09-28 20:22:53.101 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown begin
+2024-09-28 20:22:53.498 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServiceInfoUpdateService do shutdown stop
+2024-09-28 20:22:53.498 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown begin
+2024-09-28 20:22:53.498 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 20:22:53.499 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 20:22:53.499 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.core.ServerListManager do shutdown stop
+2024-09-28 20:22:53.499 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown begin
+2024-09-28 20:22:53.499 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown begin
+2024-09-28 20:22:53.499 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.beat.BeatReactor do shutdown stop
+2024-09-28 20:22:53.499 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Start destroying NacosRestTemplate
+2024-09-28 20:22:53.499 WARN [DubboShutdownHook:c.a.n.c.naming] [NamingHttpClientManager] Destruction of the end
+2024-09-28 20:22:53.499 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.http.NamingHttpClientProxy do shutdown stop
+2024-09-28 20:22:53.501 INFO [DubboShutdownHook:c.a.n.c.naming] Shutdown grpc redo service executor java.util.concurrent.ScheduledThreadPoolExecutor@7f21f683[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 9]
+2024-09-28 20:22:53.510 INFO [DubboShutdownHook:c.a.n.c.naming] com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate do shutdown stop

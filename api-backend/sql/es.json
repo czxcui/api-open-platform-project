@@ -1,0 +1,78 @@
+PUT /interface_info_index
+{
+    "mappings": {
+        "properties": {
+            "id": {
+                "type": "long"
+            },
+            "name": {
+                "type": "text",
+                "analyzer": "ik_max_word",
+                "search_analyzer": "ik_smart",
+                "fields": {
+                    "keyword": {
+                        "type": "keyword",
+                        "ignore_above": 256
+                    }
+                }
+            },
+            "description": {
+                "type": "text",
+                "analyzer": "ik_max_word",
+                "search_analyzer": "ik_smart",
+                "fields": {
+                    "keyword": {
+                        "type": "keyword",
+                        "ignore_above": 256
+                    }
+                }
+            },
+            "url": {
+                "type": "keyword"
+            },
+            "requestHeader": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "responseHeader": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "status": {
+                "type": "integer"
+            },
+            "method": {
+                "type": "keyword"
+            },
+            "userId": {
+                "type": "long"
+            },
+            "createTime": {
+                "type": "date"
+            },
+            "updateTime": {
+                "type": "date"
+            },
+            "isDelete": {
+                "type": "integer"
+            },
+            "requestParams": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "imageUrl": {
+                "type": "keyword"
+            },
+            "host": {
+                "type": "keyword"
+            },
+            "result": {
+                "type": "text",
+                "analyzer": "standard"
+            },
+            "resultType": {
+                "type": "keyword"
+            }
+        }
+    }
+}

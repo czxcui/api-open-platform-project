@@ -1,0 +1,69 @@
+spring:
+  main:
+    #允许 Spring 重写已有的 Bean 定义。
+    #自定义实现覆盖默认 Bean：当需要用自定义的 Bean 替换自动配置的默认 Bean 时，可以允许重写定义，而不报冲突错误。
+    allow-bean-definition-overriding: true
+  cloud:
+    gateway:
+      #    启用redis存储路由，不加这个的话需要自己注册bean
+      redis-route-definition-repository:
+        key: api-routes:routes
+        enabled: true
+      filter:
+        request-rate-limiter:
+          # 是否拒绝限流时，Key为空的请求
+          deny-empty-key: true
+          # Key为空响应状态码
+          empty-key-status-code: 400
+      default-filters:
+        - AddResponseHeader=source, yupi
+          #假设有两个用户同时访问接口：
+          # 用户 A（Key: userA）
+          #   拥有自己的令牌桶，replenishRate: 5，burstCapacity: 5。
+          #   每秒可以生成 5 个令牌，最大允许同时发起 5 个请求。
+        # 用户 B（Key: userB）
+        #   同样拥有自己的令牌桶，策略与用户 A 相同。
+        - name: GatewayRequestRateLimiter # 使用自定义的限流过滤器
+          args:
+            #限流是对 每个用户（或每个 Key）分别限制的，即 每个用户都有各自的 5 个令牌。
+            redis-rate-limiter.requestedTokens: 1 # 每个请求需要的令牌数
+            redis-rate-limiter.replenishRate: 2 #replenishRate（补充速率） 每秒允许生成的令牌数量
+            redis-rate-limiter.burstCapacity: 2 #burstCapacity（突发容量） 最大令牌容量，即允许的并发请求数
+            #当 不配置 key-resolver 时，Gateway 使用一个默认的 Key，即 "anonymous"，将所有请求都视为同一个主体来进行限流。
+            key-resolver: "#{@userAndIpKeyResolver}"  # 通过用户身份进行限流 唯一标识符，一次只能使用一个 KeyResolver
+            # 如果返回的key是空的话，则不进行限流
+            #            deny-empty-key: false
+            # 限流后向客户端返回的响应码429,请求太多
+      #            status-code: TOO_MANY_REQUESTS
+      routes:
+        - id: fallback_route  # 显式声明 fallback 路由
+          uri: forward:/error/fallback  # 将请求转发到 fallback 控制器
+          predicates:
+            - Path=/error/fallback
+#        - id: api_route
+#          uri: http://localhost:8090
+#          predicates:
+#            - Path=/api/**
+#          filters:
+#            #            - name: RequestRateLimiter
+#            #              args:
+#            #                #限流是对 每个用户（或每个 Key）分别限制的，即 每个用户都有各自的 5 个令牌。
+#            #                redis-rate-limiter.requestedTokens: 1 # 每个请求需要的令牌数
+#            #                redis-rate-limiter.replenishRate: 1 #replenishRate（补充速率） 每秒允许生成的令牌数量
+#            #                redis-rate-limiter.burstCapacity: 1 #burstCapacity（突发容量） 最大令牌容量，即允许的并发请求数
+#            #                #当 不配置 key-resolver 时，Gateway 使用一个默认的 Key，即 "anonymous"，将所有请求都视为同一个主体来进行限流。
+#            #                key-resolver: "#{@userAndIpKeyResolver}"  # 通过用户身份进行限流 唯一标识符，一次只能使用一个 KeyResolver
+#            - name: Retry
+#              args:
+#                retries: 3  # 重试次数
+#                statuses: BAD_GATEWAY, GATEWAY_TIMEOUT, INTERNAL_SERVER_ERROR  # 只对这些状态码重试
+#                methods: GET, POST  # 针对 GET 和 POST 请求进行重试
+#                backoff:
+#                  firstBackoff: 1000ms  # 第一次重试的延迟
+#                  maxBackoff: 3000ms    # 最大重试延迟
+#                  factor: 2             # 每次重试延迟乘以2
+#                  basedOnPreviousValue: true  # 是否基于上次；延迟时间
+#            - name: CircuitBreaker # 断路
+#              args:
+#                name: circuitBreakerRetry
+#                fallbackUri: forward:/error/fallback  # 断路后调用 fallback 会访问自定义的fallback 路由

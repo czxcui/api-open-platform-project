@@ -1,0 +1,35 @@
+server:
+  port: 8100
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: application-gateway.yml
+  redis:
+    host: 192.168.159.157
+    port: 63791
+    database: 0
+  rabbitmq:
+    host: 192.168.159.157
+    port: 5672
+    username: rabbit
+    password: 123456
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          gateway: trace
+    org.springframework.cloud.gateway.filter.ratelimit: DEBUG
+dubbo:
+  application:
+    name: dubbo-springboot-demo-provider
+    qosPort: 33333
+  protocol:
+    name: dubbo
+    port: -1
+  registry:
+    id: nacos-registry
+    address: nacos://localhost:8848
+  scan:
+    base-packages: com.yupi.project.provider

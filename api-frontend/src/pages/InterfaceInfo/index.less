@@ -1,0 +1,58 @@
+:global {
+  .ant-descriptions-row {
+    .ant-descriptions-item {
+      .ant-descriptions-item-container {
+        display: block;
+      }
+    }
+  }
+}
+
+/**
+修改极速测试功能加载mark的背景和字体颜色
+ */
+:global {
+  .spin-container {
+    .ant-spin-nested-loading {
+      .ant-spin-blur {
+        height: 190px;
+      }
+
+      .ant-spin-spinning {
+        background-color: #1abb1a;
+        border-radius: 12px;
+
+        .ant-spin-dot-holder {
+          .ant-spin-dot-spin {
+            color: white;
+          }
+        }
+
+      }
+    }
+
+    .ant-spin-nested-loading > div > .ant-spin {
+      //max-height: 400px;
+    }
+
+    .ant-spin-nested-loading > div > .ant-spin .ant-spin-text {
+      font-weight: 700;
+      color: white;
+      text-shadow: none;
+
+    }
+  }
+}
+
+
+.fast-test-success {
+  width: 100%;
+  border-width: 1px 1px 1px 5px;
+  padding: 15px;
+  border-color: #eee;
+  border-style: solid;
+  border-left-color: #5cb85c;
+  margin: 0 0 1rem;
+  border-radius: 12px;
+}
+

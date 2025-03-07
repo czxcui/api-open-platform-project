@@ -1,0 +1,703 @@
+2024-09-28 16:05:06.336 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:05:06.339 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:05:06.344 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:05:06.444 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:05:06.458 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:05:10.230 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [38282dc6-6c0b-4547-8abe-4a3b63503883_config-0] Connected,notify listen context...
+2024-09-28 16:05:10.387 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:05:23.464 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:05:23.465 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:05:23.594 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:05:24.040 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:05:24.040 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:05:24.392 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:05:24.393 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:05:24.422 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:05:24.422 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:05:24.608 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:05:24.608 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:05:25.238 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:05:25.239 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:05:25.411 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [71299319-e44a-4b8a-af42-7b579eb1648d_config-0] Connected,notify listen context...
+2024-09-28 16:05:26.018 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:05:26.018 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:05:27.332 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:05:27.333 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:05:27.998 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:05:29.444 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:05:29.445 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:05:29.445 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:05:29.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@5728b0a1
+2024-09-28 16:05:29.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 38282dc6-6c0b-4547-8abe-4a3b63503883_config-0
+2024-09-28 16:05:29.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 38282dc6-6c0b-4547-8abe-4a3b63503883_config-0
+2024-09-28 16:05:29.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@76911cb4[Running, pool size = 7, active threads = 1, queued tasks = 1, completed tasks = 5]
+2024-09-28 16:05:29.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:05:30.986 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:06:18.891 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:06:18.896 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:06:18.902 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:06:18.983 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:06:18.997 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:06:22.633 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e70810fe-1aa3-46a7-baba-cbaaeff00a26_config-0] Connected,notify listen context...
+2024-09-28 16:06:22.774 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:06:34.186 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:06:34.187 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:06:34.224 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:06:34.502 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.configurators+dubbo
+2024-09-28 16:06:34.502 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.configurators, group=dubbo, cnt=1
+2024-09-28 16:06:34.575 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:06:34.575 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:06:34.651 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.condition-router+dubbo
+2024-09-28 16:06:34.651 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.condition-router, group=dubbo, cnt=1
+2024-09-28 16:06:34.875 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:06:34.877 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:06:35.367 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:06:35.368 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:06:35.543 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [29070a1c-3901-4f25-b0a6-8287b9fb0a8e_config-0] Connected,notify listen context...
+2024-09-28 16:06:36.053 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1.configurators+dubbo
+2024-09-28 16:06:36.053 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1.configurators, group=dubbo, cnt=1
+2024-09-28 16:06:36.996 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:06:36.996 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:06:38.302 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:06:39.085 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:06:39.086 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:06:39.086 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:06:39.086 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@257c5bb0
+2024-09-28 16:06:39.087 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client e70810fe-1aa3-46a7-baba-cbaaeff00a26_config-0
+2024-09-28 16:06:39.088 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client e70810fe-1aa3-46a7-baba-cbaaeff00a26_config-0
+2024-09-28 16:06:39.089 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@9b232a2[Running, pool size = 7, active threads = 2, queued tasks = 1, completed tasks = 5]
+2024-09-28 16:06:39.089 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:14:21.541 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:14:21.546 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:14:21.549 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:14:21.721 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:14:21.754 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:14:25.352 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e8b2d629-4839-4fef-ac5c-8f0a17e4cff0_config-0] Connected,notify listen context...
+2024-09-28 16:14:25.548 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:14:32.734 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:14:32.737 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:14:32.738 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:14:32.743 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@7067a00
+2024-09-28 16:14:32.748 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client e8b2d629-4839-4fef-ac5c-8f0a17e4cff0_config-0
+2024-09-28 16:14:32.922 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Remove rpc client e8b2d629-4839-4fef-ac5c-8f0a17e4cff0_config-0
+2024-09-28 16:14:32.923 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@75c1e05c[Running, pool size = 5, active threads = 1, queued tasks = 1, completed tasks = 3]
+2024-09-28 16:14:32.924 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:14:36.294 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:16:40.676 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:16:40.681 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:16:40.686 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:16:40.774 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:16:40.788 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:16:44.554 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [890c373c-2446-4c69-9542-f31e08381230_config-0] Connected,notify listen context...
+2024-09-28 16:16:44.756 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:16:56.997 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:16:56.997 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:16:57.053 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:16:57.461 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:16:57.461 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:16:57.537 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:16:57.537 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:16:57.559 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:16:57.559 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:16:57.705 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:16:57.705 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:16:58.184 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:16:58.185 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:16:58.354 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f5e4b0da-1d20-4dfa-ad48-82335b1d14ed_config-0] Connected,notify listen context...
+2024-09-28 16:16:58.938 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:16:58.938 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:16:59.859 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:16:59.859 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:17:00.333 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:17:01.984 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:17:01.984 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:17:01.985 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:17:01.986 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@55d716e
+2024-09-28 16:17:01.986 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 890c373c-2446-4c69-9542-f31e08381230_config-0
+2024-09-28 16:17:01.986 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 890c373c-2446-4c69-9542-f31e08381230_config-0
+2024-09-28 16:17:01.987 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@15984e57[Running, pool size = 7, active threads = 1, queued tasks = 1, completed tasks = 5]
+2024-09-28 16:17:01.988 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:18:50.953 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:18:50.961 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:18:50.967 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:18:51.123 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:18:51.185 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:18:57.440 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [4fa9d14c-8d3e-4330-bb97-3d53a1d16dfb_config-0] Connected,notify listen context...
+2024-09-28 16:18:57.578 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:19:24.801 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:19:24.802 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:19:24.896 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:19:25.695 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:19:25.695 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:19:25.741 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:19:25.741 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:19:25.764 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:19:25.764 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:19:26.241 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:19:26.241 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:19:27.628 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:19:27.629 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:19:28.053 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [edecb38c-cb06-42fc-a801-4410e584a1b2_config-0] Connected,notify listen context...
+2024-09-28 16:19:29.129 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:19:29.129 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:19:30.352 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:19:30.352 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:19:31.730 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:19:33.455 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:19:33.456 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:19:33.456 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:19:33.456 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@2862fe5a
+2024-09-28 16:19:33.456 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 4fa9d14c-8d3e-4330-bb97-3d53a1d16dfb_config-0
+2024-09-28 16:19:33.457 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 4fa9d14c-8d3e-4330-bb97-3d53a1d16dfb_config-0
+2024-09-28 16:19:33.458 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@5064ac42[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 9]
+2024-09-28 16:19:33.459 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:19:33.945 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:20:49.013 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:20:49.022 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:20:49.027 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:20:49.135 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:20:49.147 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:20:53.758 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [df76a7f7-b86d-42db-92eb-59866f2b76d4_config-0] Connected,notify listen context...
+2024-09-28 16:20:53.893 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:21:10.994 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:21:10.995 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:21:11.022 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:21:11.238 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.configurators+dubbo
+2024-09-28 16:21:11.238 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.configurators, group=dubbo, cnt=1
+2024-09-28 16:21:11.330 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:21:11.331 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:21:11.352 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider1.condition-router+dubbo
+2024-09-28 16:21:11.353 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider1.condition-router, group=dubbo, cnt=1
+2024-09-28 16:21:11.518 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:21:11.518 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:21:12.155 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:21:12.156 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:21:12.391 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [c43a8d81-6e97-4a12-a11d-6a94c499a15a_config-0] Connected,notify listen context...
+2024-09-28 16:21:13.162 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1.configurators+dubbo
+2024-09-28 16:21:13.163 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider1.configurators, group=dubbo, cnt=1
+2024-09-28 16:21:14.547 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:21:14.547 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:21:14.675 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:21:16.843 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:21:16.844 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:21:16.844 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:21:16.844 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@2b5dc2c3
+2024-09-28 16:21:16.845 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client df76a7f7-b86d-42db-92eb-59866f2b76d4_config-0
+2024-09-28 16:21:16.848 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client df76a7f7-b86d-42db-92eb-59866f2b76d4_config-0
+2024-09-28 16:21:16.849 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@34fcc380[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 6]
+2024-09-28 16:21:16.849 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:21:19.697 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:25:00.135 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:25:00.139 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:25:00.145 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:25:00.239 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:25:00.260 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:25:05.705 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [2dedab52-4ba3-47b4-ab0c-0ae098b81ebf_config-0] Connected,notify listen context...
+2024-09-28 16:25:05.908 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:25:20.788 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:25:20.789 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:25:20.877 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:25:21.212 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:25:21.212 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:25:21.358 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 16:25:21.358 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:25:21.408 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:25:21.409 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:25:21.668 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.api.apigateway.project.provider.DemoService::.configurators+dubbo
+2024-09-28 16:25:21.668 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:25:22.309 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.api.apigateway.project.provider.DemoService+mapping
+2024-09-28 16:25:22.311 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.api.apigateway.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 16:25:22.508 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [c1ac7988-a9a2-4b12-91a8-d3f09fa66d38_config-0] Connected,notify listen context...
+2024-09-28 16:25:24.202 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:25:24.203 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:25:26.888 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:25:26.888 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:25:29.108 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:25:29.108 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@3ada7143
+2024-09-28 16:25:29.108 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 2dedab52-4ba3-47b4-ab0c-0ae098b81ebf_config-0
+2024-09-28 16:25:29.115 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 2dedab52-4ba3-47b4-ab0c-0ae098b81ebf_config-0
+2024-09-28 16:25:29.115 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@62ffc74a[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 6]
+2024-09-28 16:25:29.115 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:25:30.468 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:31:10.950 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:31:10.956 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:31:10.964 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:31:11.092 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:31:11.113 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:31:16.896 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f8b2e45a-350d-4d42-9fc4-c11622f04085_config-0] Connected,notify listen context...
+2024-09-28 16:31:17.118 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:31:32.399 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:31:32.399 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:31:32.429 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:31:32.701 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:31:32.701 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:31:32.777 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:31:32.777 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:31:32.857 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:31:32.857 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:31:33.006 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:31:33.006 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:31:33.505 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:31:33.505 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:31:33.769 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [5096f564-0868-4d23-8115-81ebe2d6d757_config-0] Connected,notify listen context...
+2024-09-28 16:31:34.440 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:31:34.441 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:31:35.655 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:31:35.655 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:31:36.270 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:31:37.782 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:31:37.783 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:31:37.783 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:31:37.783 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@7aa31928
+2024-09-28 16:31:37.783 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client f8b2e45a-350d-4d42-9fc4-c11622f04085_config-0
+2024-09-28 16:31:37.788 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client f8b2e45a-350d-4d42-9fc4-c11622f04085_config-0
+2024-09-28 16:31:37.788 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@1f3534a2[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 6]
+2024-09-28 16:31:37.789 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:31:37.814 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:33:04.236 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:33:04.240 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:33:04.242 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:33:04.305 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:33:04.316 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:33:07.288 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [385fe5dc-25bb-4402-8022-03287472485c_config-0] Connected,notify listen context...
+2024-09-28 16:33:07.389 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:33:17.847 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:33:17.848 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:33:17.869 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:33:18.024 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:33:18.024 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:33:18.108 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:33:18.108 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:33:18.120 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:33:18.121 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:33:18.244 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:33:18.245 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:33:18.758 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:33:18.759 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:33:18.938 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [b404cd4c-6615-4ea3-811d-f0ab3e98f223_config-0] Connected,notify listen context...
+2024-09-28 16:33:19.816 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:33:19.816 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:33:21.627 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:33:21.627 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:33:22.601 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:33:23.768 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:33:23.769 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:33:23.769 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:33:23.769 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@78d36cdd
+2024-09-28 16:33:23.769 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 385fe5dc-25bb-4402-8022-03287472485c_config-0
+2024-09-28 16:33:23.773 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 385fe5dc-25bb-4402-8022-03287472485c_config-0
+2024-09-28 16:33:23.773 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@5963b826[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 16:33:23.774 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:35:48.168 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:35:48.173 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:35:48.176 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:35:48.305 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:35:48.331 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:35:52.280 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [339a3858-4847-420d-88aa-ec872cfa19b1_config-0] Connected,notify listen context...
+2024-09-28 16:35:52.428 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:36:02.257 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:36:02.258 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:36:02.279 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:36:02.410 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:36:02.410 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:36:02.462 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:36:02.463 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:36:02.474 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:36:02.475 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:36:02.576 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:36:02.576 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:36:03.423 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:36:03.424 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:36:03.578 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [bd9cdf76-e5e1-4df9-879f-b5902c9e924b_config-0] Connected,notify listen context...
+2024-09-28 16:36:04.010 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-127.0.0.1_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:36:04.011 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-127.0.0.1_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:37:07.858 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:37:07.858 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:37:08.193 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:37:35.538 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:37:35.542 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:37:35.545 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:37:35.626 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:37:35.638 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:37:38.449 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [a20515d5-c352-48b1-ac84-8da7580dcef5_config-0] Connected,notify listen context...
+2024-09-28 16:37:38.570 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:37:45.327 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:37:45.328 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:37:45.346 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:37:45.466 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:37:45.467 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:37:45.507 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:37:45.508 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:37:45.522 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:37:45.522 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:37:45.647 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:37:45.647 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:37:46.005 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:37:46.006 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:37:46.159 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [b3108d35-60da-435f-9502-c7de9c270d46_config-0] Connected,notify listen context...
+2024-09-28 16:37:46.589 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:37:46.589 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:38:25.461 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:38:25.461 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:38:25.766 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:38:27.586 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:38:27.587 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:38:27.587 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:38:27.587 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@e9b652e
+2024-09-28 16:38:27.588 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client a20515d5-c352-48b1-ac84-8da7580dcef5_config-0
+2024-09-28 16:38:27.588 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Remove rpc client a20515d5-c352-48b1-ac84-8da7580dcef5_config-0
+2024-09-28 16:38:27.588 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@5b188c26[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 11]
+2024-09-28 16:38:27.590 INFO [DubboShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:38:57.653 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:38:57.657 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:38:57.661 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:38:57.885 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:38:58.014 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:39:02.481 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [6d0d48dc-dbe5-4a46-b6c7-e020b15be340_config-0] Connected,notify listen context...
+2024-09-28 16:39:02.598 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:39:11.601 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:39:11.603 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:39:11.630 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:39:11.807 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:39:11.808 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:39:11.849 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:39:11.849 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:39:11.859 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:39:11.860 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:39:11.945 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:39:11.946 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:39:12.315 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:39:12.315 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:39:12.457 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [71230d75-d076-4086-9908-3a105de419a4_config-0] Connected,notify listen context...
+2024-09-28 16:39:12.798 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:39:12.798 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:39:29.301 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:39:29.301 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:39:31.420 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:39:48.361 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:39:48.364 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:39:48.368 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:39:48.444 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:39:48.456 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:39:51.314 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [970c4d27-4d0d-45a7-b5d3-17dbb4bad26c_config-0] Connected,notify listen context...
+2024-09-28 16:39:51.414 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:39:59.512 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:39:59.513 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:39:59.540 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:39:59.665 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:39:59.665 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:39:59.705 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:39:59.705 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:39:59.717 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 16:39:59.717 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 16:39:59.810 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:39:59.810 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:40:00.208 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:40:00.213 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:40:00.408 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [02821b2c-befb-4100-9f74-69db841148c6_config-0] Connected,notify listen context...
+2024-09-28 16:40:00.817 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 16:40:00.818 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 16:40:03.457 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:40:03.457 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:40:03.478 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:42:39.444 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:42:39.446 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:42:39.447 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:42:39.515 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:42:39.526 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:42:42.446 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [26640cea-66a0-4252-a9f1-b1f6a0621c2a_config-0] Connected,notify listen context...
+2024-09-28 16:42:42.560 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:42:52.865 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:42:52.866 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:42:52.887 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:42:53.034 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 16:42:53.035 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 16:42:53.085 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:42:53.085 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:42:53.099 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.condition-router+dubbo
+2024-09-28 16:42:53.099 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.condition-router, group=dubbo, cnt=1
+2024-09-28 16:42:53.252 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:42:53.253 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:42:53.666 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:42:53.667 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:42:53.839 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [ce2cfa38-950e-4dc3-9ee9-a5f7664f5bcf_config-0] Connected,notify listen context...
+2024-09-28 16:42:54.134 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 16:42:54.134 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 16:42:54.768 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:42:54.768 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:42:56.926 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:42:56.926 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@17c65110
+2024-09-28 16:42:56.926 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client 26640cea-66a0-4252-a9f1-b1f6a0621c2a_config-0
+2024-09-28 16:42:56.929 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client 26640cea-66a0-4252-a9f1-b1f6a0621c2a_config-0
+2024-09-28 16:42:56.929 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@1b448bd6[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 16:42:56.931 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [26640cea-66a0-4252-a9f1-b1f6a0621c2a_config-0] DisConnected,clear listen context...
+2024-09-28 16:42:56.936 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:42:57.623 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:45:15.747 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:45:15.751 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:45:15.755 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:45:15.845 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:45:15.858 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:45:19.403 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [eaedd2b9-4640-47f1-ab06-d2d4c56667c7_config-0] Connected,notify listen context...
+2024-09-28 16:45:19.506 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 16:45:28.293 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 16:45:28.294 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] dubbo-springboot-demo-consumer.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 16:45:28.312 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 16:45:28.469 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 16:45:28.470 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 16:45:28.514 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 16:45:28.515 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 16:45:28.528 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] dubbo-springboot-demo-consumer.condition-router+dubbo
+2024-09-28 16:45:28.528 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.condition-router, group=dubbo, cnt=1
+2024-09-28 16:45:28.627 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 16:45:28.627 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 16:45:28.970 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 16:45:28.971 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 16:45:29.113 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [a99f9372-7d3a-4ec6-8ccd-d386b11d119f_config-0] Connected,notify listen context...
+2024-09-28 16:45:29.569 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-192.168.31.140_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 16:45:29.570 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-192.168.31.140_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 16:45:30.683 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:45:30.685 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:45:30.918 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:45:32.934 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 16:45:32.934 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 16:45:32.934 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 16:45:32.934 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@76781e40
+2024-09-28 16:45:32.934 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client eaedd2b9-4640-47f1-ab06-d2d4c56667c7_config-0
+2024-09-28 16:45:32.937 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client eaedd2b9-4640-47f1-ab06-d2d4c56667c7_config-0
+2024-09-28 16:45:32.937 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@4c51dcbf[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 16:45:32.937 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 16:45:33.049 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:46:28.232 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 16:46:28.235 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 16:46:28.236 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 16:46:28.289 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 16:46:28.300 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 16:46:33.232 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [83e6a45a-85a5-4e6f-924c-777fd25eef44_config-0] Connected,notify listen context...
+2024-09-28 16:46:33.328 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:02:44.198 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 17:02:44.211 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 17:02:44.214 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 17:02:44.323 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:02:44.341 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 17:02:47.171 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e204ea6e-8c70-46be-a753-f1e10f5f398c_config-0] Connected,notify listen context...
+2024-09-28 17:02:47.284 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:02:57.116 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 17:02:57.116 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:02:57.150 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:02:57.198 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:02:57.199 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:02:58.037 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 17:02:58.037 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 17:03:41.442 INFO [SpringApplicationShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:03:41.442 INFO [SpringApplicationShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:03:42.973 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:03:43.884 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 17:03:43.884 INFO [SpringApplicationShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:03:43.885 INFO [SpringApplicationShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:03:43.885 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@450d3f5b
+2024-09-28 17:03:43.885 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client e204ea6e-8c70-46be-a753-f1e10f5f398c_config-0
+2024-09-28 17:03:43.885 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] Remove rpc client e204ea6e-8c70-46be-a753-f1e10f5f398c_config-0
+2024-09-28 17:03:43.886 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@18e5472d[Running, pool size = 8, active threads = 1, queued tasks = 1, completed tasks = 12]
+2024-09-28 17:03:43.886 INFO [SpringApplicationShutdownHook:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 17:04:47.420 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 17:04:47.423 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 17:04:47.427 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 17:04:47.515 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:04:47.527 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 17:04:51.279 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f7246b1d-8477-4ca4-b131-407ed0063847_config-0] Connected,notify listen context...
+2024-09-28 17:04:51.426 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:05:00.872 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 17:05:00.873 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 17:05:00.887 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 17:05:01.078 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 17:05:01.078 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 17:05:01.116 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 17:05:01.117 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 17:05:01.127 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-consumer.condition-router+dubbo
+2024-09-28 17:05:01.127 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-consumer.condition-router, group=dubbo, cnt=1
+2024-09-28 17:05:01.204 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 17:05:01.204 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 17:05:01.486 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 17:05:01.487 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 17:05:01.632 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e6bfaee4-eba3-4b18-92cf-8050a7be1972_config-0] Connected,notify listen context...
+2024-09-28 17:05:01.953 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators+dubbo
+2024-09-28 17:05:01.953 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-consumer.configurators, group=dubbo, cnt=1
+2024-09-28 17:05:02.740 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:05:02.741 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:05:04.862 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 17:05:04.863 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@1768d334
+2024-09-28 17:05:04.863 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client f7246b1d-8477-4ca4-b131-407ed0063847_config-0
+2024-09-28 17:05:04.865 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client f7246b1d-8477-4ca4-b131-407ed0063847_config-0
+2024-09-28 17:05:04.866 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@363bdce7[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 17:05:04.866 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 17:05:05.689 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:06:38.222 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 17:06:38.226 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 17:06:38.227 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 17:06:38.303 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:06:38.315 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 17:06:41.607 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [fb74ee75-7b74-4bfa-977f-24731a12d648_config-0] Connected,notify listen context...
+2024-09-28 17:06:41.727 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:06:50.505 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 17:06:50.506 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 17:06:50.519 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 17:06:50.637 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:06:50.638 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:06:50.678 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 17:06:50.678 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 17:06:50.688 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 17:06:50.688 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 17:06:50.817 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 17:06:50.817 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 17:06:51.155 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 17:06:51.155 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 17:06:51.307 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [15015ea0-576f-4fa5-8089-d1c0015e5fad_config-0] Connected,notify listen context...
+2024-09-28 17:06:51.639 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:06:51.640 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:06:52.596 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:06:52.596 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:06:53.361 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:06:54.663 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 17:06:54.663 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:06:54.663 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:06:54.663 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@15984e57
+2024-09-28 17:06:54.663 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client fb74ee75-7b74-4bfa-977f-24731a12d648_config-0
+2024-09-28 17:06:54.668 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client fb74ee75-7b74-4bfa-977f-24731a12d648_config-0
+2024-09-28 17:06:54.668 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@7e540cd2[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 17:06:54.669 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 17:06:55.251 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:09:51.893 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 17:09:51.897 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 17:09:51.901 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 17:09:51.975 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:09:51.988 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 17:09:54.714 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [cbf5a079-8861-4b63-b282-aadb4ccf89f3_config-0] Connected,notify listen context...
+2024-09-28 17:09:54.808 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:10:04.014 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 17:10:04.016 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 17:10:04.034 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 17:10:04.163 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:10:04.163 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:10:04.209 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.condition-router+dubbo
+2024-09-28 17:10:04.209 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 17:10:04.223 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 17:10:04.224 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 17:10:04.360 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService::.configurators+dubbo
+2024-09-28 17:10:04.360 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 17:10:04.726 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.DemoService+mapping
+2024-09-28 17:10:04.726 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.DemoService, group=mapping, cnt=1
+2024-09-28 17:10:04.883 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [cb95eeeb-0993-4894-91a0-6022a4822611_config-0] Connected,notify listen context...
+2024-09-28 17:10:05.208 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:10:05.209 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:10:06.553 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:10:06.554 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:10:07.021 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:10:08.666 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown begin
+2024-09-28 17:10:08.667 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:10:08.667 INFO [restartedMain:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:10:08.667 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown transport client com.alibaba.nacos.client.config.impl.ClientWorker$ConfigRpcTransportClient@3436da4
+2024-09-28 17:10:08.667 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Trying to shutdown rpc client cbf5a079-8861-4b63-b282-aadb4ccf89f3_config-0
+2024-09-28 17:10:08.670 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Remove rpc client cbf5a079-8861-4b63-b282-aadb4ccf89f3_config-0
+2024-09-28 17:10:08.670 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] Shutdown executor java.util.concurrent.ScheduledThreadPoolExecutor@5acd26b2[Running, pool size = 6, active threads = 1, queued tasks = 1, completed tasks = 4]
+2024-09-28 17:10:08.671 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] com.alibaba.nacos.client.config.impl.ClientWorker do shutdown stop
+2024-09-28 17:10:08.808 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:11:00.383 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 17:11:00.388 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 17:11:00.391 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 17:11:00.452 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 17:11:00.460 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 17:11:02.666 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [d90394c0-a157-4fa8-83c3-25edfba841b3_config-0] Connected,notify listen context...
+2024-09-28 17:11:02.736 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 17:11:08.811 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 17:11:08.811 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 17:11:08.833 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 17:11:08.986 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:11:08.986 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:11:09.034 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 17:11:09.035 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 17:11:09.046 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 17:11:09.047 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 17:11:09.446 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2024-09-28 17:11:09.446 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2024-09-28 17:11:09.448 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2024-09-28 17:11:09.448 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2024-09-28 17:11:09.465 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.configurators+dubbo
+2024-09-28 17:11:09.465 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 17:11:09.776 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService+mapping
+2024-09-28 17:11:09.776 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 17:11:09.904 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [d2ee2dbb-df99-45dc-b44c-e55d52015101_config-0] Connected,notify listen context...
+2024-09-28 17:11:09.952 INFO [restartedMain:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2024-09-28 17:11:10.139 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [notify-listener] time cost=0ms in ClientWorker, dataId=com.yupi.project.provider.DemoService, group=mapping, md5=2ae926d997a913eef80e928555b6660d, listener=org.apache.dubbo.metadata.store.nacos.NacosMetadataReport$NacosConfigListener@7e4a1058 
+2024-09-28 17:11:10.158 INFO [nacos.client.cachedata.internal.notifier:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [notify-context] dataId=com.yupi.project.provider.DemoService, group=mapping, md5=2ae926d997a913eef80e928555b6660d
+2024-09-28 17:11:11.389 INFO [nacos.client.cachedata.internal.notifier:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [notify-ok] dataId=com.yupi.project.provider.DemoService, group=mapping, md5=2ae926d997a913eef80e928555b6660d, listener=org.apache.dubbo.metadata.store.nacos.NacosMetadataReport$NacosConfigListener@7e4a1058 ,cost=1232 millis.
+2024-09-28 17:11:11.646 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 17:11:11.647 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 17:16:14.558 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 17:16:14.559 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 17:16:16.077 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 18:40:30.483 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 18:40:30.488 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 18:40:30.492 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 18:42:44.261 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 18:42:44.266 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 18:42:44.268 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 18:42:44.318 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 18:42:44.325 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 18:42:46.755 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [8a0a75a0-c920-442d-b230-f120a2fb89ed_config-0] Connected,notify listen context...
+2024-09-28 18:42:46.849 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 18:42:55.001 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 18:42:55.002 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 18:42:55.017 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 18:42:55.123 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 18:42:55.123 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 18:42:55.159 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 18:42:55.159 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 18:42:55.168 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 18:42:55.168 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 18:42:55.688 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2024-09-28 18:42:55.689 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2024-09-28 18:42:55.690 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2024-09-28 18:42:55.690 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2024-09-28 18:42:55.705 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.configurators+dubbo
+2024-09-28 18:42:55.705 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 18:42:56.115 INFO [restartedMain:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2024-09-28 18:42:56.140 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService+mapping
+2024-09-28 18:42:56.140 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 18:42:56.298 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f4cd9124-fe28-46ad-9ec4-35b1295a0362_config-0] Connected,notify listen context...
+2024-09-28 18:42:57.200 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 18:42:57.200 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 20:16:56.044 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 20:16:56.046 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 20:16:56.928 INFO [com.alibaba.nacos.client.naming.security:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 20:21:28.877 INFO [main :c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2024-09-28 20:21:28.888 INFO [main :c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2024-09-28 20:21:28.894 INFO [main :c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2024-09-28 20:21:29.238 INFO [main :c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2024-09-28 20:21:29.319 INFO [main :c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2024-09-28 20:21:42.228 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [9f423758-6ba7-45c7-9578-1423fab74a65_config-0] Connected,notify listen context...
+2024-09-28 20:21:42.761 INFO [main :c.a.n.c.c.i.Limiter] limitTime:5.0
+2024-09-28 20:22:22.577 INFO [main :c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2024-09-28 20:22:22.578 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2024-09-28 20:22:22.724 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2024-09-28 20:22:23.133 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 20:22:23.134 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 20:22:23.252 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.condition-router+dubbo
+2024-09-28 20:22:23.254 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.condition-router, group=dubbo, cnt=1
+2024-09-28 20:22:23.284 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2024-09-28 20:22:23.284 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2024-09-28 20:22:24.898 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2024-09-28 20:22:24.898 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2024-09-28 20:22:24.902 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2024-09-28 20:22:24.905 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2024-09-28 20:22:24.948 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService::.configurators+dubbo
+2024-09-28 20:22:24.949 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService::.configurators, group=dubbo, cnt=1
+2024-09-28 20:22:25.600 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2024-09-28 20:22:25.627 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.yupi.project.provider.DemoService+mapping
+2024-09-28 20:22:25.627 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.yupi.project.provider.DemoService, group=mapping, cnt=1
+2024-09-28 20:22:25.801 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e678299e-ef2a-4c53-894d-f35589576707_config-0] Connected,notify listen context...
+2024-09-28 20:22:26.689 INFO [main :c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2024-09-28 20:22:26.689 INFO [main :c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2024-09-28 20:22:53.502 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
+2024-09-28 20:22:53.507 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2024-09-28 20:22:54.880 INFO [com.alibaba.nacos.client.Worker:c.a.n.c.a.r.i.CredentialWatcher] null No credential found

@@ -1,0 +1,119 @@
+import '@umijs/max';
+import React, {useEffect, useState} from 'react';
+import {Button, Card, Flex, Tooltip, Avatar} from "antd";
+import "@/pages/Index/components/ScrollList/scrollList.less"
+import {getInterfaceInfoRandUsingGet} from "@/services/api-backend/interfaceInfoController";
+import {Link} from "@umijs/max";
+import {history} from '@@/exports';
+import {RightCircleFilled, PartitionOutlined, ShopOutlined} from "@ant-design/icons"; // 用于样式处理
+export type Props = {
+  onCancel: () => void;
+  onSubmit: (values: API.InterfaceInfo) => Promise<void>;
+  visible: boolean;
+};
+
+const ScrollList: React.FC<Props> = (props) => {
+  const {visible, onCancel} = props;
+  const [list, setList] = useState<API.InterfaceInfoRandVO[]>([])
+  const [scrollLoading, setScrollLoading] = useState<boolean>(false)
+  const pageSize = 12
+  const loadList = async () => {
+    setScrollLoading(true)
+    const res = await getInterfaceInfoRandUsingGet({
+      size: pageSize
+    })
+    try {
+      if (res.code === 0) {
+        setList(res.data || [])
+      }
+    } catch (e) {
+
+    } finally {
+      setTimeout(() => {
+        setScrollLoading(false)
+      }, 700)
+    }
+  }
+  useEffect(() => {
+    loadList()
+  }, []);
+
+  return (
+    <div className={"banner-container"}>
+      <Card loading={scrollLoading}>
+        <div>
+          <Flex gap={""} align={"center"} justify={"space-between"} horizontal>
+            <div className="banners-title">
+              <div className="banners-title-small">免费API - 本平台持续服务，求各界人士不刷不D，谢谢！</div>
+              <div className="banners-title-big">千位开发者入驻，上千款免费接口等你调用</div>
+            </div>
+            <div className="banner-button-group">
+              <Button icon={<RightCircleFilled/>}>QQ群</Button>
+              <Button icon={<PartitionOutlined/>} color="default" variant="solid">监控大屏</Button>
+              <Button icon={<RightCircleFilled/>} color="default" variant="solid">对接统计</Button>
+              <Button icon={<ShopOutlined/>} color="default" variant="solid">需求市场</Button>
+            </div>
+          </Flex>
+
+          <div className="card-container">
+
+            <div className={"tags-group-wrapper"}>
+              {
+                list.map(item => {
+                  const toInterfaceRoute = `/one/interface_info/${item.id}`
+                  return <>
+                    <div className="tags-icon-item">
+                      <span className={"dot"}>.</span>
+
+                      <Link to={{
+                        pathname: toInterfaceRoute
+                      }} title={item.name}>
+                        <Avatar
+                          size={100}
+                          src={"https://img.api.aa1.cn/2023/06/19/ffdff1ee2d2ac.jpg"}
+                        />
+                      </Link>
+
+                      <Button className="ellipsis-text ellipsis-text-2" onClick={() => history.push(toInterfaceRoute)}
+                              color="primary"
+                              variant="filled">{item.name}</Button>
+                    </div>
+                  </>
+                })
+              }
+              1
+              {
+                list.length !== 20 && list.map(item => {
+                  const toInterfaceRoute = `/one/interface_info/${item.id}`
+                  return <>
+                    <div className="tags-icon-item">
+                      <span className={"dot"}>.</span>
+
+                      <Link to={{
+                        pathname: toInterfaceRoute
+                      }}>
+                        <Avatar
+                          size={100}
+                          src={"https://img.api.aa1.cn/2023/06/19/ffdff1ee2d2ac.jpg"}
+                        />
+                      </Link>
+                      <Tooltip className="ellipsis-text ellipsis-text-2" placement="top"
+                               title={item.name}>
+                        <Button onClick={() => history.push(toInterfaceRoute)} color="primary"
+                                variant="filled">{item.name}</Button>
+                      </Tooltip>
+                    </div>
+                  </>
+                })
+              }
+            </div>
+
+          </div>
+
+        </div>
+      </Card>
+    </div>
+
+  );
+};
+export default ScrollList;
