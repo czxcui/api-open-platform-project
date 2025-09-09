@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import cn.hutool.core.collection.CollUtil;
 import com.api.apiclientsdk.model.enums.APIConstant;
 import com.api.common.common.BaseResponse;
 import com.api.common.constant.CommonConstant;
@@ -126,18 +127,25 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
 
     @Override
     public List<InterfaceInfoRandVO> rand(Integer size) {
+        //SearchSourceBuilder 用于构建es的搜索条件
         SearchSourceBuilder searchSourceBuilder = new SearchSourceBuilder()
                 .size(size)  // 只获取一条数据
-                .query(QueryBuilders.functionScoreQuery(
+                .query(
+                        //用于创建搜索查询的实用程序类
+                        QueryBuilders.functionScoreQuery(
+                                //matchAllQuery 要的是所有文档
                         QueryBuilders.matchAllQuery(),  // 可替换为其它条件
+                        //为匹配的文档计算随机分数的函数
                         new RandomScoreFunctionBuilder()  // 随机排序
-                ).boostMode(CombineFunction.REPLACE));  // 替换原有评分
+                )
+                                //Boost模式定义分数函数的组合结果将如何影响最终分数以及子查询分数。
+                                .boostMode(CombineFunction.REPLACE));  // 替换原有评分
         //构造查询
         NativeSearchQuery queryBuilder = new NativeSearchQueryBuilder()
                 .withQuery(searchSourceBuilder.query()).build();
         SearchHits<InterfaceInfoEsDTO> searchHits = elasticsearchRestTemplate.search(queryBuilder, InterfaceInfoEsDTO.class);
-        Page<InterfaceInfo> page = new Page<>();
-        page.setTotal(searchHits.getTotalHits());
+//        Page<InterfaceInfo> page = new Page<>();
+//        page.setTotal(searchHits.getTotalHits());
         List<InterfaceInfoRandVO> resourceList = new ArrayList<>();
         //查询是否有数据
         if (searchHits.hasSearchHits()) {
@@ -145,7 +153,7 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
             List<Long> interfaceIdList = searchHitList.stream().map(hit -> hit.getContent().getId()).collect(Collectors.toList());
             //动静分离设计：先模糊筛选静态数据，查出数据后，再根据查到的内容 id 去数据库查找到 动态数据
             List<InterfaceInfoRandVO> interfaceInfos = this.baseMapper.rand(interfaceIdList);
-            if (interfaceInfos != null) {
+            if (CollUtil.isNotEmpty(interfaceInfos)) {
                 Map<Long, List<InterfaceInfoRandVO>> idInterfaceInfoMap = interfaceInfos.stream().collect(Collectors.groupingBy(InterfaceInfoRandVO::getId));
                 interfaceIdList.forEach(interfaceInfoId -> {
                     if (idInterfaceInfoMap.containsKey(interfaceInfoId)) {
@@ -225,7 +233,7 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
             List<Long> interfaceIdList = searchHitList.stream().map(hit -> hit.getContent().getId()).collect(Collectors.toList());
             //动静分离设计：先模糊筛选静态数据，查出数据后，再根据查到的内容 id 去数据库查找到 动态数据
             List<InterfaceInfo> interfaceInfos = this.baseMapper.selectBatchIds(interfaceIdList);
-            if (interfaceInfos != null) {
+            if (CollUtil.isNotEmpty(interfaceInfos)) {
                 /**
                  * 这边对从数据库查询到的动态数据进行分组
                  * 如果idInterfaceInfoMap.containsKey(interfaceInfoId)在动态数据中的数据id不存在
@@ -239,7 +247,6 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
                         String delete = elasticsearchRestTemplate.delete(String.valueOf(interfaceInfoId), InterfaceInfoEsDTO.class);
                         log.info("删除es中interfaceInfo 数据 {}", delete);
                     }
-
                 });
             }
         }

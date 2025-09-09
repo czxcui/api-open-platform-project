@@ -1,5 +1,5 @@
 import {AvatarDropdown, AvatarName, Footer, Question} from '@/components';
-import {LinkOutlined,FileTextOutlined } from '@ant-design/icons';
+import {LinkOutlined, FileTextOutlined} from '@ant-design/icons';
 // import type {Settings as LayoutSettings} from '@ant-design/pro-components';
 import {SettingDrawer} from '@ant-design/pro-components';
 import {history, Link} from '@umijs/max';
@@ -8,7 +8,8 @@ import {requestConfig} from './requestConfig';
 import {getLoginUserUsingGet} from "@/services/api-backend/userController";
 import Settings from "../config/defaultSettings";
 import {RunTimeLayoutConfig} from "@@/plugin-layout/types";
-import { FloatButton } from 'antd';
+import {FloatButton} from 'antd';
+
 const isDev = process.env.NODE_ENV === 'development';
 const loginPath = '/user/login';
 
@@ -20,7 +21,6 @@ export async function getInitialState(): Promise<InitialState> {
   const state: InitialState = {
     loginUser: undefined,
     settings: {...Settings},
-
   }
   try {
     const res = await getLoginUserUsingGet();
@@ -98,7 +98,8 @@ export const layout: RunTimeLayoutConfig = ({initialState, setInitialState}) => 
             <SettingDrawer
               disableUrlParams
               enableDarkTheme
-              settings={initialState?.settings}
+              // settings={initialState?.settings}
+              settings={defaultSettings}
               onSettingChange={(settings) => {
                 // console.log(1,settings)
                 setInitialState((preInitialState) => ({
@@ -109,10 +110,10 @@ export const layout: RunTimeLayoutConfig = ({initialState, setInitialState}) => 
             />
           )}
           <FloatButton
-            icon={<FileTextOutlined />}
+            icon={<FileTextOutlined/>}
             description="HELP"
             shape="square"
-            style={{ insetInlineEnd: 164 }}
+            style={{insetInlineEnd: 164}}
           />
         </>
       );

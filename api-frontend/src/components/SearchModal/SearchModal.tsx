@@ -3,6 +3,10 @@ import {Input, Modal, Tag, InputRef} from 'antd';
 import React, {useCallback, useEffect, useRef} from 'react';
 import {DoubleRightOutlined} from "@ant-design/icons";
 import * as console from "console";
+/**
+ * 发布/订阅库
+ * 因为搜索框的内容要与index.tsx中的搜索框内容同步，所以使用发布/订阅模式
+ */
 import PubSub from 'pubsub-js';
 import {throttle} from 'lodash';
 
@@ -11,23 +15,12 @@ export type Props = {
   onSubmit: (values: API.InterfaceInfo) => Promise<void>;
   visible: boolean;
 };
-type InterfaceInfo = {
-  name: string;
-  description: string;
-  url: string;
-  host: string;
-  requestHeader: string;
-  responseHeader: string;
-  requestParams: string;
-  method: string;
-}
-
 const SearchModal: React.FC<Props> = (props) => {
   const {visible, onCancel} = props;
   const inputRef = useRef<InputRef>(null);
   useEffect(() => {
+    // 跳转到指定 id 的标签
     if (visible) {
-      // 跳转到指定 id 的标签
       const element = document.getElementById("最新ApiList");
       if (element) {
         //scrollIntoView 的 { behavior: "smooth" } 参数确保页面平滑滚动到目标元素。
@@ -37,6 +30,9 @@ const SearchModal: React.FC<Props> = (props) => {
 
     }
   }, [visible]);
+  /**
+   * useCallback缓存函数，在组件多次重新渲染的时候缓存函数
+   */
   const handlePressEnter = useCallback(
     // 使用 lodash 的 throttle 进行节流处理
     throttle((e) => {

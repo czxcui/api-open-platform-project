@@ -6,13 +6,13 @@ spring:
   config:
     import: application-gateway.yml
   redis:
-    host: 192.168.159.157
-    port: 63791
+    host: 192.168.140.128
+    port: 6379
     database: 0
     dbs: 0,1,2
   rabbitmq:
-    host: 192.168.159.157
-    port: 5672
+    host: 192.168.140.128
+    port: 5671
     username: rabbit
     password: 123456
 logging:

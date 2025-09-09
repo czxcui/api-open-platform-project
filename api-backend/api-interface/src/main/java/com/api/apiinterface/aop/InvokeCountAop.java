@@ -9,10 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 
 
-@RestControllerAdvice
-
+//@RestControllerAdvice
 public class InvokeCountAop {
-
-
 
 }

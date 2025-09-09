@@ -15,6 +15,7 @@ import org.springframework.data.elasticsearch.core.ElasticsearchRestTemplate;
 import org.springframework.data.elasticsearch.core.mapping.IndexCoordinates;
 import org.springframework.data.elasticsearch.core.query.UpdateQuery;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import javax.annotation.Resource;
 import java.net.InetSocketAddress;
@@ -43,6 +44,8 @@ public class CanalClient implements InitializingBean {
     private final static int BATCH_SIZE = 1000;
     private final static String ES_DTO_PACK = "com.yupi.project.model.dto";
     private final static Set<Class<?>> CLASSES_ESDTO;
+
+
 
     //过滤出被Document标注过的类
     static {

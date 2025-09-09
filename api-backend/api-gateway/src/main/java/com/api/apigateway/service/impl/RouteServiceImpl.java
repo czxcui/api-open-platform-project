@@ -111,7 +111,7 @@ public class RouteServiceImpl implements RouteService {
             routeDefinition.setFilters(filters);
             //刷新缓存
             customRedisRouteDefinitionRepository.save(Mono.just(routeDefinition)).subscribe();
-            // 集群模式下，用mq广播刷新路由消息，这样每个节点都能刷新s
+            //todo 集群模式下，用mq广播刷新路由消息，这样每个节点都能刷新
         }
         return true;
     }

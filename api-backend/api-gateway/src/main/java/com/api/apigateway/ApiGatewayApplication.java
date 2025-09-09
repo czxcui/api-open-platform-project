@@ -1,4 +1,5 @@
 package com.api.apigateway;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.apache.dubbo.config.spring.context.annotation.EnableDubbo;
@@ -9,7 +10,7 @@ import org.springframework.context.annotation.ComponentScan;
 @SpringBootApplication(exclude = {DataSourceAutoConfiguration.class},
         scanBasePackages = {"com.api.apigateway.config"}
 )
-@ComponentScan(basePackages = {"com.api.common","com.api.apigateway"})
+@ComponentScan(basePackages = {"com.api.common", "com.api.apigateway"})
 @EnableDubbo
 public class ApiGatewayApplication {
 
@@ -19,18 +20,16 @@ public class ApiGatewayApplication {
      */
 //    @DubboReference
 //    private DemoService demoService;
-
     public static void main(String[] args) {
         System.setProperty("user.home", "86176");
-        final ConfigurableApplicationContext context =
+        ConfigurableApplicationContext context =
                 SpringApplication.run(ApiGatewayApplication.class, args);
 
-        final ApiGatewayApplication apiGatewayApplication = context.getBean(ApiGatewayApplication.class);
+//        final ApiGatewayApplication apiGatewayApplication = context.getBean(ApiGatewayApplication.class);
 
 //        System.out.println("----------------- "+apiGatewayApplication.demoService.sayHello("1232"));
 //        System.out.println("----------------- "+apiGatewayApplication.demoService.sayHello2("ccc"));
     }
-
 
 
 }

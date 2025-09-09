@@ -45,6 +45,7 @@ public class GatewayRequestRateLimiterGatewayFilterFactory extends RequestRateLi
         return (exchange, chain) -> resolver.resolve(exchange).flatMap(key -> {
             String routeId = config.getRouteId();
             if (routeId == null) {
+                //动态获取路由 ID
                 Route route = exchange.getAttribute(ServerWebExchangeUtils.GATEWAY_ROUTE_ATTR);
                 routeId = route.getId();
             }
@@ -52,6 +53,13 @@ public class GatewayRequestRateLimiterGatewayFilterFactory extends RequestRateLi
             //调用 limiter.isAllowed(routeId, key) 来判断该用户是否被允许继续请求
             //如果限流被触发（response.isAllowed() 为 false），你自定义了返回的响应，状态码为 500 Internal Server Error，并返回自定义的 JSON 消息。
             return limiter.isAllowed(routeId, key).flatMap(response -> {
+                //todo 可以添加对黑名单的校验
+//                return redisTemplate.hasKey(BLACKLIST_KEY_PREFIX + key).flatMap(isBlacklisted -> {
+//                    if (isBlacklisted) {
+//                        return rejectRequest(exchange.getResponse(), "您已被加入黑名单");
+//                    }
+//                    // 原有限流逻辑
+//                });
                 for (Map.Entry<String, String> header : response.getHeaders().entrySet()) {
                     exchange.getResponse().getHeaders().add(header.getKey(), header.getValue());
                 }

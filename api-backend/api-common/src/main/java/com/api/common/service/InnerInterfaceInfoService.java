@@ -15,10 +15,12 @@ public interface InnerInterfaceInfoService  {
 
 
     /**
-     * 从数据库中查询模拟接口是否存在（请求路径、请求方法、请求参数，返回接口信息，为空表示不存在）
-     * @param path
-     * @param method
-     * @return
+     * 实现接口中的 getInterfaceInfo 方法，用于根据URL和请求方法获取内部接口信息。
+     *
+     * @param path    请求URL
+     * @param method 请求方法
+     * @return 内部接口信息，如果找不到匹配的接口则返回 null
+     * @throws BusinessException 参数错误时抛出业务异常
      */
     InterfaceInfo getInterfaceInfo(String path,String method);
     InterfaceInfo getInterfaceInfoById(String id);

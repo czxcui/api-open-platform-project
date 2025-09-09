@@ -17,8 +17,8 @@ public class InitMqMain {
     public static void main(String[] args) {
         try {
             ConnectionFactory factory = new ConnectionFactory();
-            factory.setHost("192.168.159.157");
-            factory.setPort(5672);
+            factory.setHost("192.168.140.128");
+            factory.setPort(5671);
             factory.setUsername("rabbit");
             factory.setPassword("123456");
             Connection connection = factory.newConnection();

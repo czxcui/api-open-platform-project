@@ -19,6 +19,7 @@ export const Question = () => {
   }
   return (
     <>
+      {/*全文搜索*/}
       {
         location.pathname === '/' && <>
           <Button
@@ -26,7 +27,7 @@ export const Question = () => {
             onClick={cancelVisible}
             icon={<SearchOutlined/>}>
           </Button>
-
+          {/*搜索模态框*/}
           <SearchModal visible={visible} onCancel={cancelVisible}></SearchModal>
 
         </>

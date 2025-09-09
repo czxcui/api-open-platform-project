@@ -8,8 +8,11 @@ import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import cn.hutool.json.JSONUtil;
 import com.api.apiclientsdk.model.enums.APIConstant;
+
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+
 import static com.api.apiclientsdk.utils.SignUtils.genSign;
 
 
@@ -36,6 +39,7 @@ public class ApiClient {
         // 执行请求
         return executeRequest(url, method, paramMap, body, headers);
     }
+
     // 执行 HTTP 请求
     private String executeRequest(String url, String method, Map<String, Object> paramMap, String body, Map<String, String> headers) {
         HttpResponse response;
@@ -66,51 +70,68 @@ public class ApiClient {
     private Map<String, String> createHeaderMap(String params, String accessKey, String secretKey) {
         Map<String, String> headers = new HashMap<>();
         headers.put("accessKey", accessKey);
+        //防重放 加 nonce 随机数，只能用一次
         headers.put("nonce", RandomUtil.randomNumbers(4));
         headers.put("body", params);
+        //加 timestamp 时间戳，校验时间戳是否过期。
+        // System.currentTimeMillis()返回当前时间的毫秒数。通过除以1000，可以将毫秒数转换为秒数，以得到当前时间戳的秒级表示
+        // String.valueOf()方法用于将数值转换为字符串。在这里，将计算得到的时间戳（以秒为单位）转换为字符串
         headers.put("timestamp", String.valueOf(System.currentTimeMillis() / 1000));
+        /**
+         * 在向对方发送请求时，密码绝对不能以明文的方式传递，必须通过特殊的方式进行传递
+         * 绝对不能直接在服务端或服务器之间传递密钥，这样是不安全的
+         * 在标准的 API 签名认证中，我们需要传递一个签名
+         * 通常我们不是直接将其传递给后台，而是根据该密钥生成一个签名。因为密码不能直接在服务器中传递，有可能会被拦截。
+         * 在向对方发送请求时，密码绝对不能以明文的方式传递，必须通过特殊的方式进行传递
+         */
+        //用户参数 + 密钥 => 签名生成算法（MD5、HMac、Sha1） => 不可解密的值
         headers.put("sign", genSign(params, secretKey));
         return headers;
     }
+
     // 校验参数
     private void validateParams(String url, String method, String params, String accessKey, String secretKey) {
         if (StrUtil.isBlank(url) || StrUtil.isBlank(method) || StrUtil.isBlank(params)
                 || StrUtil.isBlank(accessKey) || StrUtil.isBlank(secretKey)) {
             throw new RuntimeException("参数不能为空");
         }
+        try {
+            new URL(url);
+        } catch (Exception e) {
+            throw new RuntimeException("接口地址错误");
+        }
     }
 
 
-//    @Deprecated
-//    public String request(String url, String method, String params, String accessKey, String secretKey) {
-//        if (StrUtil.isBlank(url) || StrUtil.isBlank(method) || StrUtil.isBlank(params) || StrUtil.isBlank(accessKey)
-//                || StrUtil.isBlank(secretKey)) {
-//            throw new RuntimeException("参数不能为空");
-//        }
-//
-//        String body = URLUtil.decode(params.trim(), CharsetUtil.CHARSET_UTF_8);
-//        String result = "";
-//        if (APIConstant.GET.getValue().equals(method)) {
-//             Map<String,Object> bean = JSONUtil.toBean(body, Map.class);
-//            try (HttpResponse response = HttpRequest.get(url + "?" + body)
-//                    .form(bean)
-//                    .addHeaders(createHeaderMap(params, accessKey, secretKey))
-//                    .execute()) {
-//                result = response.body();
-//            }
-//        } else if (APIConstant.POST.getValue().equals(method)) {
-//            try (HttpResponse response = HttpRequest.post(url)
-//                    .addHeaders(createHeaderMap(params, accessKey, secretKey))
-//                    .form(body)
-//                    .body(body)
-//                    .execute()) {
-//                result = response.body();
-//            }
-//        }
-//        return result;
-//
-//    }
+    @Deprecated
+    public String requestOld(String url, String method, String params, String accessKey, String secretKey) {
+        if (StrUtil.isBlank(url) || StrUtil.isBlank(method) || StrUtil.isBlank(params) || StrUtil.isBlank(accessKey)
+                || StrUtil.isBlank(secretKey)) {
+            throw new RuntimeException("参数不能为空");
+        }
 
+        String body = URLUtil.decode(params.trim(), CharsetUtil.CHARSET_UTF_8);
+        String result = "";
+        if (APIConstant.GET.getValue().equals(method)) {
+             Map<String,Object> bean = JSONUtil.toBean(body, Map.class);
+            try (HttpResponse response = HttpRequest.get(url + "?" + body)
+                    .form(bean)
+                    .addHeaders(createHeaderMap(params, accessKey, secretKey))
+                    .execute()) {
+                result = response.body();
+            }
+        } else if (APIConstant.POST.getValue().equals(method)) {
+            try (HttpResponse response = HttpRequest.post(url)
+                    .addHeaders(createHeaderMap(params, accessKey, secretKey))
+                    .form(body)
+                    .body(body)
+                    .execute()) {
+                result = response.body();
+            }
+        }
+        return result;
+
+    }
 
 
 }

@@ -30,17 +30,18 @@ public class UserInterfaceInfo implements Serializable {
     private Long interfaceInfoId;
 
     /**
-     * 总调用次数
+     * 总调用次数 指用户从第一次开通接口开始至今累计的调用次数。
      */
     private Integer totalNum;
 
     /**
-     * 剩余调用次数
+     * 剩余调用次数 指用户每次购买接口后剩余的可调用次数。
      */
     private Integer leftNum;
 
     /**
-     * 0-正常，1-禁用
+     * 0-正常，1-禁用  决定是否允许其调用特定接口
+     * 例如，当用户违反规则时，我们可以限制其对某些接口的调用，而对其他接口仍然保持开放。这个状态字段可以帮助我们实现精确的接口访问控制。
      */
     private Integer status;
 

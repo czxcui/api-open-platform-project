@@ -28,14 +28,10 @@ import java.util.List;
 public class ServerInit {
     @Resource
     private Environment environment;
-
     @Resource
     private ServerProperties serverProperties;
-
     @Resource
     private RedisTemplate<String, Object> redisTemplate;
-
-
     @PostConstruct
     public void initStoreServerIp() {
         try {

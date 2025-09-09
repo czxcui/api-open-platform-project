@@ -1,18 +1,19 @@
 import type {ProColumns, ProFormInstance} from '@ant-design/pro-components';
-import { ProTable } from '@ant-design/pro-components';
+import {ProTable} from '@ant-design/pro-components';
 import '@umijs/max';
-import { Modal } from 'antd';
-import React, { useEffect, useRef } from 'react';
+import {Modal} from 'antd';
+import React, {useEffect, useRef} from 'react';
 
 export type Props = {
   columns: ProColumns<API.InterfaceInfo>[];
   onCancel: () => void;
   onSubmit: (values: API.InterfaceInfo) => Promise<void>;
   visible: boolean;
+  // 表单中需要编辑的数据
   values: API.InterfaceInfo;
 };
 const UpdateModal: React.FC<Props> = (props) => {
-  const { values, columns, visible, onCancel, onSubmit } = props;
+  const {values, columns, visible, onCancel, onSubmit} = props;
 
   const ref = useRef<ProFormInstance>();
   useEffect(() => {
@@ -21,7 +22,7 @@ const UpdateModal: React.FC<Props> = (props) => {
     }
   }, [values]);
   return (
-    <Modal visible={visible} footer={null} onCancel={() => onCancel?.()}>
+    <Modal open={visible} footer={null} onCancel={() => onCancel?.()}>
       <ProTable
         type={'form'}
         columns={columns}

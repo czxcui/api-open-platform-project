@@ -1,6 +1,7 @@
 package com.api.apigateway.mq;
 
 
+import com.api.apigateway.enums.GateWayRefreshEnum;
 import com.api.apigateway.service.RouteService;
 import com.api.common.constant.APIInterfaceMqConstant;
 import com.api.common.model.entity.InterfaceInfo;
@@ -81,7 +82,7 @@ public class APIDynamicRouteMessageConsumer {
                 deliveryTag,
                 message
         );
-        if (StringUtils.isBlank(message)) {
+        if (StringUtils.isBlank(message)|| !GateWayRefreshEnum.SUCCESS.getValue().equals(message)) {
             //空的消息没有必要再放到队列中
             channel.basicNack(deliveryTag, false, false);
 //            throw new BusinessException(ErrorCode.OPERATION_ERROR, "消息为空");

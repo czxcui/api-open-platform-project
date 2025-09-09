@@ -56,6 +56,11 @@ public class UserController {
         return ResultUtils.success(result);
     }
 
+    /**
+     * 刷新 AccessKey
+     * @param request
+     * @return
+     */
     @PostMapping("/refresh")
     public BaseResponse<String> refreshAccessKey(HttpServletRequest request) {
         if (request == null) {

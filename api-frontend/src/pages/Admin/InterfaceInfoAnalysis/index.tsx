@@ -20,11 +20,8 @@ const InterfaceInfoAnalysis: React.FC = () => {
           setData(res.data)
         }
       })
-
     } catch (error) {
-
       message.error('修改失败');
-
     }
   },[])
   const chartData=data.map(item=>{
@@ -38,6 +35,7 @@ const InterfaceInfoAnalysis: React.FC = () => {
       text: 'Top3调用次数最多的接口',
       left: 'center'
     },
+    // 设置浮现，对应调用次数
     tooltip: {
       trigger: 'item'
     },
@@ -48,10 +46,12 @@ const InterfaceInfoAnalysis: React.FC = () => {
     series: [
       {
         name: 'Access From',
+        // 图表类型，饼图
         type: 'pie',
         radius: '50%',
         data:chartData,
         emphasis: {
+          //选择对应饼图板块时的浮现特效
           itemStyle: {
             shadowBlur: 10,
             shadowOffsetX: 0,

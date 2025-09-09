@@ -68,8 +68,10 @@ interface HistoryDataType {
 const InterfaceInfoIndex: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<API.InterfaceInfo>();
-  const [invokeRes, setInvokeRes] = useState<any>();
   const [totalNum, setTotalNum] = useState<number>();
+  //存储结果变量
+  const [invokeRes, setInvokeRes] = useState<any>();
+  //调用加载状态变量，默认为false
   const [invokeLoading, setInvokeLoading] = useState(false);
   const [fastTest, setFastTest] = useState(false);
   const [fastTestSpining, setFastTestSpining] = useState(false);
@@ -79,6 +81,7 @@ const InterfaceInfoIndex: React.FC = () => {
   const [form] = Form.useForm();
   const [fastTestCode, setFastTestCode] = useState()
   const [dataLoaded, setDataLoaded] = useState<boolean>(false);
+  // 使用 useParams 钩子函数获取动态路由参数
   const params = useParams();
   const {location} = history;
   const loadData = async () => {
@@ -156,7 +159,7 @@ const InterfaceInfoIndex: React.FC = () => {
         id: params.id,
         ...values,
       });
-      const tmpTotalNum = invokeInterfaceCount()
+      // const tmpTotalNum = invokeInterfaceCount()
       const tmpData = res
       if (tmpData) {
         if (tmpData.code === 0) {
@@ -183,7 +186,6 @@ const InterfaceInfoIndex: React.FC = () => {
     } catch (error: any) {
       message.error('操作失败，' + error.message);
     }
-
     setTimeout(() => {
       setFastTest(true)
       setFastTestSpining(false)
@@ -264,15 +266,16 @@ const InterfaceInfoIndex: React.FC = () => {
           {data ? (
             <>
               <Flex gap="middle" justify={"space-between"}>
-                <Descriptions title={<>
-                  <div className="ellipsis-text ellipsis-text-2"><strong style={{color: "#014CC1"}}>API简介：</strong>
-                    <Tooltip placement="topLeft" title={data.description}>
-                      {data.description}
-                    </Tooltip>
-                  </div>
-                </>} column={1}>
+                <Descriptions title={
+                  <>
+                    <div className="ellipsis-text ellipsis-text-2"><strong style={{color: "#014CC1"}}>API简介：</strong>
+                      <Tooltip placement="topLeft" title={data.description}>
+                        {data.description}
+                      </Tooltip>
+                    </div>
+                  </>}
+                              column={1}>
                   {/*<Descriptions.Item label="接口状态"><Tag color="#f50">{data.status ? '开启' : '关闭'}</Tag></Descriptions.Item>*/}
-
 
                   <Descriptions.Item label="接口名称"><Tag color="#f50">{data.name}</Tag></Descriptions.Item>
                   <Descriptions.Item label="请求地址"><Tag color="#f50">
@@ -280,7 +283,7 @@ const InterfaceInfoIndex: React.FC = () => {
                     {/*http://localhost:8100{data.url}*/}
                   </Tag> <CopyTwoTone
                     onClick={() => {
-                      navigator.clipboard.writeText(data.host + data.url)
+                      navigator.clipboard.writeText(data?.host + data?.url)
                       message.success("复制成功")
                     }} style={{marginLeft: 10}}/></Descriptions.Item>
                   <Descriptions.Item label="请求方法"><Tag color="#f50">{data.method}</Tag></Descriptions.Item>
@@ -304,11 +307,13 @@ const InterfaceInfoIndex: React.FC = () => {
 
 
                 </Descriptions>
-                <div style={{marginRight: 54}}>
-                  <Radio.Group block options={options} defaultValue="Pear" optionType="button"/>
-                </div>
+                {/*todo 可扩展API接口图片*/}
+                {/*<div style={{marginRight: 54}}>*/}
+                {/*  <Radio.Group block options={options} defaultValue="Pear" optionType="button"/>*/}
+                {/*</div>*/}
               </Flex>
               <div style={{marginTop: 14}}></div>
+              {/*测试 历史统计和列表 Tabs*/}
               <div style={{
                 padding: 16,
                 boxShadow: "0 8px 16px -4px #2c2d300c",
@@ -383,13 +388,14 @@ const InterfaceInfoIndex: React.FC = () => {
       <Divider/>
 
       <Card title={"在线测试"}>
+        {/*返回示例*/}
         <Collapse
-          defaultActiveKey={['1']}
+          defaultActiveKey={['collapse']}
           // onChange={onChange}
           // expandIconPosition={expandIconPosition}
           items={[
             {
-              key: '1',
+              key: 'collapse',
               label: '返回示例',
               children: <div>{
                 data?.result && <JsonView value={JSON.parse(data?.result)}/>
@@ -416,7 +422,6 @@ const InterfaceInfoIndex: React.FC = () => {
                                    message: '请输入请求参数',
                                  },
                                  {whitespace: true},
-
                                  {
                                    validator: (_, value) => {
                                      try {
@@ -465,7 +470,6 @@ const InterfaceInfoIndex: React.FC = () => {
         {
           invokeRes
         }
-
       </Card>
 
     </PageContainer>

@@ -4,7 +4,7 @@ spring:
   # DataSource Config
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.159.157:3306/yuapi
+    url: jdbc:mysql://192.168.140.128:3306/yuapi
     username: root
     password: 123456
   elasticsearch:
@@ -20,12 +20,12 @@ spring:
     store-type: redis
   # redis 配置
   redis:
-    port: 63791
-    host: 192.168.159.157
+    port: 6379
+    host: 192.168.140.128
     database: 0
   rabbitmq:
-    host: 192.168.159.157
-    port: 5672
+    host: 192.168.140.128
+    port: 5671
     username: rabbit
     password: 123456
 
@@ -46,8 +46,6 @@ mybatis-plus:
 #  client:
 #    access-key: api
 #    secret-key: 123456
-
-
 dubbo:
   application:
     name: dubbo-springboot-demo-provider
@@ -60,5 +58,5 @@ dubbo:
 
 canal:
   port: 11111
-  host: 192.168.159.157
+  host: 192.168.140.128
   destination: example

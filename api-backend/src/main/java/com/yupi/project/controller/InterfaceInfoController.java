@@ -149,6 +149,9 @@ public class InterfaceInfoController {
         if (!oldInterfaceInfo.getUserId().equals(user.getId()) && !userService.isAdmin(request)) {
             throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
         }
+        /**
+         * todo 更新后也要发送rabbitmq通知api网关更新route
+         */
         boolean result = interfaceInfoService.updateById(interfaceInfo);
         return ResultUtils.success(result);
     }
@@ -173,7 +176,7 @@ public class InterfaceInfoController {
         User loginUser = userService.getLoginUser(request);
         QueryWrapper<UserInterfaceInfo> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("userId", loginUser.getId());
-        queryWrapper.eq("interfaceInfoId", loginUser.getId());
+        queryWrapper.eq("interfaceInfoId", interfaceInfo.getId());
         queryWrapper.select("userId", "interfaceInfoId", "totalNum", "leftNum");
         UserInterfaceInfo userInterfaceInfo = userInterfaceInfoService.getOne(queryWrapper);
         interfaceInfoVO.setTotalNum(userInterfaceInfo.getLeftNum());
@@ -338,7 +341,7 @@ public class InterfaceInfoController {
 
     /**
      * 测试调用
-     *
+     * todo 要加限流
      * @param interfaceInfoInvokeRequest
      * @param request
      * @return
@@ -349,10 +352,10 @@ public class InterfaceInfoController {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
         Long id = interfaceInfoInvokeRequest.getId();
-        String userRequestParams = Optional.ofNullable( interfaceInfoInvokeRequest.getUserRequestParams()).orElse("");
+        String userRequestParams = Optional.ofNullable(interfaceInfoInvokeRequest.getUserRequestParams()).orElse("");
         String result = "";
+        // 获取api网关地址
         List<ServerDto> serverDtoList = (List<ServerDto>) redisTemplate.opsForValue().get(RedisConstant.SERVER_IP_LIST_KEY);
-
         ServerDto serverDto = serverDtoList.get(0);
         //todo 调用接口和测试接口要进行分开，因为有的接口时免费的和付费的，付费的接口会提供测试接口
         if (!(id == null || interfaceInfoInvokeRequest.getId() <= 0)) {
@@ -379,7 +382,7 @@ public class InterfaceInfoController {
             map.put("id", String.valueOf(oldInterfaceInfo.getId()));
             String params = gson.toJson(map);
             //远程调用测试接口
-//            result = apiC，lient.request(host + url, method, params, accessKey, secretKey);
+//            result = apiClient.request(host + url, method, params, accessKey, secretKey);
             result = apiClient.request(serverDto.getUrl() + url, method, params, accessKey, secretKey);
         } else {
             //添加新的接口时，点击测试接口是否可以用，这边因为是测试，接口还未添加

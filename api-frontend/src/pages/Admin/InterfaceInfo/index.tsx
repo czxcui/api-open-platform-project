@@ -227,7 +227,8 @@ const TableList: React.FC = () => {
           message: '请输入服务器地址',
         }],
         required: true
-      }
+      },
+
     },
     {
       title: '接口地址',
@@ -245,7 +246,7 @@ const TableList: React.FC = () => {
     {
       title: '请求参数',
       dataIndex: 'requestParams',
-      // valueType: 'jsonCode',
+      valueType: 'jsonCode',
       formItemProps: {
         rules: [{
           required: true,
@@ -254,7 +255,7 @@ const TableList: React.FC = () => {
         required: true
       },
       hideInTable: true,
-      hideInSearch:true
+      hideInSearch: true
     },
     {
       title: '请求头',
@@ -268,7 +269,7 @@ const TableList: React.FC = () => {
         required: true
       },
       hideInTable: true,
-      hideInSearch:true
+      hideInSearch: true
     },
     {
       title: '响应头',
@@ -282,12 +283,12 @@ const TableList: React.FC = () => {
         required: true
       },
       hideInTable: true,
-      hideInSearch:true
+      hideInSearch: true
     },
     {
       title: '数据详情', // 合并后的列标题
       key: 'dataDetails', // 你可以选择任意字段
-      hideInSearch:true,
+      hideInSearch: true,
       filterDropdown: false,
       render: (text, record) => (
         <Tooltip
@@ -296,7 +297,6 @@ const TableList: React.FC = () => {
             <div style={{whiteSpace: 'pre-wrap', wordWrap: 'break-word', width: 150, padding: 10}}>
               {/* 将请求参数、请求头、响应头组合显示 */}
               <div><strong style={{color: "#000000"}}>请求参数:</strong> <JsonView collapsed={true}
-
                                                                                    value={JSON.parse(record.requestParams)}/>
               </div>
               <Divider/>
@@ -345,7 +345,6 @@ const TableList: React.FC = () => {
     },
     {
       title: '更新时间',
-
       dataIndex: 'updateTime',
       valueType: 'dateTime',
       hideInSearch: true
@@ -357,9 +356,9 @@ const TableList: React.FC = () => {
       fixed: 'right',
       sorter: true,
       render: (_, record) => [
-
+        // React 使用 key 来识别列表中的每个元素，以便在更新列表时能够准确地判断新旧元素的对应关系，从而提高渲染性能
         <Button
-          key="config"
+          key="update"
           type="link"
           onClick={() => {
             handleUpdateModalOpen(true);
@@ -405,6 +404,12 @@ const TableList: React.FC = () => {
   ];
   return (
     <PageContainer>
+      {/*
+         request 会在什么时候触发请求？
+        一是当你刚打开页面或刚加载表格时；
+        二是当你手动点击刷新按钮时；
+        三是当你点击查询按钮时；
+        */}
       <ProTable<API.RuleListItem, API.PageParams>
         headerTitle={'查询表格'}
         actionRef={actionRef}
@@ -412,7 +417,7 @@ const TableList: React.FC = () => {
         search={{
           labelWidth: 120,
         }}
-        scroll={{ x: 'max-content',y: 47 * 7  }}
+        scroll={{x: 'max-content', y: 47 * 7}}
         toolBarRender={() => [
           <Button
             type="primary"
@@ -424,6 +429,7 @@ const TableList: React.FC = () => {
             <PlusOutlined/> 新建
           </Button>,
         ]}
+
         request={async (
           params,
           sort: Record<string, SortOrder>,
@@ -431,16 +437,19 @@ const TableList: React.FC = () => {
         ) => {
           const res: any = await listInterfaceInfoByPageUsingGet({
             ...params,
-            sortField:"createTime",
+            sortField: "createTime",
             sortOrder: "descend"
           });
+          // 如果后端请求给你返回了接口信息
           if (res?.data) {
+            // 返回一个包含数据、成功状态和总数的对象
             return {
-              data: res.data.records || [],
+              data: res?.data.records || [],
               success: true,
               total: res?.data.total || 0,
             };
           } else {
+            // 如果数据不存在，返回一个空数组，失败状态和零总数
             return {
               data: [],
               success: false,
@@ -489,16 +498,14 @@ const TableList: React.FC = () => {
 
       <UpdateModal
         columns={columns}
-
         visible={updateModalOpen}
         onSubmit={async (value) => {
-
           const success = await handleUpdate(value);
           if (success) {
             handleUpdateModalOpen(false);
             setCurrentRow(undefined);
             if (actionRef.current) {
-              actionRef.current.reload();
+              actionRef.current?.reload();
             }
           }
         }}

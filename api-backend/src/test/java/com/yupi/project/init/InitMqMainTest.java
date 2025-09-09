@@ -24,7 +24,7 @@ class InitMqMainTest {
     void init_Mq(){
         try {
             ConnectionFactory factory = new ConnectionFactory();
-            factory.setHost("192.168.159.157");
+            factory.setHost("192.168.140.128");
             factory.setPort(5672);
             factory.setUsername("rabbit");
             factory.setPassword("123456");

@@ -116,16 +116,19 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
     public String refreshAccessKey(User user) {
         Long id = user.getId();
         String userAccount = user.getUserAccount();
+        String userPassword = user.getUserPassword();
         if (id <= 0 || StringUtils.isBlank(userAccount)) {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
         //重新获取一个签名
         String accessKey = DigestUtil.md5Hex(SALT + userAccount + RandomUtil.randomNumbers(5));
-        User newUser=new User();
+        String secretKey = DigestUtil.md5Hex(SALT + userAccount + userPassword + RandomUtil.randomNumbers(5));
+        User newUser = new User();
         newUser.setId(id);
         newUser.setAccessKey(accessKey);
-        if(!this.updateById(newUser)){
-            throw new BusinessException(ErrorCode.SYSTEM_ERROR,"签名更新失败");
+        newUser.setUserPassword(userPassword);
+        if (!this.updateById(newUser)) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "签名更新失败");
         }
         return accessKey;
     }

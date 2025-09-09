@@ -59,21 +59,20 @@ const ScrollList: React.FC<Props> = (props) => {
 
             <div className={"tags-group-wrapper"}>
               {
+
                 list.map(item => {
                   const toInterfaceRoute = `/one/interface_info/${item.id}`
                   return <>
                     <div className="tags-icon-item">
                       <span className={"dot"}>.</span>
-
                       <Link to={{
                         pathname: toInterfaceRoute
                       }} title={item.name}>
                         <Avatar
                           size={100}
-                          src={"https://img.api.aa1.cn/2023/06/19/ffdff1ee2d2ac.jpg"}
+                          src={"https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"}
                         />
                       </Link>
-
                       <Button className="ellipsis-text ellipsis-text-2" onClick={() => history.push(toInterfaceRoute)}
                               color="primary"
                               variant="filled">{item.name}</Button>
@@ -81,20 +80,19 @@ const ScrollList: React.FC<Props> = (props) => {
                   </>
                 })
               }
-              1
               {
-                list.length !== 20 && list.map(item => {
+                list.length !== 20 && list.map((item,index) => {
                   const toInterfaceRoute = `/one/interface_info/${item.id}`
                   return <>
                     <div className="tags-icon-item">
-                      <span className={"dot"}>.</span>
+                      <span className={"dot"}>.{index}</span>
 
                       <Link to={{
                         pathname: toInterfaceRoute
                       }}>
                         <Avatar
                           size={100}
-                          src={"https://img.api.aa1.cn/2023/06/19/ffdff1ee2d2ac.jpg"}
+                          src={"https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"}
                         />
                       </Link>
                       <Tooltip className="ellipsis-text ellipsis-text-2" placement="top"

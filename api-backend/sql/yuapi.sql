@@ -4,7 +4,7 @@
  Source Server         : 主镜像
  Source Server Type    : MySQL
  Source Server Version : 80027
- Source Host           : 192.168.159.157:3306
+ Source Host           : 192.168.140.128:3306
  Source Schema         : yuapi
 
  Target Server Type    : MySQL

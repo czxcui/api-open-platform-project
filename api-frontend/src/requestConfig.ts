@@ -39,8 +39,8 @@ export const requestConfig: RequestConfig = {
       const { data } = response as unknown as ResponseStructure;
       try {
         if (data.code !== 0) {
-          message.error(data.message)
-          // throw new Error(data.message)
+          // message.error(data.message)
+          throw new Error(data.message)
         }
       }catch (e){
         message.error("请求错误,"+e.message)

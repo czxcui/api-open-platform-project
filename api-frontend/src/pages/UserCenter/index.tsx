@@ -10,6 +10,7 @@ import {
 } from "@/services/api-backend/userController";
 import styles from './index.less';
 import {RedoOutlined, CopyTwoTone, PlusOutlined} from '@ant-design/icons';
+import CopyText from "@/components/CopyText/CopyText";
 
 const {Meta} = Card;
 /**
@@ -59,7 +60,7 @@ const UserCenter: React.FC = () => {
     }
   }
   const updateClick = async (values) => {
-    if (!data) {
+    if (!data && !data?.id) {
       return
     }
     setLoading(true)
@@ -81,8 +82,6 @@ const UserCenter: React.FC = () => {
   }
   useEffect(() => {
     loadData();
-
-
   }, []);
   return (
     <PageContainer title={'个人中心'} loading={loading}>
@@ -95,7 +94,6 @@ const UserCenter: React.FC = () => {
             style={{maxWidth: 600}}
             autoComplete="off"
             labelAlign={"left"}
-            // ref={formRef}
             form={formRef}
             onFinish={updateClick}
           >
@@ -129,12 +127,11 @@ const UserCenter: React.FC = () => {
               extra={<Button onClick={refreshAccessKey} icon={< RedoOutlined/>}>重新生成</Button>}>
           {data ? (
             <Descriptions column={1}>
-              <Descriptions.Item label="accessKey">  {data?.accessKey} <CopyTwoTone onClick={() => {
-                navigator.clipboard.writeText(data?.accessKey)
-              }} style={{marginLeft: 10}}/> </Descriptions.Item>
+              <Descriptions.Item label="accessKey">  {data?.accessKey} <CopyText text={data?.accessKey}/>
+              </Descriptions.Item>
             </Descriptions>
           ) : (
-            <></>
+            <>暂无凭证，请重新生成！！！</>
           )}
 
         </Card>

@@ -48,12 +48,13 @@ const Index: React.FC = () => {
   const [total, setTotal] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(1); // 当前页码
   const [randData, setRandData] = useState<API.InterfaceInfo[]>([]);
+  // searchTextMessage 搜索框参数
   const [searchTextMessage, setSearchTextMessage] = useState("")
-  const pageSize = 28; // 每页显示的Card数量
+  const pageSize = 10; // 每页显示的Card数量
   const newElement = document.getElementById("最新ApiList");
   const onPageChange = (page) => {
-    console.log(page)
     setCurrentPage(page);
+    // 更新分页后，页面滑倒到最新APIList
     setTimeout(() => scrollSmooth(), 400)
   };
 
@@ -64,12 +65,17 @@ const Index: React.FC = () => {
     }
     return <a>{page}</a>; // 正常渲染页码
   };
+
+  /**
+   * 保证在点击分页时，可以滑动到 最新ApiList
+   */
   const scrollSmooth = () => {
     if (newElement) {
       //scrollIntoView 的 { behavior: "smooth" } 参数确保页面平滑滚动到目标元素。
       newElement.scrollIntoView({behavior: "smooth", block: "start"});
     }
   }
+  //
   const loadData = async (current = 1, pageSize = pageSize, searchText: string) => {
     setLoading(true);
     try {
@@ -81,10 +87,8 @@ const Index: React.FC = () => {
         sortOrder: "descend",
         searchText
       });
-
       setList(res.data?.records ?? []);
       setTotal(res.data?.total ?? 0);
-
     } catch (error) {
       message.error('删除失败.' + error.message);
     }
@@ -94,6 +98,9 @@ const Index: React.FC = () => {
     history.push(`/one/interface_info/${id}`);
   }
 
+  /**
+   * 随机API
+   */
   const loadRandData = useCallback(
     throttle(async () => {
       try {
@@ -107,30 +114,37 @@ const Index: React.FC = () => {
 
       }
     }, 700), []);
+  /**
+   * 监听搜索框传来的关键词，通过关键词来进行查询
+   */
   useEffect(() => {
+    //订阅通信，联动搜索框组件
     const message = PubSub.subscribe('searchText', (msg, data) => {
-      // console.log(msg, data)
       setSearchTextMessage(data)
     });
-    loadRandData()
-
+    //退出index.tsx时要取消订阅
     return () => {
       PubSub.unsubscribe(message);
     }
   }, []);
+  //根据关键词刷新最新ApiList数据
   useEffect(() => {
     loadData(1, pageSize, searchTextMessage);
   }, [searchTextMessage]);
+
   useEffect(() => {
     loadData(currentPage, pageSize, searchTextMessage);
   }, [currentPage]);
   return (
 
     <PageContainer title={'在线接口开发平台'}>
+      {/*排行榜*/}
       <ToTopList />
       <div style={{marginBottom: 24}}></div>
+      {/*滚动List*/}
       <ScrollList/>
       <div style={{marginBottom: 24}}></div>
+      {/*随机API*/}
       <div>
         <Row gutter={[16, 16]} justify="space-between">
           <Col>
@@ -148,11 +162,12 @@ const Index: React.FC = () => {
             </Tooltip>
             <strong style={{color: "#425AEF"}}>{randData[0]?.userName} {" "}</strong> 的API:
             <a style={randStyle}
-               onClick={() => history.push(`/one/interface_info/${randData[0]?.id}`)}>{" "}{randData[0]?.name}</a>
+               onClick={() => goToInterfaceViewById?.(randData[0]?.id)}>{" "}{randData[0]?.name}</a>
           </div>
         </Card>
       </div>
       <div style={{marginBottom: 24}}></div>
+      {/*APIList*/}
       <div className="spin-container-index">
         <Row gutter={[16, 16]} justify="space-between">
           <Col>
@@ -162,22 +177,20 @@ const Index: React.FC = () => {
           </Col>
         </Row>
         <div style={{marginBottom: 8}}></div>
-
         <Spin tip="正在加载中..." size="large" spinning={loading}>
           <Row gutter={[16, 16]}>
             {
-              list.map((item, index) => (
+              list.map((item) => (
                 // eslint-disable-next-line react/jsx-key
                 <div style={{marginLeft: 4}}>
                   <Badge.Ribbon text="Api">
-                    <Col style={{paddingRight: 0}} key={index} xs={{span: 24}} sm={{span: 12}} lg={{span: 6}}>
-
+                    <Col style={{paddingRight: 0}} key={item?.id} xs={{span: 24}} sm={{span: 12}} lg={{span: 6}}>
                       <Card onClick={() => goToInterfaceViewById?.(item.id)} hoverable style={cardStyle}>
                         <div style={{display: 'flex', alignItems: 'center'}}>
                           <Badge count={99} overflowCount={10}>
                             <img
                               alt="avatar"
-                              src="https://img.api.aa1.cn/2023/06/19/ffdff1ee2d2ac.jpg"
+                              src="https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"
                               style={imgStyle}
                             />
                           </Badge>
@@ -212,8 +225,6 @@ const Index: React.FC = () => {
         onChange={onPageChange} // 页码变化时调用
         itemRender={itemRender} // 自定义分页渲染
       />
-
-
     </PageContainer>
   );
 };

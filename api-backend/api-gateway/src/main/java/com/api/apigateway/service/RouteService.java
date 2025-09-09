@@ -13,7 +13,7 @@ import java.util.List;
 public interface RouteService {
 
     /**
-     * 路由加载刷新 （刷新多节点的gateway路由，一个节点添加了新路由那么其他节点的gatewa也需要刷新路由）
+     * 路由加载刷新 （刷新多节点的gateway路由，一个节点添加了新路由那么其他节点的gateway也需要刷新路由）
      * @return 是否成功：true-成功，false-失败
      */
     public boolean loadAndRefresh();

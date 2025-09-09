@@ -18,13 +18,12 @@ import org.apache.dubbo.config.annotation.DubboReference;
 import org.reactivestreams.Publisher;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.cloud.gateway.route.RouteDefinitionWriter;
+import org.springframework.cloud.gateway.filter.factory.RemoveRequestHeaderGatewayFilterFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferFactory;
 import org.springframework.core.io.buffer.DataBufferUtils;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
@@ -46,7 +45,7 @@ import java.util.*;
 
 @Component
 @Slf4j
-public class CustomGlobalFilter implements GlobalFilter, Ordered {
+public class ApiGlobalFilter implements GlobalFilter, Ordered {
 
 
     @DubboReference
@@ -58,6 +57,14 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
     @Resource
     private APIInterfaceLogManager apiInterfaceLogManager;
 
+    /**
+     * 黑白名单
+     * 例如，如果某个远程地址频繁访问，我们可以将其添加到黑名单并拒绝访问。
+     * 现在我们来试试设置一个规则，如果请求的来源地址不是 127.0.0.1，就拒绝它的访问。
+     * ========
+     * 先写一个全局的常量。在这里我们用一个白名单，通常建议在权限管理中尽量使用白名单，少用黑名单。
+     * 白名单的原则是只允许特定的调用，这样可能会更加安全，或者你可以默认情况下全禁止。
+     */
     private static final List<String> IP_WHITE_LIST = Arrays.asList("127.0.0.1");
 
     private static final String INTERFACE_INFO_PATH = "http://localhost:8100";
@@ -65,27 +72,27 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
     /**
      * 1.用户发送请求到 API 网关
      *
-     * @param exchange
-     * @param chain
-     * @return
+     * @param exchange 路由交换机，我们所有的请求的信息、响应的信息、响应体、请求体都能从这里拿到。
+     * @param chain    责任链模式，因为我们的所有过滤器是按照从上到下的顺序依次执行，形成了一个链条。所以这里用了一个chain，
+     *                 如果当前过滤器对请求进行了过滤后发现可以放行，就要调用责任链中的next方法，相当于直接找到下一个过滤器，
+     *                 这里称为filter。有时候我们需要在责任链中使用 next，而在这里它使用了 filter 来找到下一个过滤器，从而正常地放行请求。
+     * @return Mono 其实是响应式编程的一种对象，类似于前端的 Promise
      */
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
-        log.info("-----------------CustomGlobalFilter-----------------");
+        log.info("-----------------ApiGlobalFilter-----------------");
         //2.请求日志
         ServerHttpRequest request = exchange.getRequest();
         String path = INTERFACE_INFO_PATH + request.getPath().value();
         String method = request.getMethod().toString();
-        log.info("请求唯一标识：" + request.getId());
-        log.info("请求路径：" + request.getPath());
-        log.info("请求方法：" + method);
-        log.info("请求参数：" + request.getQueryParams());
-        log.info("请求体：" + request.getHeaders().getFirst("body"));
-        log.info("请求头：" + request.getHeaders());
-        log.info("请求来源地址：" + request.getLocalAddress());
         String sourceAddress = Objects.requireNonNull(request.getLocalAddress()).getHostString();
+        log.info("\n请求唯一标识：{}\n请求路径：{}\n请求方法：{}\n请求参数：{}\n请求体：{}\n请求头：{}\n请求来源地址：{}\n请求来源地址：{}",
+                request.getId(), request.getPath(), method, request.getQueryParams(),
+                request.getHeaders().getFirst("body"), request.getHeaders(),
+                request.getLocalAddress(), request.getRemoteAddress());
         ServerHttpResponse response = exchange.getResponse();
         //3.访问控制-（黑白名单）
+        //直接返回了这个 Mono，它并不包含响应参数。相当于我们告诉程序，请求处理完成了，不需要再执行其他操作了。
 //        if (!IP_WHITE_LIST.contains(sourceAddress)) {
 //            //不在白名单内的地址，就让其访问
 //            response.setStatusCode(HttpStatus.FORBIDDEN);
@@ -98,24 +105,35 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
         String timestamp = headers.getFirst("timestamp");
         String sign = headers.getFirst("sign");
         String body = headers.getFirst("body");
-        User invokeUser = null;
-        try {
-            invokeUser = innerUserService.getInvokeUser(accessKey);
-        } catch (Exception e) {
-            log.error("getInvokeUser error", e);
-        }
-        if (invokeUser == null) {
-            return handleNoAuth(response);
-        }
+
+        // 直接校验如果随机数大于1万，则抛出异常，并提示"无权限"
         if (Long.parseLong(Objects.requireNonNull(nonce)) > 10000L) {
             return handleNoAuth(response);
         }
         // 时间和当前时间不能超过 5 分钟
-        long currentTime = System.currentTimeMillis() / 1000;
-        final long FIVE_MINUTES = 60 * 5L;
+        // 首先,获取当前时间的时间戳,以秒为单位
+        // System.currentTimeMillis()返回当前时间的毫秒数，除以1000后得到当前时间的秒数。
+        Long currentTime = System.currentTimeMillis() / 1000;
+        // 定义一个常量FIVE_MINUTES,表示五分钟的时间间隔(乘以60,将分钟转换为秒,得到五分钟的时间间隔)。
+        final Long FIVE_MINUTES = 60 * 5L;
+        // 判断当前时间与传入的时间戳是否相差五分钟或以上
+        // Long.parseLong(timestamp)将传入的时间戳转换成长整型
+        // 然后计算当前时间与传入时间戳之间的差值(以秒为单位),如果差值大于等于五分钟,则返回true,否则返回false
         if ((currentTime - Long.parseLong(timestamp)) >= FIVE_MINUTES) {
+            // 如果时间戳与当前时间相差五分钟或以上，调用handleNoAuth(response)方法进行处理
             return handleNoAuth(response);
         }
+
+        User invokeUser = null;
+        try {
+            invokeUser = innerUserService.getInvokeUser(accessKey);
+        } catch (Exception e) {
+            log.error("getInvokeUser error: {}", e.getMessage());
+        }
+        if (invokeUser == null) {
+            return handleNoAuth(response);
+        }
+
         // 实际情况中是从数据库中查出 secretKey
         String secretKey = invokeUser.getSecretKey();
         String serverSign = SignUtils.genSign(body, secretKey);
@@ -130,12 +148,13 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
             return handleNoAuth(response);
         }
         Map<String, String> bodyMap = gson.fromJson(body, Map.class);
+        //获取调用接口id
         String id = bodyMap.get("id");
         try {
 //            interfaceInfo = innerInterfaceInfoService.getInterfaceInfo(path, method);
             interfaceInfo = innerInterfaceInfoService.getInterfaceInfoById(id);
         } catch (Exception e) {
-            log.error("getInvokeUser error", e);
+            log.error("getInterfaceInfoById error: {}", e.getMessage());
         }
         if (interfaceInfo == null) {
             return handleNoAuth(response);
@@ -204,7 +223,7 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
                                         String data = new String(content, StandardCharsets.UTF_8); //data
                                         sb2.append(data);
                                         // 打印日志
-                                        log.info("响应结果：" + data);
+                                        log.info("响应结果：{}", data);
                                         return bufferFactory.wrap(content);
                                     }));
                         } else {
@@ -214,28 +233,28 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
                         return super.writeWith(body);
                     }
                 };
-                InterfaceInfoLog interfaceInfoLog = new InterfaceInfoLog();
-                interfaceInfoLog.setInterface_info_id(interfaceInfoId);
-                interfaceInfoLog.setUser_id(userId);
-                interfaceInfoLog.setCode(decoratedResponse.getStatusCode().value());
-                Gson gson=new Gson();
-                apiInterfaceLogManager.sendMessage(gson.toJson(interfaceInfoLog));
+                sendInterfaceInfoLog(interfaceInfoId, userId, decoratedResponse.getStatusCode().value(), null);
                 // 设置 response 对象为装饰过的
                 return chain.filter(exchange.mutate().response(decoratedResponse).build());
             }
             return chain.filter(exchange); // 降级处理返回数据
         } catch (Exception e) {
             log.error("网关处理响应异常" + e);
-            InterfaceInfoLog interfaceInfoLog = new InterfaceInfoLog();
-            interfaceInfoLog.setInterface_info_id(interfaceInfoId);
-            interfaceInfoLog.setUser_id(userId);
-            interfaceInfoLog.setCode(e.hashCode());
-            interfaceInfoLog.setMessage(e.getMessage());
-            Gson gson=new Gson();
-            apiInterfaceLogManager.sendMessage(gson.toJson(interfaceInfoLog));
+            sendInterfaceInfoLog(interfaceInfoId, userId, e.hashCode(), e.getMessage());
             return chain.filter(exchange);
         }
     }
+
+    private void sendInterfaceInfoLog(long interfaceInfoId, long userId, Integer code, String message) {
+        InterfaceInfoLog interfaceInfoLog = new InterfaceInfoLog();
+        interfaceInfoLog.setInterface_info_id(interfaceInfoId);
+        interfaceInfoLog.setUser_id(userId);
+        interfaceInfoLog.setCode(code);
+        interfaceInfoLog.setMessage(message);
+        Gson gson = new Gson();
+        apiInterfaceLogManager.sendMessage(gson.toJson(interfaceInfoLog));
+    }
+
 
     /**
      * 返回接口没有调用次数时，返回错误信息
@@ -269,6 +288,11 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
         return response.setComplete();
     }
 
+    /**
+     * 值越低优先级越高
+     *
+     * @return
+     */
     @Override
     public int getOrder() {
         return -1;

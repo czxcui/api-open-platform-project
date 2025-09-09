@@ -17,14 +17,14 @@ const ParamsTable: React.FC<Props> = (props) => {
     throttle(() => {
       // 处理按钮点击事件的逻辑
       if (form) {
-        form.submit(); // 调用表单的 submit 方法
+        form?.submit(); // 调用表单的 submit 方法
         // console.log(' form Button clicked',form);
       } else {
         submit?.()
         // console.log(' submit Button clicked');
       }
 
-    }, 0), // 1000 毫秒的节流时间
+    }, 1000), // 1000 毫秒的节流时间
     [form]
   );
   return (

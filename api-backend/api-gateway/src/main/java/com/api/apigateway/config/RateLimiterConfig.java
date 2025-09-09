@@ -54,6 +54,17 @@ public class RateLimiterConfig {
             log.info("请求体：" + request.getHeaders().getFirst("body"));
             log.info("请求头：" + request.getHeaders());
             log.info("请求来源地址：" + request.getLocalAddress());
+
+//            if (Long.parseLong(Objects.requireNonNull(nonce)) > 10000L) {
+//                return Mono.error(new IllegalArgumentException("参数不正确"));
+//            }
+//            // 时间和当前时间不能超过 5 分钟
+//            long currentTime = System.currentTimeMillis() / 1000;
+//            final long FIVE_MINUTES = 60 * 5L;
+//            if ((currentTime - Long.parseLong(timestamp)) >= FIVE_MINUTES) {
+//                return Mono.error(new IllegalArgumentException("参数不正确"));
+//            }
+
             User invokeUser = null;
             try {
                 invokeUser = innerUserService.getInvokeUser(accessKey);
@@ -64,20 +75,12 @@ public class RateLimiterConfig {
                 response.setStatusCode(HttpStatus.FORBIDDEN);
                 return Mono.error(new IllegalArgumentException("参数不正确"));
             }
-            if (Long.parseLong(Objects.requireNonNull(nonce)) > 10000L) {
-                return Mono.error(new IllegalArgumentException("参数不正确"));
-            }
-            // 时间和当前时间不能超过 5 分钟
-            long currentTime = System.currentTimeMillis() / 1000;
-            final long FIVE_MINUTES = 60 * 5L;
-            if ((currentTime - Long.parseLong(timestamp)) >= FIVE_MINUTES) {
-                return Mono.error(new IllegalArgumentException("参数不正确"));
-            }
-            String secretKey = invokeUser.getSecretKey();
-            String serverSign = SignUtils.genSign(body, secretKey);
-            if (sign == null || !sign.equals(serverSign)) {
-                return Mono.error(new IllegalArgumentException("参数不正确"));
-            }
+//
+//            String secretKey = invokeUser.getSecretKey();
+//            String serverSign = SignUtils.genSign(body, secretKey);
+//            if (sign == null || !sign.equals(serverSign)) {
+//                return Mono.error(new IllegalArgumentException("参数不正确"));
+//            }
             return Mono.just(RATE_LIMIT+invokeUser.getAccessKey());
         };
     }

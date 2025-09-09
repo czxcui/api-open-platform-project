@@ -51,29 +51,10 @@ const CreateModal: React.FC<Props> = (props) => {
         onCancel: () => onCancel?.(),
       }}
       submitTimeout={2000}
-      // submitter={{
-      //   render: (props, doms) => {
-      //     return [
-      //       ...doms,
-      //       <Button
-      //         htmlType="button"
-      //         onClick={() => {
-      //
-      //         }}
-      //         key="edit"
-      //       >
-      //         手动开始计数
-      //       </Button>,
-      //
-      //     ];
-      //   },
-      // }}
       onFinish={async (value) => {
         await onSubmit?.(value)
         return true
       }}
-
-
     >
       <ProForm.Group>
         <ProFormText
@@ -257,7 +238,6 @@ const CreateModal: React.FC<Props> = (props) => {
                   if (value) {
                     JSON.parse(value);
                   }
-
                   return Promise.resolve();
                 } catch (e) {
                   return Promise.reject(new Error('请求参数格式必须是json'));
@@ -268,10 +248,7 @@ const CreateModal: React.FC<Props> = (props) => {
         />
       </ProForm.Group>
       <ProForm.Group>
-
         <div style={{display: 'flex', alignItems: 'center'}}>
-
-
           <ProFormSelect
             request={async () => [
               {
@@ -284,7 +261,6 @@ const CreateModal: React.FC<Props> = (props) => {
               },
             ]}
             style={{flex: 1, marginRight: '30px'}}
-
             width="xs"
             name="method"
             label="请求方法"
@@ -303,7 +279,7 @@ const CreateModal: React.FC<Props> = (props) => {
               })
               try {
                 if(res?.data){
-                  console.log(res)
+                  // console.log(res)
                   message.success("测试成功,"+res?.message)
                 }
               }catch (e){
