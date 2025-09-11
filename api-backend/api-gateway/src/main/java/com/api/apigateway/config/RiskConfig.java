@@ -20,7 +20,7 @@ public class RiskConfig {
                 "qps_user_path","delta_user_path","entropy_ip","ip_hash_mod_1000","ua_hash_mod_1000"
         };
         // 模型放 resources/models/iforest.onnx
-        return new OnnxIsolationScorer("classpath:models/iforest.onnx", ORDER, null);
+        return new OnnxIsolationScorer("classpath:models/iforest.onnx", ORDER, "scores");
     }
     @Bean public RiskService riskService(FeatureExtractor f, RulesEngine r, ModelScorer m){ return new RiskService(f,r,m); }
 

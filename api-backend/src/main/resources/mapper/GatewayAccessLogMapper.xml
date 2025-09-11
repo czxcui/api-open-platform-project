@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yupi.project.mapper.GatewayAccessLogMapper">
+
+    <resultMap id="BaseResultMap" type="com.api.common.model.entity.GatewayAccessLog">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="requestId" column="request_id" jdbcType="VARCHAR"/>
+            <result property="createdAt" column="created_at" jdbcType="TIMESTAMP"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="ak" column="ak" jdbcType="VARCHAR"/>
+            <result property="interfaceInfoId" column="interface_info_id" jdbcType="BIGINT"/>
+            <result property="path" column="path" jdbcType="VARCHAR"/>
+            <result property="method" column="method" jdbcType="VARCHAR"/>
+            <result property="ip" column="ip" jdbcType="VARCHAR"/>
+            <result property="ua" column="ua" jdbcType="VARCHAR"/>
+            <result property="headerCnt" column="header_cnt" jdbcType="INTEGER"/>
+            <result property="paramCnt" column="param_cnt" jdbcType="INTEGER"/>
+            <result property="querySize" column="query_size" jdbcType="INTEGER"/>
+            <result property="bodySize" column="body_size" jdbcType="INTEGER"/>
+            <result property="code" column="code" jdbcType="INTEGER"/>
+            <result property="latencyMs" column="latency_ms" jdbcType="INTEGER"/>
+            <result property="success" column="success" jdbcType="TINYINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,request_id,created_at,
+        user_id,ak,interface_info_id,
+        path,method,ip,
+        ua,header_cnt,param_cnt,
+        query_size,body_size,code,
+        latency_ms,success
+    </sql>
+</mapper>

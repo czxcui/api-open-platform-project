@@ -1,5 +1,5 @@
 #Dubbo cache
-#Tue Sep 09 14:56:59 CST 2025
+#Thu Sep 11 20:39:58 CST 2025
 com.api.common.service.InnerUserInterfaceInfoService=["dubbo-springboot-demo-provider"]
 com.api.common.service.InnerUserService=["dubbo-springboot-demo-provider"]
 com.api.common.service.InnerInterfaceInfoService=["dubbo-springboot-demo-provider"]

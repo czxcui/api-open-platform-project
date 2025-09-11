@@ -357,7 +357,7 @@ public class InterfaceInfoController {
         // 获取api网关地址
         List<ServerDto> serverDtoList = (List<ServerDto>) redisTemplate.opsForValue().get(RedisConstant.SERVER_IP_LIST_KEY);
         ServerDto serverDto = serverDtoList.get(0);
-        //todo 调用接口和测试接口要进行分开，因为有的接口时免费的和付费的，付费的接口会提供测试接口
+        //todo 调用接口和测试接口要进行分开，因为有的接口是免费的和付费的，付费的接口会提供测试接口
         if (!(id == null || interfaceInfoInvokeRequest.getId() <= 0)) {
             // 判断是否存在
             InterfaceInfo oldInterfaceInfo = interfaceInfoService.getById(id);

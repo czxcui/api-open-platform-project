@@ -10,7 +10,7 @@ import java.util.Map;
  */
 public class RulesEngine {
 
-    /** 返回规则风险分（0~1），命中严重规则可直接抬分到 0.8+ */
+    /** 返回规则风险分（0~1），命中严重规则可直接抬分到 0.8+  (0 表示正常、1 表示异常)*/
     public double eval(RiskContext c, FeatureVector fv, Map<String,String> tagsOut){
         double score = 0.0;
 

@@ -9,6 +9,7 @@ import com.api.common.service.InnerInterfaceInfoService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.cloud.gateway.event.RefreshRoutesEvent;
 import org.springframework.cloud.gateway.filter.FilterDefinition;
 import org.springframework.cloud.gateway.handler.predicate.PredicateDefinition;
@@ -16,6 +17,7 @@ import org.springframework.cloud.gateway.route.RedisRouteDefinitionRepository;
 import org.springframework.cloud.gateway.route.RouteDefinition;
 import org.springframework.cloud.gateway.route.RouteDefinitionWriter;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 import reactor.core.publisher.Mono;
@@ -87,7 +89,15 @@ public class RouteServiceImpl implements RouteService {
     }
 
 
-    @PostConstruct
+    /**
+     *  @PostConstruct 发生在 Bean 初始化完成但应用还没完全就绪的时候（Context 还在 refresh），此时：
+     * Dubbo 的远程引用可能尚未可用 / Provider 还在启动或尚未注册到注册中心。
+     * Nacos/注册中心初始化、服务订阅、路由表还在构建。
+     * 你在 @PostConstruct 里调用远端 listInterfaceInfos()，很容易首调超时，进而让容器启动失败。
+     *
+     * @EventListener(ApplicationReadyEvent.class) 在 整个应用启动完成、WebServer 就绪、Dubbo/注册中心订阅完成后触发，这时再调 RPC 基本都能成功，所以“不会出问题”。
+     */
+    @EventListener(ApplicationReadyEvent.class)
     private void initRoutes(){
         log.info("---------------初始化路由-----------------");
         this.loadAndRefresh();

@@ -1,5 +1,6 @@
 package com.api.apigateway.filter;
 
+import cn.hutool.core.lang.UUID;
 import cn.hutool.json.JSONUtil;
 import com.api.apiclientsdk.utils.SignUtils;
 import com.api.common.common.ErrorCode;
@@ -13,6 +14,7 @@ import com.api.common.service.InnerUserInterfaceInfoService;
 import com.api.common.service.InnerUserService;
 import com.google.gson.Gson;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.LocaleUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.reactivestreams.Publisher;
@@ -46,6 +48,13 @@ import java.util.*;
 @Component
 @Slf4j
 public class ApiGlobalFilter implements GlobalFilter, Ordered {
+
+    public static final String ATTR_START_NANOS="risk.startNanos";
+
+    public static final String ATTR_CREATE_AT="risk.createAt";
+
+    public static final String ATTR_REQUEST_ID="risk.requestId";
+    public static final String ATTR_USER_ID="risk.userId";
 
 
     @DubboReference
@@ -81,6 +90,14 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         log.info("-----------------ApiGlobalFilter-----------------");
+        exchange.getAttributes().put(ATTR_START_NANOS,System.nanoTime());
+        //createAt请求到网关的时间（毫秒时间戳）
+        exchange.getAttributes().put(ATTR_CREATE_AT, System.currentTimeMillis());
+        //requestId：优先复用上游传入的 X-Request-Id；没有就生成
+        String incoming=exchange.getRequest().getHeaders().getFirst("X-Request-Id");
+        String requestId=(StringUtils.isEmpty(incoming))? UUID.randomUUID().toString():incoming;
+        exchange.getAttributes().put(ATTR_REQUEST_ID,requestId);
+
         //2.请求日志
         ServerHttpRequest request = exchange.getRequest();
         String path = INTERFACE_INFO_PATH + request.getPath().value();
@@ -127,6 +144,7 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
         User invokeUser = null;
         try {
             invokeUser = innerUserService.getInvokeUser(accessKey);
+            exchange.getAttributes().put(ATTR_USER_ID,invokeUser.getId());
         } catch (Exception e) {
             log.error("getInvokeUser error: {}", e.getMessage());
         }
@@ -250,7 +268,7 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
         interfaceInfoLog.setInterface_info_id(interfaceInfoId);
         interfaceInfoLog.setUser_id(userId);
         interfaceInfoLog.setCode(code);
-        interfaceInfoLog.setMessage(message);
+        interfaceInfoLog.setMessage(code == 200 ? "OK" : message);
         Gson gson = new Gson();
         apiInterfaceLogManager.sendMessage(gson.toJson(interfaceInfoLog));
     }
@@ -295,6 +313,6 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
      */
     @Override
     public int getOrder() {
-        return -1;
+        return -20;
     }
 }

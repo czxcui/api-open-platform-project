@@ -25,10 +25,10 @@ spring:
     database: 0
   rabbitmq:
     host: 192.168.140.128
-    port: 5671
+    port: 5672
     username: rabbit
     password: 123456
-
+    virtual-host: /
 server:
   port: 7529
   servlet:

@@ -105,8 +105,8 @@ const Index: React.FC = () => {
   const loadRandData = useCallback(
     throttle(async () => {
       try {
-        const res = await listUsingGet({
-          topK: 1
+        const res = await getInterfaceInfoRandUsingGet({
+          size: 1
         });
         if (res?.code === 0) {
           setRandData(res?.data || [])

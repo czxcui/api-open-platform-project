@@ -2,11 +2,14 @@ package com.yupi.project.mq;
 
 import com.api.common.common.ErrorCode;
 import com.api.common.constant.APIInterfaceMqConstant;
+import com.api.common.model.entity.GatewayAccessLog;
 import com.api.common.model.entity.InterfaceInfoLog;
 import com.google.gson.Gson;
 import com.rabbitmq.client.Channel;
 import com.yupi.project.exception.BusinessException;
+import com.yupi.project.service.GatewayAccessLogService;
 import com.yupi.project.service.InterfaceInfoLogService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -24,16 +27,19 @@ import java.io.IOException;
  */
 
 @Component
+@RequiredArgsConstructor
 @Slf4j
 public class APIMessageConsumer {
 
 
-    @Resource
-    private InterfaceInfoLogService interfaceInfoLogService;
+
+    private final InterfaceInfoLogService interfaceInfoLogService;
+    private final GatewayAccessLogService  gatewayAccessLogService;
+
 
     @RabbitListener(queues = {APIInterfaceMqConstant.API_INTERFACE_LOG_QUEUE}, ackMode = "MANUAL")
     public void receiveMessage(String message, Channel channel, @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) throws IOException {
-        log.info("-------------添加接口日志 APIMessageConsumer-------------");
+        log.info("-------------添加接口日志 APIMessageConsumer : {}-------------",APIInterfaceMqConstant.API_INTERFACE_LOG_QUEUE);
         log.info("receiveMessage api_interface_log   exchange={} queue={} route_key={} delivery_tag={} message={}",
                 APIInterfaceMqConstant.API_INTERFACE_LOG_EXCHANGE,
                 APIInterfaceMqConstant.API_INTERFACE_LOG_QUEUE,
@@ -64,4 +70,43 @@ public class APIMessageConsumer {
         }
 
     }
+
+    /**
+     * 消费api_gateway_access_log_queue的信息
+     */
+    @RabbitListener(queues = {APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE},ackMode = "MANUAL")
+    public void receiveAALMessage(String message, Channel channel, @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) throws IOException {
+        log.info("-------------添加日志 APIMessageConsumer ：{}-------------",APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE);
+        log.info("receiveMessage api_interface_log   exchange={} queue={} route_key={} delivery_tag={} message={}",
+                APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_EXCHANGE,
+                APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE,
+                APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_ROUTE_KEY,
+                deliveryTag,
+                message
+        );
+        if(StringUtils.isBlank(message)){
+            channel.basicNack(deliveryTag,false,false);
+            throw new BusinessException(ErrorCode.OPERATION_ERROR,"消息为空");
+        }
+
+        try {
+            Gson gson=new Gson();
+            GatewayAccessLog gatewayAccessLog = gson.fromJson(message, GatewayAccessLog.class);
+            if(gatewayAccessLog==null){
+                channel.basicNack(deliveryTag,false,false);
+                throw new BusinessException(ErrorCode.OPERATION_ERROR,"消息为空");
+            }
+            if(!gatewayAccessLogService.save(gatewayAccessLog)){
+                channel.basicNack(deliveryTag,false,false);
+                throw new BusinessException(ErrorCode.SYSTEM_ERROR,"保存失败");
+            }
+            channel.basicAck(deliveryTag,false);
+        }catch (Exception e){
+            channel.basicNack(deliveryTag, false, false);
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR);
+        }
+
+    }
+
+
 }

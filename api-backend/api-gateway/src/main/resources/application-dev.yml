@@ -12,9 +12,10 @@ spring:
     dbs: 0,1,2
   rabbitmq:
     host: 192.168.140.128
-    port: 5671
+    port: 5672
     username: rabbit
     password: 123456
+    virtual-host: /
 logging:
   level:
     org:

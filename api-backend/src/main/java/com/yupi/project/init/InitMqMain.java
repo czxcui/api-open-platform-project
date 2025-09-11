@@ -18,9 +18,10 @@ public class InitMqMain {
         try {
             ConnectionFactory factory = new ConnectionFactory();
             factory.setHost("192.168.140.128");
-            factory.setPort(5671);
+            factory.setPort(5672);
             factory.setUsername("rabbit");
             factory.setPassword("123456");
+            factory.setVirtualHost("/");
             Connection connection = factory.newConnection();
             Channel channel = connection.createChannel();
             channel.exchangeDeclare(APIInterfaceMqConstant.API_INTERFACE_LOG_EXCHANGE, "direct");
@@ -40,6 +41,15 @@ public class InitMqMain {
                     APIInterfaceMqConstant.API_DYNAMIC_ROUTE_EXCHANGE,
                     APIInterfaceMqConstant.API_DYNAMIC_REFRESH_ROUTE_ROUTE_KEY);
 
+
+            Channel channel3 = connection.createChannel();
+            channel1.exchangeDeclare(APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_EXCHANGE, "direct");
+            channel3.queueDeclare(APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE, true, false, false, null);
+            channel3.queueBind(APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE,
+                    APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_EXCHANGE,
+                    APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_ROUTE_KEY);
+
+            channel3.close();
             channel2.close();
             channel1.close();
             channel.close();
