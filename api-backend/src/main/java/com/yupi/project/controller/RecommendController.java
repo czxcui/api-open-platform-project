@@ -1,14 +1,27 @@
 package com.yupi.project.controller;
 
+import cn.hutool.core.collection.CollUtil;
+import com.api.common.common.BaseResponse;
+import com.api.common.common.ErrorCode;
+import com.api.common.common.ResultUtils;
+import com.api.common.model.entity.InterfaceInfo;
+import com.api.common.model.entity.User;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.yupi.project.exception.BusinessException;
 import com.yupi.project.recommend.model.dto.PlacementItem;
 import com.yupi.project.recommend.model.dto.RecommendItem;
 import com.yupi.project.recommend.service.PlacementService;
 import com.yupi.project.recommend.service.RecommendService;
+import com.yupi.project.service.InterfaceInfoService;
+import com.yupi.project.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/reco")
@@ -17,19 +30,41 @@ public class RecommendController {
 
     private final RecommendService recommendService;
     private final PlacementService placementService;
+    private final UserService userService;
+    private final InterfaceInfoService interfaceInfoService;
 
-    /** 个性化推荐 */
+
+    /**
+     * 个性化推荐
+     */
     @GetMapping("/list")
-    public List<RecommendItem> list(@RequestParam Long userId,
-                                    @RequestParam(defaultValue = "10") int topK) {
-        return recommendService.recommendForUser(userId, topK);
+    public BaseResponse<List<InterfaceInfo>> list(@RequestParam(defaultValue = "10") int topK, HttpServletRequest request) {
+
+        if (request == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User user = userService.getLoginUser(request);
+        List<RecommendItem> recommendItems = recommendService.recommendForUser(user.getId(), topK);
+        if(CollUtil.isEmpty(recommendItems)){
+            return ResultUtils.success( new ArrayList<>());
+        }
+        List<Long> interfaceIds = recommendItems.stream().map(RecommendItem::getInterfaceId).collect(Collectors.toList());
+
+        QueryWrapper<InterfaceInfo> queryWrapper = new QueryWrapper<>();
+        queryWrapper.select("id", "name","imageUrl");
+        queryWrapper.in("id",interfaceIds);
+        return ResultUtils.success(interfaceInfoService.list(queryWrapper));
     }
 
     /** 智能运营位（趋势/飙升/新品） */
     @GetMapping("/placements")
-    public List<PlacementItem> placements(@RequestParam Long userId,
-                                          @RequestParam(defaultValue = "5") int eachTopK) {
-        return placementService.placementsForUser(userId, eachTopK);
+    public List<PlacementItem> placements(
+                                          @RequestParam(defaultValue = "5") int eachTopK, HttpServletRequest request) {
+        if (request == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User user = userService.getLoginUser(request);
+        return placementService.placementsForUser(user.getId(), eachTopK);
     }
 
     /** 手动重建（也有定时构建） */

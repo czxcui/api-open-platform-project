@@ -8563,3 +8563,269 @@ com.alibaba.nacos.api.exception.NacosException: Client not connected, current st
 2025-09-09 13:07:00.504 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
 2025-09-09 15:01:50.389 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialWatcher] [null] CredentialWatcher is stopped
 2025-09-09 15:01:50.389 INFO [DubboShutdownHook:c.a.n.c.a.r.i.CredentialService] [null] CredentialService is freed
+2025-09-11 08:17:19.708 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:17:19.712 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:17:19.716 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:17:19.755 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:17:19.761 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:17:21.232 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [17b069d9-9046-4ba6-ae96-6095b417d707_config-0] Connected,notify listen context...
+2025-09-11 08:17:21.264 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:17:23.716 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:17:23.716 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:17:23.735 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:17:23.812 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:17:23.812 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:23.847 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:17:23.847 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:17:23.857 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:17:23.857 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:17:23.929 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:17:23.929 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:24.180 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:17:24.180 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:17:24.180 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:17:24.315 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [417b4401-bc17-4cea-a250-445665191439_config-0] Connected,notify listen context...
+2025-09-11 08:17:26.712 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:17:26.712 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:50.246 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:17:50.246 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:17:50.247 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:17:50.265 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:17:50.268 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:17:51.484 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [04fa6aad-75a1-4500-86a8-d964ebeaeca1_config-0] Connected,notify listen context...
+2025-09-11 08:17:51.518 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:17:52.979 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:17:52.979 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:17:52.984 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:17:53.018 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:17:53.018 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:53.034 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:17:53.035 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:17:53.043 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:17:53.043 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:17:53.173 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:17:53.173 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:17:53.174 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:17:53.174 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:17:53.182 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:17:53.183 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:53.392 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:17:53.392 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:17:53.392 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:17:53.427 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:17:53.427 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:17:53.439 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:17:53.439 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:17:53.513 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [ad33c959-c7f8-47fc-af16-47e160fdc4cc_config-0] Connected,notify listen context...
+2025-09-11 08:17:53.646 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:17:53.646 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:17:53.713 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:17:53.713 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:19:36.334 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:19:36.334 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:19:36.336 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:19:36.354 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:19:36.357 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:19:37.367 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [655e7896-dd3f-45ee-aa9e-765af574b58c_config-0] Connected,notify listen context...
+2025-09-11 08:19:37.390 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:19:38.809 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:19:38.809 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:19:38.815 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:19:38.841 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:19:38.841 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:19:38.853 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:19:38.853 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:19:38.857 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:19:38.857 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:19:38.965 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:19:38.965 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:19:38.966 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:19:38.966 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:19:38.972 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:19:38.972 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:19:39.181 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:19:39.181 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:19:39.181 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:19:39.207 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:19:39.207 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:19:39.218 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:19:39.218 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:19:39.293 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [11a87f43-606b-480c-9f74-d1603065f14b_config-0] Connected,notify listen context...
+2025-09-11 08:19:39.424 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:19:39.424 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:19:39.476 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:19:39.476 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:20:03.183 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:20:03.184 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:20:03.185 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:20:03.197 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:20:03.199 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:20:04.213 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [9ec15a08-50f0-4851-8dbb-3b1a2ee04079_config-0] Connected,notify listen context...
+2025-09-11 08:20:04.238 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:20:05.652 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:20:05.652 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:20:05.657 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:20:05.682 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:20:05.682 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:20:05.693 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:20:05.693 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:20:05.698 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:20:05.698 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:20:05.809 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:20:05.809 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:20:05.810 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:20:05.810 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:20:05.816 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:20:05.816 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:20:06.023 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:20:06.023 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:20:06.023 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:20:06.050 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:20:06.050 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:20:06.059 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:20:06.059 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:20:06.137 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [e90fcb26-5218-4701-95f4-7df50fa1abf8_config-0] Connected,notify listen context...
+2025-09-11 08:20:06.264 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:20:06.264 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:20:06.309 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:20:06.309 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:21:29.770 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:21:29.771 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:21:29.772 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:21:29.792 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:21:29.795 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:21:30.935 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [83af095a-4f3b-4fb2-8c43-c6eafd2e0e15_config-0] Connected,notify listen context...
+2025-09-11 08:21:30.964 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:21:32.456 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:21:32.456 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:21:32.460 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:21:32.488 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:21:32.490 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:21:32.505 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:21:32.505 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:21:32.510 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:21:32.510 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:21:32.622 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:21:32.622 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:21:32.623 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:21:32.623 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:21:32.627 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:21:32.627 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:21:32.836 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:21:32.837 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:21:32.837 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:21:32.864 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:21:32.864 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:21:32.873 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:21:32.873 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:21:32.950 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [7a97050d-a9ea-4145-a419-5b498a2378b8_config-0] Connected,notify listen context...
+2025-09-11 08:21:33.077 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:21:33.077 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:21:33.123 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:21:33.123 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:23:01.250 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:23:01.250 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:23:01.251 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:23:01.263 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:23:01.267 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:23:02.278 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f8e4bb56-554e-433d-8ef5-bd247e56bd86_config-0] Connected,notify listen context...
+2025-09-11 08:23:02.300 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:23:03.649 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:23:03.649 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:23:03.654 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:23:03.685 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:23:03.685 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:23:03.696 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:23:03.696 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:23:03.701 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:23:03.701 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:23:03.804 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:23:03.804 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:23:03.804 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:23:03.804 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:23:03.809 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:23:03.809 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:23:04.018 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:23:04.018 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:23:04.018 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:23:04.044 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:23:04.044 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:23:04.054 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:23:04.054 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:23:04.131 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [6c5055e5-f612-41dc-af01-38b719b14a0b_config-0] Connected,notify listen context...
+2025-09-11 08:23:04.258 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:23:04.258 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:23:04.305 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:23:04.305 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:12.524 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f8e4bb56-554e-433d-8ef5-bd247e56bd86_config-0] DisConnected,clear listen context...
+2025-09-11 08:24:12.524 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [6c5055e5-f612-41dc-af01-38b719b14a0b_config-0] DisConnected,clear listen context...
+2025-09-11 08:24:12.524 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [6c5055e5-f612-41dc-af01-38b719b14a0b_config-0] Connected,notify listen context...
+2025-09-11 08:24:12.524 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f8e4bb56-554e-433d-8ef5-bd247e56bd86_config-0] Connected,notify listen context...
+2025-09-11 08:24:25.127 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:24:25.127 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:24:25.129 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:24:25.144 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:24:25.147 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:24:26.188 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [ef00d8a9-c1b7-4959-9e7c-9148a812c3ee_config-0] Connected,notify listen context...
+2025-09-11 08:24:26.212 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:24:27.578 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:24:27.579 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:24:27.584 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:24:27.608 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:24:27.609 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:27.618 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:24:27.618 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:27.623 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:24:27.623 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:27.723 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:24:27.723 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:24:27.723 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:24:27.723 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:24:27.728 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:24:27.728 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:27.934 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:24:27.936 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:24:27.936 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:24:27.960 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:24:27.960 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:27.968 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:24:27.968 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:28.045 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [a7e674f8-7abb-4fb2-a224-2ba2d6785cf0_config-0] Connected,notify listen context...
+2025-09-11 08:24:28.170 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:24:28.170 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:24:28.218 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:24:28.218 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:54.035 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [req-serv] nacos-server port:8848
+2025-09-11 08:24:54.036 INFO [restartedMain:c.a.n.c.u.ParamUtil] [settings] [http-client] connect timeout:1000
+2025-09-11 08:24:54.036 INFO [restartedMain:c.a.n.c.u.ParamUtil] PER_TASK_CONFIG_SIZE: 3000.0
+2025-09-11 08:24:54.051 INFO [restartedMain:c.a.n.c.a.r.i.CredentialWatcher] null No credential found
+2025-09-11 08:24:54.054 INFO [restartedMain:c.a.n.c.c.i.LocalConfigInfoProcessor] LOCAL_SNAPSHOT_PATH:86176\nacos\config
+2025-09-11 08:24:55.125 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [b0ac299b-156d-444b-8a22-8f7c1a7e97d6_config-0] Connected,notify listen context...
+2025-09-11 08:24:55.153 INFO [restartedMain:c.a.n.c.c.i.Limiter] limitTime:5.0
+2025-09-11 08:24:56.528 INFO [restartedMain:c.a.n.c.c.i.CacheData] nacos.cache.data.init.snapshot = true 
+2025-09-11 08:24:56.528 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.migration+DUBBO_SERVICEDISCOVERY_MIGRATION
+2025-09-11 08:24:56.532 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.migration, group=DUBBO_SERVICEDISCOVERY_MIGRATION, cnt=1
+2025-09-11 08:24:56.554 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:24:56.554 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:56.568 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.condition-router+dubbo
+2025-09-11 08:24:56.568 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:56.570 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.condition-router+dubbo
+2025-09-11 08:24:56.570 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:56.668 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.MESHAPPRULE+dubbo
+2025-09-11 08:24:56.669 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.MESHAPPRULE, group=dubbo, cnt=1
+2025-09-11 08:24:56.669 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] dubbo-springboot-demo-provider.tag-router+dubbo
+2025-09-11 08:24:56.669 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=dubbo-springboot-demo-provider.tag-router, group=dubbo, cnt=1
+2025-09-11 08:24:56.674 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService::.configurators+dubbo
+2025-09-11 08:24:56.674 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:56.881 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.u.JvmUtil] isMultiInstance:false
+2025-09-11 08:24:56.883 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerUserService+mapping
+2025-09-11 08:24:56.883 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-1:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerUserService, group=mapping, cnt=1
+2025-09-11 08:24:56.908 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.condition-router+dubbo
+2025-09-11 08:24:56.909 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.condition-router, group=dubbo, cnt=1
+2025-09-11 08:24:56.918 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService::.configurators+dubbo
+2025-09-11 08:24:56.918 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService::.configurators, group=dubbo, cnt=1
+2025-09-11 08:24:56.993 INFO [com.alibaba.nacos.client.remote.worker:c.a.n.c.c.i.ClientWorker] [f9cb29aa-128f-4400-995e-2103be313704_config-0] Connected,notify listen context...
+2025-09-11 08:24:57.122 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] com.api.common.service.InnerInterfaceInfoService+mapping
+2025-09-11 08:24:57.122 INFO [Dubbo-framework-mapping-refreshing-scheduler-thread-2:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=com.api.common.service.InnerInterfaceInfoService, group=mapping, cnt=1
+2025-09-11 08:24:57.166 INFO [restartedMain:c.a.n.c.c.i.ClientWorker] [fixed-localhost_8848] [subscribe] org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators+dubbo
+2025-09-11 08:24:57.166 INFO [restartedMain:c.a.n.c.c.i.CacheData] [fixed-localhost_8848] [add-listener] ok, tenant=, dataId=org.apache.dubbo.metadata.MetadataService:1.0.0:dubbo-springboot-demo-provider.configurators, group=dubbo, cnt=1

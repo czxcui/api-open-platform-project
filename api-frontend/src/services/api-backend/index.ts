@@ -7,6 +7,7 @@ import * as basicErrorController from './basicErrorController';
 import * as interfaceInfoController from './interfaceInfoController';
 import * as interfaceInfoLogController from './interfaceInfoLogController';
 import * as postController from './postController';
+import * as recommendController from './recommendController';
 import * as userController from './userController';
 import * as userInterfaceInfoController from './userInterfaceInfoController';
 export default {
@@ -15,6 +16,7 @@ export default {
   interfaceInfoController,
   interfaceInfoLogController,
   postController,
+  recommendController,
   userController,
   userInterfaceInfoController,
 };

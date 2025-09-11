@@ -5,7 +5,8 @@ import "@/pages/Index/components/ScrollList/scrollList.less"
 import {getInterfaceInfoRandUsingGet} from "@/services/api-backend/interfaceInfoController";
 import {Link} from "@umijs/max";
 import {history} from '@@/exports';
-import {RightCircleFilled, PartitionOutlined, ShopOutlined} from "@ant-design/icons"; // 用于样式处理
+import {RightCircleFilled, PartitionOutlined, ShopOutlined} from "@ant-design/icons";
+import {listUsingGet} from "@/services/api-backend/recommendController"; // 用于样式处理
 export type Props = {
   onCancel: () => void;
   onSubmit: (values: API.InterfaceInfo) => Promise<void>;
@@ -19,9 +20,10 @@ const ScrollList: React.FC<Props> = (props) => {
   const pageSize = 12
   const loadList = async () => {
     setScrollLoading(true)
-    const res = await getInterfaceInfoRandUsingGet({
-      size: pageSize
+    const res = await listUsingGet({
+      topK: pageSize
     })
+    console.log(123,res)
     try {
       if (res.code === 0) {
         setList(res.data || [])
@@ -59,11 +61,10 @@ const ScrollList: React.FC<Props> = (props) => {
 
             <div className={"tags-group-wrapper"}>
               {
-
                 list.map(item => {
                   const toInterfaceRoute = `/one/interface_info/${item.id}`
                   return <>
-                    <div className="tags-icon-item">
+                    <div className="tags-icon-item" key={item.id}>
                       <span className={"dot"}>.</span>
                       <Link to={{
                         pathname: toInterfaceRoute

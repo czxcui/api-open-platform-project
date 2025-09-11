@@ -1,127 +1,127 @@
 declare namespace API {
   type BaseResponseboolean = {
     code?: number;
-    data?: Record<string, any>;
+    data?: boolean;
     message?: string;
   };
 
   type BaseResponseInterfaceInfoLog = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfoLog;
     message?: string;
   };
 
   type BaseResponseInterfaceInfoLogListVo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfoLogListVo;
     message?: string;
   };
 
   type BaseResponseInterfaceInfoVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfoVO;
     message?: string;
   };
 
   type BaseResponseListInterfaceInfo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfo[];
     message?: string;
   };
 
   type BaseResponseListInterfaceInfoRandVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfoRandVO[];
     message?: string;
   };
 
   type BaseResponseListInterfaceInfoVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: InterfaceInfoVO[];
     message?: string;
   };
 
   type BaseResponseListPost = {
     code?: number;
-    data?: Record<string, any>;
+    data?: Post[];
     message?: string;
   };
 
   type BaseResponseListUserInterfaceInfo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: UserInterfaceInfo[];
     message?: string;
   };
 
   type BaseResponseListUserVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: UserVO[];
     message?: string;
   };
 
   type BaseResponselong = {
     code?: number;
-    data?: Record<string, any>;
+    data?: number;
     message?: string;
   };
 
   type BaseResponsePageInterfaceInfo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: PageInterfaceInfo;
     message?: string;
   };
 
   type BaseResponsePageInterfaceInfoLog = {
     code?: number;
-    data?: Record<string, any>;
+    data?: PageInterfaceInfoLog;
     message?: string;
   };
 
   type BaseResponsePagePost = {
     code?: number;
-    data?: Record<string, any>;
+    data?: PagePost;
     message?: string;
   };
 
   type BaseResponsePageUserInterfaceInfo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: PageUserInterfaceInfo;
     message?: string;
   };
 
   type BaseResponsePageUserVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: PageUserVO;
     message?: string;
   };
 
   type BaseResponsePost = {
     code?: number;
-    data?: Record<string, any>;
+    data?: Post;
     message?: string;
   };
 
   type BaseResponsestring = {
     code?: number;
-    data?: Record<string, any>;
+    data?: string;
     message?: string;
   };
 
   type BaseResponseUser = {
     code?: number;
-    data?: Record<string, any>;
+    data?: User;
     message?: string;
   };
 
   type BaseResponseUserInterfaceInfo = {
     code?: number;
-    data?: Record<string, any>;
+    data?: UserInterfaceInfo;
     message?: string;
   };
 
   type BaseResponseUserVO = {
     code?: number;
-    data?: Record<string, any>;
+    data?: UserVO;
     message?: string;
   };
 
@@ -436,6 +436,11 @@ declare namespace API {
     userRole?: string;
   };
 
+  type listUsingGETParams = {
+    /** topK */
+    topK?: number;
+  };
+
   type ModelAndView = {
     empty?: boolean;
     model?: Record<string, any>;
@@ -526,7 +531,7 @@ declare namespace API {
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Record<string, any>[];
+    records?: InterfaceInfo[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -539,7 +544,7 @@ declare namespace API {
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Record<string, any>[];
+    records?: InterfaceInfoLog[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -552,7 +557,7 @@ declare namespace API {
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Record<string, any>[];
+    records?: Post[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -565,7 +570,7 @@ declare namespace API {
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Record<string, any>[];
+    records?: UserInterfaceInfo[];
     searchCount?: boolean;
     size?: number;
     total?: number;
@@ -578,10 +583,22 @@ declare namespace API {
     optimizeCountSql?: boolean;
     orders?: OrderItem[];
     pages?: number;
-    records?: Record<string, any>[];
+    records?: UserVO[];
     searchCount?: boolean;
     size?: number;
     total?: number;
+  };
+
+  type PlacementItem = {
+    interfaceId?: number;
+    score?: number;
+    slot?: string;
+    subtitle?: string;
+  };
+
+  type placementsUsingGETParams = {
+    /** eachTopK */
+    eachTopK?: number;
   };
 
   type Post = {
@@ -692,6 +709,7 @@ declare namespace API {
 
   type UserInterfaceInfoAddRequest = {
     interfaceInfoId?: number;
+    leftNum?: number;
     status?: number;
     totalNum?: number;
     userId?: number;

@@ -13,6 +13,7 @@ import PubSub from 'pubsub-js';
 import {throttle} from "lodash";
 import ScrollList from "@/pages/Index/components/ScrollList/ScrollList";
 import ToTopList from "@/pages/Index/components/ToTopList/ToTopList";
+import {listUsingGet} from "@/services/api-backend/recommendController";
 
 const cardStyle: React.CSSProperties = {
   width: 257,
@@ -104,8 +105,8 @@ const Index: React.FC = () => {
   const loadRandData = useCallback(
     throttle(async () => {
       try {
-        const res = await getInterfaceInfoRandUsingGet({
-          size: 1
+        const res = await listUsingGet({
+          topK: 1
         });
         if (res?.code === 0) {
           setRandData(res?.data || [])
@@ -126,6 +127,8 @@ const Index: React.FC = () => {
     return () => {
       PubSub.unsubscribe(message);
     }
+
+    loadRandData()
   }, []);
   //根据关键词刷新最新ApiList数据
   useEffect(() => {
