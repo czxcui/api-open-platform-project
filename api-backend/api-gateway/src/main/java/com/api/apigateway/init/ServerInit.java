@@ -35,21 +35,27 @@ public class ServerInit {
     @PostConstruct
     public void initStoreServerIp() {
         try {
+            //获取当前application.yaml中server的端口
             int port = serverProperties.getPort();
+            //获取当前服务地址
             InetAddress localHost = InetAddress.getLocalHost();
             String hostAddress = localHost.getHostAddress();
             String hostName = localHost.getHostName();
+
             ServerDto serverDto = new ServerDto();
             serverDto.setPort(port);
             serverDto.setHostName(hostName);
             serverDto.setHostAddress(hostAddress);
             log.info("初始化Server Store Ip hostAddress={} hostName={} port={}", hostAddress, hostName, port);
+
             ValueOperations<String, Object> valueOperations = redisTemplate.opsForValue();
-            final Object o = valueOperations.get(RedisConstant.SERVER_IP_LIST_KEY);
+            String serverIpListKey = RedisConstant.SERVER_IP_LIST_KEY;
+            final Object o = valueOperations.get(serverIpListKey);
             List<ServerDto> serverDtoList = new ArrayList<>();
             if (o == null) {
                 serverDtoList.add(serverDto);
             } else {
+                valueOperations.getOperations().delete(serverIpListKey);
                 serverDtoList = (List<ServerDto>) o;
                 final long count = serverDtoList.stream()
                         .filter(route -> serverDto.getUrl().equals(route.getUrl()))
@@ -58,7 +64,7 @@ public class ServerInit {
                     serverDtoList.add(serverDto);
                 }
             }
-            valueOperations.set(RedisConstant.SERVER_IP_LIST_KEY, serverDtoList);
+            valueOperations.set(serverIpListKey, serverDtoList);
 
         } catch (UnknownHostException e) {
             throw new RuntimeException(e);

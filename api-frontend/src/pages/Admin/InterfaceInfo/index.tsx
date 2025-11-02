@@ -95,7 +95,10 @@ const TableList: React.FC = () => {
    */
   const handleRemove = async (record: API.InterfaceInfo) => {
     const hide = message.loading('正在删除');
-    if (!record) return true;
+    if (!record) {
+      message.error('删除失败.');
+      return true;
+    }
     try {
       await deleteInterfaceInfoUsingPost({
         id: record.id
@@ -448,53 +451,52 @@ const TableList: React.FC = () => {
               success: true,
               total: res?.data.total || 0,
             };
-          } else {
-            // 如果数据不存在，返回一个空数组，失败状态和零总数
-            return {
-              data: [],
-              success: false,
-              total: 0,
-            };
           }
+          // 如果数据不存在，返回一个空数组，失败状态和零总数
+          return {
+            data: [],
+            success: false,
+            total: 0,
+          };
         }}
         columns={columns}
-        rowSelection={{
-          onChange: (_, selectedRows) => {
-            setSelectedRows(selectedRows);
-          },
-        }}
+        // rowSelection={{
+        //   onChange: (_, selectedRows) => {
+        //     setSelectedRows(selectedRows);
+        //   },
+        // }}
       />
-      {selectedRowsState?.length > 0 && (
-        <FooterToolbar
-          // extra={
-          //   <div>
-          //     已选择{' '}
-          //     <a
-          //       style={{
-          //         fontWeight: 600,
-          //       }}
-          //     >
-          //       {selectedRowsState.length}
-          //     </a>{' '}
-          //     项 &nbsp;&nbsp;
-          //     <span>
-          //       服务调用次数总计 {selectedRowsState.reduce((pre, item) => pre + item.callNo!, 0)} 万
-          //     </span>
-          //   </div>
-          // }
-        >
-          <Button
-            onClick={async () => {
-              await handleRemove(selectedRowsState);
-              setSelectedRows([]);
-              actionRef.current?.reloadAndRest?.();
-            }}
-          >
-            批量删除
-          </Button>
-          <Button type="primary">批量审批</Button>
-        </FooterToolbar>
-      )}
+      {/*{selectedRowsState?.length > 0 && (*/}
+      {/*  <FooterToolbar*/}
+      {/*    // extra={*/}
+      {/*    //   <div>*/}
+      {/*    //     已选择{' '}*/}
+      {/*    //     <a*/}
+      {/*    //       style={{*/}
+      {/*    //         fontWeight: 600,*/}
+      {/*    //       }}*/}
+      {/*    //     >*/}
+      {/*    //       {selectedRowsState.length}*/}
+      {/*    //     </a>{' '}*/}
+      {/*    //     项 &nbsp;&nbsp;*/}
+      {/*    //     <span>*/}
+      {/*    //       服务调用次数总计 {selectedRowsState.reduce((pre, item) => pre + item.callNo!, 0)} 万*/}
+      {/*    //     </span>*/}
+      {/*    //   </div>*/}
+      {/*    // }*/}
+      {/*  >*/}
+      {/*    <Button*/}
+      {/*      onClick={async () => {*/}
+      {/*        await handleRemove(selectedRowsState);*/}
+      {/*        setSelectedRows([]);*/}
+      {/*        actionRef.current?.reloadAndRest?.();*/}
+      {/*      }}*/}
+      {/*    >*/}
+      {/*      批量删除*/}
+      {/*    </Button>*/}
+      {/*    <Button type="primary">批量审批</Button>*/}
+      {/*  </FooterToolbar>*/}
+      {/*)}*/}
 
       <UpdateModal
         columns={columns}
@@ -515,7 +517,6 @@ const TableList: React.FC = () => {
             setCurrentRow(undefined);
           }
         }}
-        updateModalOpen={updateModalOpen}
         values={currentRow || {}}
       />
 

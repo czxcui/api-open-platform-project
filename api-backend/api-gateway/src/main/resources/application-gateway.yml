@@ -5,10 +5,14 @@ spring:
     allow-bean-definition-overriding: true
   cloud:
     gateway:
+      httpclient:
+        connect-timeout: 1000
+        response-timeout: 5s
       #    启用redis存储路由，不加这个的话需要自己注册bean
       redis-route-definition-repository:
         key: api-routes:routes
         enabled: true
+
       filter:
         request-rate-limiter:
           # 是否拒绝限流时，Key为空的请求
@@ -37,7 +41,7 @@ spring:
       #            status-code: TOO_MANY_REQUESTS
       routes:
         - id: fallback_route  # 显式声明 fallback 路由
-          uri: forward:/error/fallback  # 将请求转发到 fallback 控制器
+          uri: forward:/error/fallback  # 将请求转发到 fallback 控制器 ,forward是在网关内部直接转发，不会走下游服务
           predicates:
             - Path=/error/fallback
 #        - id: api_route

@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.yupi.project.mapper.InterfaceInfoMapper">
+<mapper namespace="com.cui.project.mapper.InterfaceInfoMapper">
 
     <resultMap id="BaseResultMap" type="com.api.common.model.entity.InterfaceInfo">
             <id property="id" column="id" jdbcType="BIGINT"/>
@@ -30,4 +30,15 @@
         status,method,userId,
         createTime,updateTime,isDelete
     </sql>
+
+    <!-- ✅ 使用 MyBatis 参数绑定 -->
+    <select id="rand" resultType="com.cui.project.model.vo.InterfaceInfoRandVO">
+        SELECT * FROM interface_info
+        WHERE id IN
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        AND isDelete = 0
+        AND status = 1
+    </select>
 </mapper>

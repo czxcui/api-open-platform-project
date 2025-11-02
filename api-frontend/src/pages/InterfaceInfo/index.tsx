@@ -160,15 +160,13 @@ const InterfaceInfoIndex: React.FC = () => {
         ...values,
       });
       // const tmpTotalNum = invokeInterfaceCount()
-      const tmpData = res
-      if (tmpData) {
-        if (tmpData.code === 0) {
-          setInvokeRes(tmpData.data)
-          message.success('请求成功');
-        } else {
-          setInvokeRes(tmpData.message);
-          // message.error(tmpData.message);
-        }
+      // const tmpData = res
+      if (res && res.code === 0) {
+        setInvokeRes(res.data)
+        message.success('请求成功');
+      } else {
+        setInvokeRes(res.message);
+        // message.error(tmpData.message);
       }
     } catch (error: any) {
       message.error('操作失败，' + error.message);
@@ -300,9 +298,9 @@ const InterfaceInfoIndex: React.FC = () => {
                   <Descriptions.Item label="创建时间"><Tag
                     color="#f50">{new Date(data.createTime).toLocaleString()}</Tag></Descriptions.Item>
                   {
-                    totalNum &&
+                    totalNum ?
                     <Descriptions.Item className={style.antDescriptionsRow} label="剩余调用次数"><Statistic
-                      value={totalNum}/></Descriptions.Item>
+                      value={totalNum}/></Descriptions.Item>:<Descriptions.Item  className={style.antDescriptionsRow} label="剩余调用次数" value={0}></Descriptions.Item>
                   }
 
 

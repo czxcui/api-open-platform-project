@@ -40,6 +40,7 @@
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
+        <!--Spring Boot 的一个模块，主要用于在开发环境中提高开发效率。提供了自动重启、热交换、模板缓存等功能。-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>

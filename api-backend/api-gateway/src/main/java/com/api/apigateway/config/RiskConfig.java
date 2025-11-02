@@ -2,13 +2,42 @@ package com.api.apigateway.config;
 
 
 import com.api.apigateway.risk.*;
+import lombok.Data;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.Scheduled;
 
 @Configuration
+@Data
 public class RiskConfig {
+
+    //=======风控规则引擎硬阈值
+    @Value("${risk.rule.qps.threshold:3.0}")
+    private double qpsThreshold;
+
+    @Value("${risk.rule.qps.delta:3.0}")
+    private double deltaThreshold;
+
+    @Value("${risk.rule.ua.min-length:8}")
+    private int uaMinLength;
+
+    @Value("${risk.rule.size.body:0}")
+    private int bodySize;
+
+    @Value("${risk.rule.size.query:4096}")
+    private int querySize;
+
+    @Value("${risk.rule.entropy:0.3}")
+    private int entropy;
+
     @Bean
     public SlidingWindowStats slidingWindowStats(){ return new SlidingWindowStats(); }
+    // 每分钟清理一次
+    @Scheduled(fixedRate = 60_000)
+    public void decayStats() {
+        slidingWindowStats().decay();
+    }
     @Bean public FeatureExtractor featureExtractor(SlidingWindowStats w){ return new FeatureExtractor(w); }
     @Bean public RulesEngine rulesEngine(){ return new RulesEngine(); }
     // 配置成你的模型与特征顺序（ORDER 必须与训练脚本一致）

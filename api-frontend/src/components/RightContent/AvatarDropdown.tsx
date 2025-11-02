@@ -68,7 +68,7 @@ export const AvatarDropdown: React.FC<GlobalHeaderRightProps> = ({menu, children
       const {key} = event;
       if (key === 'logout') {
         flushSync(() => {
-          setInitialState((s) => ({...s, currentUser: undefined}));
+          setInitialState((s) => ({...s, loginUser: undefined}));
         });
         //跳转回登录页面,而登录后在跳转回退出登录前的页面
         userLogoutUsingPost();

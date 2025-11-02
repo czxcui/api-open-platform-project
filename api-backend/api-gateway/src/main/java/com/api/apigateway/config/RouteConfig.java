@@ -1,9 +1,13 @@
 package com.api.apigateway.config;
 
+import org.springframework.cloud.gateway.route.RouteDefinition;
+import org.springframework.cloud.gateway.route.RouteDefinitionRepository;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.data.redis.core.ReactiveRedisTemplate;
 
 /**
  * @author: 崔老爷
@@ -11,8 +15,17 @@ import org.springframework.context.annotation.Configuration;
  * @Description:
  */
 
-//@Configuration
+@Configuration
 public class RouteConfig {
+
+
+//    @Bean
+//    @Primary
+    public RouteDefinitionRepository customRedisRouteDefinitionRepository(ReactiveRedisTemplate<String, RouteDefinition> reactiveRedisTemplate){
+        return new CustomRedisRouteDefinitionRepository(reactiveRedisTemplate);
+    }
+
+
 //    @Bean
 //    public RouteLocator customRouteLocator(RouteLocatorBuilder builder) {
 //        return builder.routes()

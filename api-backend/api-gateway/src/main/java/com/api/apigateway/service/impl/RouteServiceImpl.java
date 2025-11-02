@@ -15,6 +15,7 @@ import org.springframework.cloud.gateway.filter.FilterDefinition;
 import org.springframework.cloud.gateway.handler.predicate.PredicateDefinition;
 import org.springframework.cloud.gateway.route.RedisRouteDefinitionRepository;
 import org.springframework.cloud.gateway.route.RouteDefinition;
+import org.springframework.cloud.gateway.route.RouteDefinitionRepository;
 import org.springframework.cloud.gateway.route.RouteDefinitionWriter;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
@@ -108,6 +109,7 @@ public class RouteServiceImpl implements RouteService {
     public boolean loadAndRefresh() {
         //todo 这边要进行缓存 当前网关的地址，因为后期网关可能会部署多个且ip会动态变化，这边在刷新路由时把当前服务的地址和端口进行保存
         List<InterfaceInfo> interfaceInfos = innerInterfaceInfoService.listInterfaceInfos();
+
         for (InterfaceInfo interfaceInfo : interfaceInfos) {
             Long id = interfaceInfo.getId();
             String url = interfaceInfo.getUrl();

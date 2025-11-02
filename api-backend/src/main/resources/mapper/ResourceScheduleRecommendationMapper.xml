@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cui.project.mapper.ResourceScheduleRecommendationMapper">
+
+    <resultMap id="BaseResultMap" type="com.cui.project.model.entity.ResourceScheduleRecommendation">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="interfaceInfoId" column="interface_info_id" jdbcType="BIGINT"/>
+            <result property="recommendationTime" column="recommendation_time" jdbcType="TIMESTAMP"/>
+            <result property="currentCapacity" column="current_capacity" jdbcType="INTEGER"/>
+            <result property="recommendedCapacity" column="recommended_capacity" jdbcType="INTEGER"/>
+            <result property="predictedQps" column="predicted_qps" jdbcType="INTEGER"/>
+            <result property="confidenceLevel" column="confidence_level" jdbcType="DECIMAL"/>
+            <result property="reason" column="reason" jdbcType="VARCHAR"/>
+            <result property="status" column="status" jdbcType="TINYINT"/>
+            <result property="appliedAt" column="applied_at" jdbcType="TIMESTAMP"/>
+            <result property="createdAt" column="created_at" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,interface_info_id,recommendation_time,
+        current_capacity,recommended_capacity,predicted_qps,
+        confidence_level,reason,status,
+        applied_at,created_at
+    </sql>
+</mapper>

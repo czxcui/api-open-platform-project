@@ -28,7 +28,7 @@ export const Question = () => {
             icon={<SearchOutlined/>}>
           </Button>
           {/*搜索模态框*/}
-          <SearchModal visible={visible} onCancel={cancelVisible}></SearchModal>
+          <SearchModal visible={visible} onCancel={cancelVisible}/>
 
         </>
       }

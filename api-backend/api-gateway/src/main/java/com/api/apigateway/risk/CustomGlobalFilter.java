@@ -10,6 +10,8 @@ import com.api.common.manager.APIGatewayAccessLogManager;
 import com.api.common.model.entity.GatewayAccessLog;
 import com.google.gson.Gson;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpHeaders;
@@ -36,6 +38,7 @@ import java.util.concurrent.TimeUnit;
  */
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class CustomGlobalFilter implements GlobalFilter, Ordered {
 
     public static final String ATTR_LAT_RECORDED = "risk.latRecorded";
@@ -53,8 +56,23 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
         ServerHttpRequest request = exchange.getRequest();
         HttpHeaders headers = request.getHeaders();
         String headerBody = headers.getFirst("body");
+        if(StringUtils.isBlank(headerBody)){
+            log.warn("请求头中缺少 body 参数，跳过风控检测");
+            return chain.filter(exchange);
+        }
         Gson gson = new Gson();
-        Map<String, String> bodyJson = gson.fromJson(headerBody, Map.class);
+        Map<String, String> bodyJson ;
+        try {
+            bodyJson = gson.fromJson(headerBody, Map.class);
+        }catch (Exception e){
+            log.error("解析请求体失败:{}",e.getMessage());
+            return chain.filter(exchange);
+        }
+        if(bodyJson==null){
+            log.warn("请求体为空，跳过风控检测");
+            return chain.filter(exchange);
+        }
+
         String interfaceId = bodyJson.get("id");
 
 
@@ -70,9 +88,10 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
         String rawPath = request.getPath().value();
         ctx.path = FeatureExtractor.normalizePath(rawPath);
         ctx.ak = headers.getFirst("accessKey");
-        String uid =exchange.getAttribute(ApiGlobalFilter.ATTR_USER_ID).toString();//用户id
-        if (uid != null) try {
-            ctx.userId = Long.valueOf(uid);
+        Object uid =exchange.getAttribute(ApiGlobalFilter.ATTR_USER_ID);//用户id
+        if (uid != null)
+            try {
+            ctx.userId = Long.valueOf(uid.toString());
         } catch (Exception ignored) {
         }
 
@@ -103,9 +122,9 @@ public class CustomGlobalFilter implements GlobalFilter, Ordered {
         GatewayAccessLog gatewayAccessLog = new GatewayAccessLog();
         gatewayAccessLog.setRequestId(exchange.getAttribute(ApiGlobalFilter.ATTR_REQUEST_ID));
         Object cat = exchange.getAttribute(ApiGlobalFilter.ATTR_CREATE_AT);
-        DateTime createAt = DateUtil.date(Long.parseLong(cat.toString()));
-
-        gatewayAccessLog.setCreatedAt(DateUtil.parse(createAt.toString("yyyy-MM-dd HH:mm:ss")));
+        if (cat != null) {
+            gatewayAccessLog.setCreatedAt(new Date((Long) cat));  // 直接使用时间戳
+        }
         gatewayAccessLog.setUserId(ctx.userId);
         gatewayAccessLog.setAk(ctx.ak);
         gatewayAccessLog.setInterfaceInfoId(Long.parseLong(interfaceId));

@@ -23,4 +23,10 @@ public class SignUtils {
 
         return md5.digestHex(content);
     }
+
+    public static void main(String[] args) {
+        String s = genSign("123", "123456");
+        System.out.println(s);
+
+    }
 }

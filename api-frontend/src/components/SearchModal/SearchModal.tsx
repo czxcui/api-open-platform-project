@@ -26,8 +26,6 @@ const SearchModal: React.FC<Props> = (props) => {
         //scrollIntoView 的 { behavior: "smooth" } 参数确保页面平滑滚动到目标元素。
         element.scrollIntoView({behavior: "smooth", block: "start"});
       }
-    } else {
-
     }
   }, [visible]);
   /**

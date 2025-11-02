@@ -15,19 +15,19 @@ const InterfaceInfoAnalysis: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true)
   useEffect(() => {
     try {
-      listTopInvokeInterfaceUsingGet().then(res=>{
-        if(res.data){
-          setData(res.data)
+      listTopInvokeInterfaceUsingGet().then(res => {
+        if (res.data) {
+          setData(res.data || [])
         }
       })
     } catch (error) {
       message.error('修改失败');
     }
-  },[])
-  const chartData=data.map(item=>{
+  }, [])
+  const chartData = data.map(item => {
     return {
-      value:item.totalNum,
-      name:item.name
+      value: item.totalNum,
+      name: item.name
     }
   })
   const option = {
@@ -49,7 +49,7 @@ const InterfaceInfoAnalysis: React.FC = () => {
         // 图表类型，饼图
         type: 'pie',
         radius: '50%',
-        data:chartData,
+        data: chartData,
         emphasis: {
           //选择对应饼图板块时的浮现特效
           itemStyle: {

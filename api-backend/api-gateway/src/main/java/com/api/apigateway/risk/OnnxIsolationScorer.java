@@ -2,6 +2,8 @@ package com.api.apigateway.risk;
 
 
 import ai.onnxruntime.*;
+import lombok.extern.slf4j.Slf4j;
+
 import java.io.*;
 import java.nio.FloatBuffer;
 import java.util.*;
@@ -17,6 +19,7 @@ import java.util.*;
  * - ORDER 必须与你训练脚本一致；
  * - 若模型输出为 decision_function（OCSVM 常见），可按需翻转/压缩到 [0,1]。
  */
+@Slf4j
 public class OnnxIsolationScorer implements ModelScorer, AutoCloseable {
 
     private final OrtEnvironment env;     // ONNX 运行时环境
@@ -98,6 +101,16 @@ public class OnnxIsolationScorer implements ModelScorer, AutoCloseable {
         }
     }
 
+    /**
+     * Isolation Forest 模型（iforest.onnx）
+     *  Isolation Forest 是一个无监督的机器学习模型，常用于检测    异常值。它的工作原理是：
+     *      模型的输出是“正常度”或“异常度”。
+     *      scores 输出的是一个值，这个值越高表示越正常（和模型的异常检测方向是相反的）。具体来说：
+     *      scores 越接近 1 → 该请求被模型判定为“正常”。
+     *      scores 越接近 0 → 该请求被模型判定为“异常”
+     * @param fv 特征向量
+     * @return
+     */
     @Override
     public double score(FeatureVector fv) {
         try {
@@ -153,6 +166,9 @@ public class OnnxIsolationScorer implements ModelScorer, AutoCloseable {
                 t.close();
             }
         } catch (Exception e) {
+            log.error("ONNX模型推理失败，特征向量: {}", fv.values, e);
+            //todo 发送告警（钉钉/企微/邮件）
+
             // 推理异常保守返回低分（避免误杀），可在日志侧告警
             return 0.0;
         }

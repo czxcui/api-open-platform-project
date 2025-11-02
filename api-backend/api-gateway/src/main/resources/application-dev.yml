@@ -16,6 +16,19 @@ spring:
     username: rabbit
     password: 123456
     virtual-host: /
+  mail:
+    host: smtp.qq.com  # QQ邮箱SMTP服务器
+    port: 465   # SSL加密端口
+    username: 1958839382@qq.com  # 你的QQ邮箱
+    protocol: smtps  # 使用SSL加密协议
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true # 启用SSL
+          auth: true # 需要验证
+    default-encoding: UTF-8
+
 logging:
   level:
     org:
@@ -34,4 +47,46 @@ dubbo:
     id: nacos-registry
     address: nacos://localhost:8848
   scan:
-    base-packages: com.yupi.project.provider
+    base-packages: com.cui.project.provider
+
+
+risk:
+  #风控规则引擎硬阈值
+  rule:
+    qps:
+      threshold: 3.0 #IP 秒级突增 qps
+      delta: 3.0
+    ua:
+      min-length: 8 #UA 缺失或特别短
+    size:
+      body: 0
+      query: 4096
+    entropy: 0.3
+
+
+#告警配置
+alert:
+  #总开关
+  enabled: true
+  # 静默期（分钟）,同一告警 key 在静默期内只发送一次
+  silence-period-minutes: 10
+  # 连续失败阈值
+  consecutive-threshold: 1
+  # 邮件通知
+  email:
+    enabled: true
+    from: 1958839382@qq.com
+    #    to: admin@qq.com,dev@qq.com  # 多个收件人用逗号分隔
+    to: 1958839382@qq.com
+    subject-prefix: 【API开发平台告警】
+
+  # 钉钉通知（预留，暂不启用）
+  dingtalk:
+    enabled: false
+    webhook: https://oapi.dingtalk.com/robot/send?access_token=c9b6e6609dd27ef13be7ebb71aa5bd6029b5937efa52baa112bf28759eadefd5
+    at-all: true # 可选：是否@所有人
+
+  # 企业微信通知（预留，暂不启用）
+  wechat:
+    enabled: false
+    webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx

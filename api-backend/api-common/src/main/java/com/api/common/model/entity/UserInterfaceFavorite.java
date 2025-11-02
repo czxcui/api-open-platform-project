@@ -15,13 +15,10 @@ import java.util.Date;
 public class UserInterfaceFavorite {
     @TableId
     private Long id;
-
     @TableField("user_id")
     private Long userId;
-
     @TableField("interface_id")
     private Long interfaceInfoId;
-
     private Integer status;  // 1=有效, 0=取消
     private Date createTime;
     private Date updateTime;

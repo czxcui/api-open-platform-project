@@ -26,6 +26,5 @@ public class GatewayRefreshProducer {
                 APIInterfaceMqConstant.API_DYNAMIC_REFRESH_ROUTE_ROUTE_KEY,
                 message
         );
-
     }
 }

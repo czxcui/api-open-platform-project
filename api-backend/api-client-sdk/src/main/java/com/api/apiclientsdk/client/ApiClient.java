@@ -7,6 +7,7 @@ import cn.hutool.core.util.URLUtil;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import cn.hutool.json.JSONUtil;
+import com.api.apiclientsdk.model.InterfaceInfoInvokeParams;
 import com.api.apiclientsdk.model.enums.APIConstant;
 
 import java.net.URL;
@@ -25,6 +26,14 @@ import static com.api.apiclientsdk.utils.SignUtils.genSign;
 public class ApiClient {
 
 
+    public String request(InterfaceInfoInvokeParams interfaceInfoInvokeParams){
+     String url = interfaceInfoInvokeParams.getUrl();
+     String method = interfaceInfoInvokeParams.getMethod();
+     String params = interfaceInfoInvokeParams.getParams();
+     String accessKey = interfaceInfoInvokeParams.getAccessKey();
+     String secretKey = interfaceInfoInvokeParams.getSecretKey();
+        return request(url,method,params,accessKey,secretKey);
+    }
     public String request(String url, String method, String params, String accessKey, String secretKey) {
         // 参数检查
         validateParams(url, method, params, accessKey, secretKey);
@@ -67,6 +76,8 @@ public class ApiClient {
     }
 
     // 构建请求头
+    //需要获取用户传递的 accessKey 和 secretKey。对于这种数据，建议不要直接在 URL 中传递，而是选择在请求头中传递会更为妥当。
+    // 因为 GET 请求的 URL 存在最大长度‍限制，如果你传递的其他参数过多，可能会导致关键数据被挤出。因此，建议从请求头中获取这些数据。
     private Map<String, String> createHeaderMap(String params, String accessKey, String secretKey) {
         Map<String, String> headers = new HashMap<>();
         headers.put("accessKey", accessKey);

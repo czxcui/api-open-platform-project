@@ -18,7 +18,6 @@ spring:
   session:
     timeout: 86400
     store-type: redis
-  # redis 配置
   redis:
     port: 6379
     host: 192.168.140.128
@@ -46,12 +45,16 @@ mybatis-plus:
 #  client:
 #    access-key: api
 #    secret-key: 123456
+# 以下配置指定了应用的名称、使用的协议（Dubbo）、注册中心的类型（Nacos）和地址
 dubbo:
   application:
+    # 设置应用的名称
     name: dubbo-springboot-demo-provider
+    # 指定使用 Dubbo 协议，且端口设置为 -1，表示随机分配可用端口
   protocol:
     name: dubbo
     port: -1
+    # 配置注册中心为 Nacos，使用的地址是 nacos://localhost:8848
   registry:
     id: nacos-registry
     address: nacos://localhost:8848
@@ -60,3 +63,49 @@ canal:
   port: 11111
   host: 192.168.140.128
   destination: example
+
+# 推荐权重
+recommend:
+  weight:
+    cf: 0.55
+    content: 0.30
+    pop: 0.10
+    fav_bonus: 0.05
+    call: 1.0
+    fav: 6.0
+
+
+#告警配置
+alert:
+  #总开关
+  enabled: true
+  # 静默期（分钟）,同一告警 key 在静默期内只发送一次
+  silence-period-minutes: 10
+  # 连续失败阈值
+  consecutive-threshold: 1
+  # 邮件通知
+  email:
+    enabled: true
+    from: 1958839382@qq.com
+    #    to: admin@qq.com,dev@qq.com  # 多个收件人用逗号分隔
+    to: 1958839382@qq.com
+    subject-prefix: 【API开发平台告警】
+
+  # 钉钉通知（预留，暂不启用）
+  dingtalk:
+    enabled: false
+    webhook: https://oapi.dingtalk.com/robot/send?access_token=c9b6e6609dd27ef13be7ebb71aa5bd6029b5937efa52baa112bf28759eadefd5
+    at-all: true # 可选：是否@所有人
+
+  # 企业微信通知（预留，暂不启用）
+  wechat:
+    enabled: false
+    webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxx
+
+python:
+  forecast:
+    service:
+      url: http://localhost:5000
+      # 如果Python服务部署在Docker中，使用：
+      # url: http://python-forecast-service:5000
+      timeout: 30000  # 超时时间（毫秒）

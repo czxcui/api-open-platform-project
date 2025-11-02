@@ -32,14 +32,13 @@ public class APIDynamicRouteMessageConsumer {
 
     @RabbitListener(queues = {APIInterfaceMqConstant.API_DYNAMIC_ROUTE_QUEUE}, ackMode = "MANUAL")
     public void receiveMessage(String message, Channel channel, @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) throws IOException {
-        log.info("-------------动态添加路由 APIDynamicRouteMessageConsumer-------------");
-        log.info("receiveMessage api_dynamic_route   exchange={} queue={} route_key={} delivery_tag={} message={}",
+        log.info("开始处理添加路由消息: exchange={} queue={} route_key={}, deliveryTag={}, messageLength={}",
                 APIInterfaceMqConstant.API_INTERFACE_LOG_EXCHANGE,
                 APIInterfaceMqConstant.API_INTERFACE_LOG_QUEUE,
                 APIInterfaceMqConstant.API_INTERFACE_LOG_ROUTE_KEY,
                 deliveryTag,
-                message
-        );
+                message != null ? message.length() : 0);
+
         if (StringUtils.isBlank(message)) {
             //空的消息没有必要再放到队列中
             channel.basicNack(deliveryTag, false, false);
@@ -59,6 +58,7 @@ public class APIDynamicRouteMessageConsumer {
             );
             channel.basicAck(deliveryTag, false);
         } catch (Exception e) {
+            log.error("消费接口日志消息失败: deliveryTag={}, message={}", deliveryTag, message, e);
             channel.basicNack(deliveryTag, false, true);
         }
 
@@ -74,17 +74,18 @@ public class APIDynamicRouteMessageConsumer {
      */
     @RabbitListener(queues = {APIInterfaceMqConstant.API_DYNAMIC_REFRESH_ROUTE_QUEUE}, ackMode = "MANUAL")
     public void receiveRefreshGateWayMessage(String message, Channel channel, @Header(AmqpHeaders.DELIVERY_TAG) long deliveryTag) throws IOException {
-        log.info("-------------动态刷新网关 APIDynamicRouteMessageConsumer-------------");
-        log.info("receiveRefreshGateWayMessage api_dynamic_refresh_route   exchange={} queue={} route_key={} delivery_tag={} message={}",
+        log.info("开始处理刷新网关消息: exchange={} queue={} route_key={}, deliveryTag={}, messageLength={}",
                 APIInterfaceMqConstant.API_INTERFACE_LOG_EXCHANGE,
                 APIInterfaceMqConstant.API_DYNAMIC_REFRESH_ROUTE_QUEUE,
                 APIInterfaceMqConstant.API_DYNAMIC_REFRESH_ROUTE_ROUTE_KEY,
                 deliveryTag,
-                message
-        );
+                message != null ? message.length() : 0);
+
         if (StringUtils.isBlank(message)|| !GateWayRefreshEnum.SUCCESS.getValue().equals(message)) {
             //空的消息没有必要再放到队列中
+            log.error("消费接口日志消息失败: deliveryTag={}, message={}", deliveryTag, message);
             channel.basicNack(deliveryTag, false, false);
+            return;
 //            throw new BusinessException(ErrorCode.OPERATION_ERROR, "消息为空");
         }
 

@@ -3,9 +3,12 @@ package com.api.apigateway.filter;
 import cn.hutool.core.lang.UUID;
 import cn.hutool.json.JSONUtil;
 import com.api.apiclientsdk.utils.SignUtils;
+import com.api.apigateway.mq.CompensateMessageProducer;
+import com.api.common.alert.CommonAlertHelper;
 import com.api.common.common.ErrorCode;
 import com.api.common.common.ResultUtils;
 import com.api.common.manager.APIInterfaceLogManager;
+import com.api.common.model.dto.InvokeCountCompensation;
 import com.api.common.model.entity.InterfaceInfo;
 import com.api.common.model.entity.InterfaceInfoLog;
 import com.api.common.model.entity.User;
@@ -14,17 +17,16 @@ import com.api.common.service.InnerUserInterfaceInfoService;
 import com.api.common.service.InnerUserService;
 import com.google.gson.Gson;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.LocaleUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.dubbo.config.annotation.DubboReference;
 import org.reactivestreams.Publisher;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
-import org.springframework.cloud.gateway.filter.factory.RemoveRequestHeaderGatewayFilterFactory;
 import org.springframework.core.Ordered;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferFactory;
 import org.springframework.core.io.buffer.DataBufferUtils;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.reactive.ServerHttpRequest;
@@ -37,6 +39,7 @@ import reactor.core.publisher.Mono;
 
 import javax.annotation.Resource;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.*;
 
 /**
@@ -50,9 +53,7 @@ import java.util.*;
 public class ApiGlobalFilter implements GlobalFilter, Ordered {
 
     public static final String ATTR_START_NANOS="risk.startNanos";
-
     public static final String ATTR_CREATE_AT="risk.createAt";
-
     public static final String ATTR_REQUEST_ID="risk.requestId";
     public static final String ATTR_USER_ID="risk.userId";
 
@@ -65,7 +66,16 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
     private InnerUserInterfaceInfoService innerUserInterfaceInfoService;
     @Resource
     private APIInterfaceLogManager apiInterfaceLogManager;
+    @Resource
+    private RedisTemplate<String,String> redisTemplate;
+    @Resource
+    private CompensateMessageProducer compensateMessageProducer;
+    @Resource
+    private CommonAlertHelper alertHelper;
 
+    private static final String NONCE_PREFIX="api:gateway:nonce:";
+    private static final Duration NONCE_EXPIRE = Duration.ofMinutes(10);
+    private static final int MIN_NONCE_LENGTH = 16;
     /**
      * 黑白名单
      * 例如，如果某个远程地址频繁访问，我们可以将其添加到黑名单并拒绝访问。
@@ -77,6 +87,8 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
     private static final List<String> IP_WHITE_LIST = Arrays.asList("127.0.0.1");
 
     private static final String INTERFACE_INFO_PATH = "http://localhost:8100";
+
+
 
     /**
      * 1.用户发送请求到 API 网关
@@ -90,6 +102,7 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         log.info("-----------------ApiGlobalFilter-----------------");
+
         exchange.getAttributes().put(ATTR_START_NANOS,System.nanoTime());
         //createAt请求到网关的时间（毫秒时间戳）
         exchange.getAttributes().put(ATTR_CREATE_AT, System.currentTimeMillis());
@@ -103,10 +116,15 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
         String path = INTERFACE_INFO_PATH + request.getPath().value();
         String method = request.getMethod().toString();
         String sourceAddress = Objects.requireNonNull(request.getLocalAddress()).getHostString();
-        log.info("\n请求唯一标识：{}\n请求路径：{}\n请求方法：{}\n请求参数：{}\n请求体：{}\n请求头：{}\n请求来源地址：{}\n请求来源地址：{}",
-                request.getId(), request.getPath(), method, request.getQueryParams(),
-                request.getHeaders().getFirst("body"), request.getHeaders(),
-                request.getLocalAddress(), request.getRemoteAddress());
+        log.info("请求唯一标识：{}\n请求路径：{}\n请求方法：{}\n请求来源：{}",
+                requestId,
+                request.getPath(),
+                method,
+                maskIp(Optional.ofNullable(request.getRemoteAddress())
+                        .map(addr -> addr.getAddress().getHostAddress())
+                        .orElse("unknown"))
+        );
+
         ServerHttpResponse response = exchange.getResponse();
         //3.访问控制-（黑白名单）
         //直接返回了这个 Mono，它并不包含响应参数。相当于我们告诉程序，请求处理完成了，不需要再执行其他操作了。
@@ -124,9 +142,14 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
         String body = headers.getFirst("body");
 
         // 直接校验如果随机数大于1万，则抛出异常，并提示"无权限"
-        if (Long.parseLong(Objects.requireNonNull(nonce)) > 10000L) {
+        if(!validNonce(nonce,timestamp)){
+            String ip = Optional.ofNullable(request.getRemoteAddress())
+                    .map(addr -> addr.getAddress().getHostAddress())
+                    .orElse("unknown");
+            alertHelper.suspiciousIp(ip, "检测到重放攻击", 1);
             return handleNoAuth(response);
         }
+
         // 时间和当前时间不能超过 5 分钟
         // 首先,获取当前时间的时间戳,以秒为单位
         // System.currentTimeMillis()返回当前时间的毫秒数，除以1000后得到当前时间的秒数。
@@ -146,7 +169,7 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
             invokeUser = innerUserService.getInvokeUser(accessKey);
             exchange.getAttributes().put(ATTR_USER_ID,invokeUser.getId());
         } catch (Exception e) {
-            log.error("getInvokeUser error: {}", e.getMessage());
+            log.error("获取用户信息失败", e);
         }
         if (invokeUser == null) {
             return handleNoAuth(response);
@@ -166,7 +189,7 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
             return handleNoAuth(response);
         }
         Map<String, String> bodyMap = gson.fromJson(body, Map.class);
-        //获取调用接口id
+        //todo 这边接口id只适合前端的测试调用，如果sdk方式应该使用url+method的方式
         String id = bodyMap.get("id");
         try {
 //            interfaceInfo = innerInterfaceInfoService.getInterfaceInfo(path, method);
@@ -191,11 +214,38 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
          */
         int invokeInterfaceNum = innerUserInterfaceInfoService.invokeInterfaceNum(userId, interfaceInfoId);
         if (invokeInterfaceNum <= 0) {
+            //当接口数量耗尽时，进行告警
+            String email = invokeUser.getEmail();
+            if(StringUtils.isNotBlank(email))
+                alertHelper.interfaceQuotaExhausted(userId, interfaceInfoId,  interfaceInfo.getName(), invokeInterfaceNum,email);
             return handleNoInterfaceInvokeCount(response);
         }
         //6.请求转发，调用模拟接口 + 7.响应日志 + 8.调用成功，接口调用次数 + 1
         return handleResponse(exchange, chain, interfaceInfoId, userId);
 
+    }
+
+    /**
+     * 校验nonce是否已经被使用（防重放攻击）
+     *
+     * @param nonce
+     * @param timestamp
+     * @return false 被使用， true未被使用
+     */
+    private boolean validNonce(String nonce, String timestamp) {
+        if (StringUtils.isBlank(nonce)||nonce.length()<MIN_NONCE_LENGTH) {
+            log.warn("Nonce格式不正确: length={}", nonce == null ? 0 : nonce.length());
+            return false;
+        }
+        String cachedKey=NONCE_PREFIX+nonce;
+        Boolean bool = redisTemplate.opsForValue()
+                .setIfAbsent(cachedKey, timestamp, NONCE_EXPIRE);
+
+        if(!Boolean.TRUE.equals(bool)){
+            log.warn("检测到重复攻击：nonce={}",nonce);
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -207,30 +257,43 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
      */
     public Mono<Void> handleResponse(ServerWebExchange exchange, GatewayFilterChain chain, long interfaceInfoId, long userId) {
         try {
+            // 获取原始的响应对象
             ServerHttpResponse originalResponse = exchange.getResponse();
             // 缓存数据的工厂
             DataBufferFactory bufferFactory = originalResponse.bufferFactory();
             // 拿到响应码
             HttpStatus statusCode = originalResponse.getStatusCode();
+
+            // 从 exchange 中获取 requestId
+            String requestId = (String) exchange.getAttributes().get(ATTR_REQUEST_ID);
+
+            // 判断状态码是否为200 OK(按道理来说,现在没有调用,是拿不到响应码的,对这个保持怀疑 沉思.jpg)
             if (statusCode == HttpStatus.OK) {
-                // 装饰，增强能力
+                // 创建一个装饰后的响应对象(开始穿装备，增强能力)
                 ServerHttpResponseDecorator decoratedResponse = new ServerHttpResponseDecorator(originalResponse) {
-                    // 等调用完转发的接口后才会执行
+                    // 重写writeWith方法，用于处理响应体的数据
+                    // 这段方法就是只要当我们的模拟接口调用完成之后,等它返回结果，
+                    // 就会调用writeWith方法,我们就能根据响应结果做一些自己的处理
                     @Override
                     public Mono<Void> writeWith(Publisher<? extends DataBuffer> body) {
                         log.info("body instanceof Flux: {}", (body instanceof Flux));
                         if (body instanceof Flux) {
                             Flux<? extends DataBuffer> fluxBody = Flux.from(body);
-                            // 往返回值里写数据
-                            // 拼接字符串
+                            // 返回一个处理后的响应体
+                            // (这里就理解为它在拼接字符串,它把缓冲区的数据取出来，一点一点拼接好)
                             return super.writeWith(
                                     fluxBody.map(dataBuffer -> {
                                         // 8. 调用成功，接口调用次数 + 1 invokeCount
                                         try {
-                                            innerUserInterfaceInfoService.invokeCount(interfaceInfoId, userId);
+                                            boolean invoked = innerUserInterfaceInfoService.invokeCount(interfaceInfoId, userId);
+                                            if(invoked)log.info("调用扣款成功, interfaceInfoId:{}, userId:{}, requestId={}", interfaceInfoId, userId,requestId);
                                         } catch (Exception e) {
-                                            log.error("invokeCount error", e);
+                                            log.error("调用扣款失败, interfaceInfoId:{}, userId:{}", interfaceInfoId, userId, e);
+
+                                            // 发送补偿消息到MQ（由主服务消费）
+                                            sendCompensationMessage(interfaceInfoId, userId, requestId, e.getMessage());
                                         }
+                                        // 读取响应体的内容并转换为字节数组
                                         byte[] content = new byte[dataBuffer.readableByteCount()];
                                         dataBuffer.read(content);
                                         DataBufferUtils.release(dataBuffer);//释放掉内存
@@ -238,10 +301,13 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
                                         StringBuilder sb2 = new StringBuilder(200);
                                         List<Object> rspArgs = new ArrayList<>();
                                         rspArgs.add(originalResponse.getStatusCode());
+                                        //这里的 data 就是真实的响应结果，这个 data 是从 content 拿的。
+                                        //content 又从哪里来？就是从我们响应的数据流中取到的。(实际上就是我们原本模拟接口返回的数据)
                                         String data = new String(content, StandardCharsets.UTF_8); //data
                                         sb2.append(data);
                                         // 打印日志
                                         log.info("响应结果：{}", data);
+                                        // 将处理后的内容重新包装成DataBuffer并返回
                                         return bufferFactory.wrap(content);
                                     }));
                         } else {
@@ -252,12 +318,19 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
                     }
                 };
                 sendInterfaceInfoLog(interfaceInfoId, userId, decoratedResponse.getStatusCode().value(), null);
-                // 设置 response 对象为装饰过的
+                // 对于200 OK的请求,将装饰后的响应对象传递给下一个过滤器链,并继续处理(设置repsonse对象为装饰过的)
                 return chain.filter(exchange.mutate().response(decoratedResponse).build());
             }
-            return chain.filter(exchange); // 降级处理返回数据
+            // 对于非200 OK的请求，直接返回，进行降级处理
+            return chain.filter(exchange);
         } catch (Exception e) {
-            log.error("网关处理响应异常" + e);
+            log.error("网关处理响应异常" , e);
+            // ⚠️ 网关核心异常告警：
+            alertHelper.gatewayRouteFailure(
+                    String.valueOf(interfaceInfoId),
+                    exchange.getRequest().getPath().value(),
+                    e.getMessage()
+            );
             sendInterfaceInfoLog(interfaceInfoId, userId, e.hashCode(), e.getMessage());
             return chain.filter(exchange);
         }
@@ -272,7 +345,26 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
         Gson gson = new Gson();
         apiInterfaceLogManager.sendMessage(gson.toJson(interfaceInfoLog));
     }
+    /**
+     * 发送补偿消息到MQ
+     */
+    private void sendCompensationMessage(Long interfaceInfoId, Long userId, String requestId, String errorMessage) {
+        try {
+            InvokeCountCompensation compensation = new InvokeCountCompensation();
+            compensation.setInterfaceInfoId(interfaceInfoId);
+            compensation.setUserId(userId);
+            compensation.setRetryCount(0);
+            compensation.setCreateTime(System.currentTimeMillis());
+            compensation.setErrorMessage(errorMessage);
+            compensation.setRequestId(requestId);
 
+            Gson gson = new Gson();
+            compensateMessageProducer.send(gson.toJson(compensation));
+        } catch (Exception e) {
+            log.error("发送补偿消息失败: interfaceInfoId={}, userId={}, requestId={}",
+                    interfaceInfoId, userId, requestId, e);
+        }
+    }
 
     /**
      * 返回接口没有调用次数时，返回错误信息
@@ -314,5 +406,16 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public int getOrder() {
         return -20;
+    }
+
+
+    // 脱敏工具
+    private String maskIp(String ip) {
+        if (ip == null) return "unknown";
+        String[] parts = ip.split("\\.");
+        if (parts.length == 4) {
+            return parts[0] + "." + parts[1] + ".*.*";
+        }
+        return "***";
     }
 }

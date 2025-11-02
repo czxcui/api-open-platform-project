@@ -22,4 +22,11 @@ public interface APIInterfaceMqConstant {
     String API_GATEWAY_ACCESS_LOG_QUEUE="api_gateway_access_log_queue";
     String API_GATEWAY_ACCESS_LOG_ROUTE_KEY="api_gateway_access_log_route_key";
     String API_GATEWAY_ACCESS_LOG_EXCHANGE="api_gateway_access_log_exchange";
+
+
+
+    //接口调用次数补偿相关常量
+    String API_INVOKE_COUNT_COMPENSATION_QUEUE = "api_invoke_count_compensation_queue";
+    String API_INVOKE_COUNT_COMPENSATION_ROUTE_KEY = "api_invoke_count_compensation_route_key";
+    String API_INVOKE_COUNT_COMPENSATION_EXCHANGE = "api_invoke_count_compensation_exchange";
 }

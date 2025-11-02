@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cui.project.mapper.InterfaceTrafficMetricsMapper">
+
+    <resultMap id="BaseResultMap" type="com.cui.project.model.entity.InterfaceTrafficMetrics">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="interfaceInfoId" column="interface_info_id" jdbcType="BIGINT"/>
+            <result property="timeBucket" column="time_bucket" jdbcType="TIMESTAMP"/>
+            <result property="requestCount" column="request_count" jdbcType="INTEGER"/>
+            <result property="successCount" column="success_count" jdbcType="INTEGER"/>
+            <result property="failCount" column="fail_count" jdbcType="INTEGER"/>
+            <result property="avgLatencyMs" column="avg_latency_ms" jdbcType="INTEGER"/>
+            <result property="maxLatencyMs" column="max_latency_ms" jdbcType="INTEGER"/>
+            <result property="totalBodySize" column="total_body_size" jdbcType="BIGINT"/>
+            <result property="uniqueUsers" column="unique_users" jdbcType="INTEGER"/>
+            <result property="uniqueIps" column="unique_ips" jdbcType="INTEGER"/>
+            <result property="createdAt" column="created_at" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,interface_info_id,time_bucket,
+        request_count,success_count,fail_count,
+        avg_latency_ms,max_latency_ms,total_body_size,
+        unique_users,unique_ips,created_at
+    </sql>
+    <select id="selectActiveInterfaceIds" resultType="java.lang.Long">
+        select DISTINCT  interface_info_id from interface_traffic_metrics
+        where interface_info_id in (
+            select id from interface_info
+            where status=1 and isDelete=0
+        )
+    </select>
+
+</mapper>

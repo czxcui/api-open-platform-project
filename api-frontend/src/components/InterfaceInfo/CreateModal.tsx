@@ -39,6 +39,7 @@ const CreateModal: React.FC<Props> = (props) => {
     requestParams: '{ "": "" }',
   }
   const {columns, visible, onCancel, onSubmit} = props;
+  //Form.useForm创建一个表单实例。form 是一个表单实例对象，代表了这个表单的所有操作。
   const [form] = Form.useForm<InterfaceInfo>();
   return (
     <ModalForm<ProFormInstance>
@@ -52,7 +53,7 @@ const CreateModal: React.FC<Props> = (props) => {
       }}
       submitTimeout={2000}
       onFinish={async (value) => {
-        await onSubmit?.(value)
+        const res = await onSubmit?.(value)
         return true
       }}
     >
@@ -65,7 +66,6 @@ const CreateModal: React.FC<Props> = (props) => {
           placeholder="请输入接口名称"
           rules={[
             {required: true, message: '接口名称是必填项'},
-
           ]}
         />
         <ProFormTextArea
@@ -74,9 +74,8 @@ const CreateModal: React.FC<Props> = (props) => {
           label="描述"
           placeholder="请输入描述"
         />
-
-
       </ProForm.Group>
+
       <ProForm.Group>
         <ProFormText
           width="md"
@@ -272,18 +271,19 @@ const CreateModal: React.FC<Props> = (props) => {
             style={{marginTop: '7px'}}
             htmlType="button"
             onClick={async () => {
+              //校验获取当前form中的值
               const values = await form.validateFields()
-              const res=await invokeInterfaceInfoUsingPost({
+              const res = await invokeInterfaceInfoUsingPost({
                 ...values,
-                userRequestParams:values.requestParams
+                userRequestParams: values.requestParams
               })
               try {
-                if(res?.data){
+                if (res?.data) {
                   // console.log(res)
-                  message.success("测试成功,"+res?.message)
+                  message.success("测试成功," + res?.message)
                 }
-              }catch (e){
-                message.error("请求错误,"+e.message)
+              } catch (e) {
+                message.error("请求错误," + e.message)
               }
 
             }}

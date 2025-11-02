@@ -35,7 +35,7 @@ const randStyle: React.CSSProperties = {
   borderBottom: "2px solid #425AEF",
   color: "#363636",
   fontWeight: 700,
-  padding: "0 4px",
+  padding: "0 7px",
   marginLeft: 5
 }
 
@@ -92,8 +92,9 @@ const Index: React.FC = () => {
       setTotal(res.data?.total ?? 0);
     } catch (error) {
       message.error('删除失败.' + error.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
   const goToInterfaceViewById = (id) => {
     history.push(`/one/interface_info/${id}`);
@@ -123,12 +124,15 @@ const Index: React.FC = () => {
     const message = PubSub.subscribe('searchText', (msg, data) => {
       setSearchTextMessage(data)
     });
+
+
+    loadRandData()
     //退出index.tsx时要取消订阅
     return () => {
       PubSub.unsubscribe(message);
     }
 
-    loadRandData()
+
   }, []);
   //根据关键词刷新最新ApiList数据
   useEffect(() => {
@@ -139,10 +143,12 @@ const Index: React.FC = () => {
     loadData(currentPage, pageSize, searchTextMessage);
   }, [currentPage]);
   return (
-
+    /*PageContainer：是 Ant Design Pro 中提供的一个组件，用于快速构建页面的容器
+    。它提供了一些常用的布局和功能，例如面包屑导航、页面标题、操作区域等，
+    可以帮助我们快速搭建页面的基本结构。*/
     <PageContainer title={'在线接口开发平台'}>
       {/*排行榜*/}
-      <ToTopList />
+      <ToTopList/>
       <div style={{marginBottom: 24}}></div>
       {/*滚动List*/}
       <ScrollList/>
@@ -158,14 +164,15 @@ const Index: React.FC = () => {
             <h3 style={{color: "rgba(60, 60, 67, 0.6)", fontWeight: 700}}>免费定制API</h3>
           </Col>
         </Row>
-        <Card bordered={false}>
+        <Card  bordered={false}>
           <div id="最新ApiList" style={{fontSize: 17, display: "flex", alignItems: "center"}}>
             <Tooltip className="ellipsis-text ellipsis-text-2" placement="top" title={randData[0]?.description}>
-              {randData[0]?.description} {" "}
+              {randData[0]?.description}
             </Tooltip>
-            <strong style={{color: "#425AEF"}}>{randData[0]?.userName} {" "}</strong> 的API:
+            {" - "}
+            <strong style={{color: "#425AEF"}}> {randData[0]?.userName}</strong> 的API:
             <a style={randStyle}
-               onClick={() => goToInterfaceViewById?.(randData[0]?.id)}>{" "}{randData[0]?.name}</a>
+               onClick={() => goToInterfaceViewById?.(randData[0]?.id)}>{randData[0]?.name}</a>
           </div>
         </Card>
       </div>
@@ -186,7 +193,7 @@ const Index: React.FC = () => {
               list.map((item) => (
                 // eslint-disable-next-line react/jsx-key
                 <div style={{marginLeft: 4}}>
-                  <Badge.Ribbon text="Api">
+                  <Badge.Ribbon text="API">
                     <Col style={{paddingRight: 0}} key={item?.id} xs={{span: 24}} sm={{span: 12}} lg={{span: 6}}>
                       <Card onClick={() => goToInterfaceViewById?.(item.id)} hoverable style={cardStyle}>
                         <div style={{display: 'flex', alignItems: 'center'}}>

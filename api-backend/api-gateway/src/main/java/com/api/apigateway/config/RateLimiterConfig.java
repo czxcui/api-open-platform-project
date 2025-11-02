@@ -37,7 +37,6 @@ public class RateLimiterConfig {
     @Bean
     public KeyResolver userAndIpKeyResolver() {
         return exchange -> {
-            log.info("-----------------RateLimiterConfig-----------------");
             ServerHttpRequest request = exchange.getRequest();
             ServerHttpResponse response = exchange.getResponse();
             HttpHeaders headers = request.getHeaders();

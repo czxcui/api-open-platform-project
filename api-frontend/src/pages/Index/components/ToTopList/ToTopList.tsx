@@ -16,7 +16,6 @@ const ToTopList: React.FC<Props> = () => {
         <RightCircleFilled title={"立即前往"} className={"top-font-3"} width={16}/>
       </Flex>
     </Card>
-
   );
 };
 export default ToTopList;

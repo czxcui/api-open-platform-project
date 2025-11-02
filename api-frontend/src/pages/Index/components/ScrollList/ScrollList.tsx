@@ -1,12 +1,13 @@
 import '@umijs/max';
 import React, {useEffect, useState} from 'react';
-import {Button, Card, Flex, Tooltip, Avatar} from "antd";
+import {Button, Card, Flex, Tooltip, Avatar, message} from "antd";
 import "@/pages/Index/components/ScrollList/scrollList.less"
 import {getInterfaceInfoRandUsingGet} from "@/services/api-backend/interfaceInfoController";
 import {Link} from "@umijs/max";
 import {history} from '@@/exports';
 import {RightCircleFilled, PartitionOutlined, ShopOutlined} from "@ant-design/icons";
-import {listUsingGet} from "@/services/api-backend/recommendController"; // 用于样式处理
+import {listUsingGet} from "@/services/api-backend/recommendController";
+
 export type Props = {
   onCancel: () => void;
   onSubmit: (values: API.InterfaceInfo) => Promise<void>;
@@ -23,13 +24,12 @@ const ScrollList: React.FC<Props> = (props) => {
     const res = await listUsingGet({
       topK: pageSize
     })
-    console.log(123,res)
     try {
       if (res.code === 0) {
         setList(res.data || [])
       }
     } catch (e) {
-
+      message.error("查询失败，" + e.message)
     } finally {
       setTimeout(() => {
         setScrollLoading(false)
@@ -39,6 +39,7 @@ const ScrollList: React.FC<Props> = (props) => {
   useEffect(() => {
     loadList()
   }, []);
+
 
   return (
     <div className={"banner-container"}>
@@ -74,7 +75,7 @@ const ScrollList: React.FC<Props> = (props) => {
                           src={"https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"}
                         />
                       </Link>
-                      <Button className="ellipsis-text ellipsis-text-2" onClick={() => history.push(toInterfaceRoute)}
+                      <Button  onClick={() => history.push(toInterfaceRoute)}
                               color="primary"
                               variant="filled">{item.name}</Button>
                     </div>
@@ -82,7 +83,7 @@ const ScrollList: React.FC<Props> = (props) => {
                 })
               }
               {
-                list.length !== 20 && list.map((item,index) => {
+                list.length !== 20 && list.map((item, index) => {
                   const toInterfaceRoute = `/one/interface_info/${item.id}`
                   return <>
                     <div className="tags-icon-item">

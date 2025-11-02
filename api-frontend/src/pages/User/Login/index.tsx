@@ -90,6 +90,8 @@ const Login: React.FC = () => {
   const [type, setType] = useState<string>('account');
   const {initialState, setInitialState} = useModel('@@initialState');
   const {styles} = useStyles();
+  //登录类型
+  const {status, type: loginType} = userLoginState;
   const fetchUserInfo = async (userInfo: API.UserVO) => {
     if (userInfo) {
       flushSync(() => {
@@ -107,8 +109,7 @@ const Login: React.FC = () => {
         ...values,
       });
       if (res.data) {
-        const defaultLoginSuccessMessage = '登录成功！';
-        message.success(defaultLoginSuccessMessage);
+        message.success( '登录成功！');
         // 创建一个新的 URL 对象，并获取当前 window.location.href 的查询参数
         const urlParams = new URL(window.location.href).searchParams;
         /**
@@ -118,25 +119,27 @@ const Login: React.FC = () => {
          *      试图导航到一个依赖于新状态的页面
          * fixed: 加个 setTimeOut 延迟 100ms，确保 setInitialState 在 history.push 之前完成
          */
-        setTimeout(() => {
-          history.push(urlParams.get('redirect') || '/');
-        }, 100)
         setInitialState({
           loginUser: res.data,
         });
+        setTimeout(() => {
+          // 将用户重定向到'redirect'参数指定的 URL，如果'redirect'参数不存在，则重定向到首页('/')
+          history.push(urlParams.get('redirect') || '/');
+        }, 100)
+
         //设置用户登录信息到全局对象中去
         // fetchUserInfo(res?.data)
         return;
       }
     } catch (error) {
-      const defaultLoginFailureMessage = '登录失败，请重试！';
       console.log(error);
-      message.error(defaultLoginFailureMessage);
+      message.error('登录失败，请重试！');
     }
   };
-  const {status, type: loginType} = userLoginState;
+
   return (
     <div className={styles.container}>
+      {/*设置页面名称*/}
       <Helmet>
         <title>
           {'登录'}- {Settings.title}
@@ -196,7 +199,7 @@ const Login: React.FC = () => {
                 rules={[
                   {
                     required: true,
-                    message: '用户名是必填项！',
+                    message: '账号是必填项！',
                   },
                 ]}
               />

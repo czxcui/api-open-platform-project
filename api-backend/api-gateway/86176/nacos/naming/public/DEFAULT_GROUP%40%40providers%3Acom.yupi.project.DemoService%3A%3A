@@ -1,1 +1,1 @@
-{"name":"providers:com.yupi.project.DemoService::","groupName":"DEFAULT_GROUP","clusters":"","cacheMillis":10000,"hosts":[],"lastRefTime":1727514604283,"checksum":"","allIPs":false,"reachProtectionThreshold":false,"valid":true}
+{"name":"providers:com.cui.project.DemoService::","groupName":"DEFAULT_GROUP","clusters":"","cacheMillis":10000,"hosts":[],"lastRefTime":1727514604283,"checksum":"","allIPs":false,"reachProtectionThreshold":false,"valid":true}

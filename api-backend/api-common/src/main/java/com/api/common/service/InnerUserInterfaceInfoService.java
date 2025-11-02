@@ -10,12 +10,6 @@ import com.baomidou.mybatisplus.extension.service.IService;
 * @createDate 2024-09-26 11:22:31
 */
 public interface InnerUserInterfaceInfoService  {
-
-
-
-
-
-
     /**
      * 调用接口统计
      * @param interfaceInfoId
@@ -24,5 +18,12 @@ public interface InnerUserInterfaceInfoService  {
      */
     boolean invokeCount(long interfaceInfoId,long userId);
 
+    /**
+     * 获取接口调用剩余数量
+     * @param userId
+     * @param interfaceInfoId
+     * @return
+     */
     int invokeInterfaceNum(Long userId, Long interfaceInfoId);
+
 }

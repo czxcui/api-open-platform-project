@@ -21,6 +21,7 @@ import reactor.core.publisher.Mono;
  */
 //@Component
 //@Primary
+
 public class CustomRedisRouteDefinitionRepository implements RouteDefinitionRepository {
     private ReactiveRedisTemplate<String, RouteDefinition> reactiveRedisTemplate;
     private ReactiveValueOperations<String, RouteDefinition> routeDefinitionReactiveValueOperations;
