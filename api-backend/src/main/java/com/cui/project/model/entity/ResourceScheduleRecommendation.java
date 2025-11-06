@@ -25,51 +25,61 @@ public class ResourceScheduleRecommendation implements Serializable {
     /**
      * 接口ID（null表示全局）
      */
+    @TableField("interface_info_id")
     private Long interfaceInfoId;
 
     /**
      * 建议生效时间
      */
+    @TableField("recommendation_time")
     private Date recommendationTime;
 
     /**
      * 当前容量（实例数/并发数）
      */
+    @TableField("current_capacity")
     private Integer currentCapacity;
 
     /**
      * 建议容量
      */
+    @TableField("recommended_capacity")
     private Integer recommendedCapacity;
 
     /**
      * 预测QPS
      */
+    @TableField("predicted_qps")
     private Integer predictedQps;
 
     /**
      * 置信度
      */
+    @TableField("confidence_level")
     private BigDecimal confidenceLevel;
 
     /**
      * 建议原因
      */
+    @TableField("reason")
     private String reason;
 
     /**
      * 状态：0-待处理，1-已应用，2-已忽略
      */
+    @TableField("status")
     private Integer status;
 
     /**
      * 应用时间
      */
+    @TableField("applied_at")
     private Date appliedAt;
 
     /**
-     * 
+     * 创建时间
      */
+    @TableField("created_at")
     private Date createdAt;
 
     @TableField(exist = false)

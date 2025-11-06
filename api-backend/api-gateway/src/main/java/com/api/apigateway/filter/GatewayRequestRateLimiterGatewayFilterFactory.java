@@ -28,6 +28,7 @@ public class GatewayRequestRateLimiterGatewayFilterFactory extends RequestRateLi
 
     private final KeyResolver defaultKeyResolver;
 
+
     private static final String BLACKLIST_KEY_PREFIX = "blacklist:";
     public GatewayRequestRateLimiterGatewayFilterFactory(RateLimiter defaultRateLimiter, KeyResolver defaultKeyResolver) {
         super(defaultRateLimiter, defaultKeyResolver);

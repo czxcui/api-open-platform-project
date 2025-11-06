@@ -10,7 +10,7 @@ spring:
         response-timeout: 5s
       #    启用redis存储路由，不加这个的话需要自己注册bean
       redis-route-definition-repository:
-        key: api-routes:routes
+#        key: api-routes:routes
         enabled: true
 
       filter:
@@ -30,11 +30,12 @@ spring:
         - name: GatewayRequestRateLimiter # 使用自定义的限流过滤器
           args:
             #限流是对 每个用户（或每个 Key）分别限制的，即 每个用户都有各自的 5 个令牌。
-            redis-rate-limiter.requestedTokens: 1 # 每个请求需要的令牌数
-            redis-rate-limiter.replenishRate: 2 #replenishRate（补充速率） 每秒允许生成的令牌数量
-            redis-rate-limiter.burstCapacity: 2 #burstCapacity（突发容量） 最大令牌容量，即允许的并发请求数
+#            redis-rate-limiter.requestedTokens: 1 # 每个请求需要的令牌数
+#            redis-rate-limiter.replenishRate: 50 #replenishRate（补充速率） 每秒允许生成的令牌数量
+#            redis-rate-limiter.burstCapacity: 100 #burstCapacity（突发容量） 最大令牌容量，即允许的并发请求数
             #当 不配置 key-resolver 时，Gateway 使用一个默认的 Key，即 "anonymous"，将所有请求都视为同一个主体来进行限流。
             key-resolver: "#{@userAndIpKeyResolver}"  # 通过用户身份进行限流 唯一标识符，一次只能使用一个 KeyResolver
+            rate-limiter: "#{@dynamicRedisRateLimiter}" # 使用自定义限流器
             # 如果返回的key是空的话，则不进行限流
             #            deny-empty-key: false
             # 限流后向客户端返回的响应码429,请求太多

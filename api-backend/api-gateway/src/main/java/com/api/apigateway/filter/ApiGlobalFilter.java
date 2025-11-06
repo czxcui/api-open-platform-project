@@ -400,12 +400,13 @@ public class ApiGlobalFilter implements GlobalFilter, Ordered {
 
     /**
      * 值越低优先级越高
-     *
+     * 设置为 0，确保在限流过滤器（Order 通常为 -1）之后执行
+     * 
      * @return
      */
     @Override
     public int getOrder() {
-        return -20;
+        return 0;
     }
 
 

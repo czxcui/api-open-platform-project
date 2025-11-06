@@ -82,7 +82,7 @@ public class ApiClient {
         Map<String, String> headers = new HashMap<>();
         headers.put("accessKey", accessKey);
         //防重放 加 nonce 随机数，只能用一次
-        headers.put("nonce", RandomUtil.randomNumbers(4));
+        headers.put("nonce", RandomUtil.randomNumbers(16));
         headers.put("body", params);
         //加 timestamp 时间戳，校验时间戳是否过期。
         // System.currentTimeMillis()返回当前时间的毫秒数。通过除以1000，可以将毫秒数转换为秒数，以得到当前时间戳的秒级表示

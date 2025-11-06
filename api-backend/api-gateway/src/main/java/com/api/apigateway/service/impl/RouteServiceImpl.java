@@ -18,6 +18,7 @@ import org.springframework.cloud.gateway.route.RouteDefinition;
 import org.springframework.cloud.gateway.route.RouteDefinitionRepository;
 import org.springframework.cloud.gateway.route.RouteDefinitionWriter;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -59,7 +60,8 @@ public class RouteServiceImpl implements RouteService {
     @Resource
     private GatewayRefreshProducer gatewayRefreshProducer;
 
-    @DubboReference
+    @DubboReference(timeout = 5000, retries = 0)
+//    @Lazy
     private InnerInterfaceInfoService innerInterfaceInfoService;
 
     private final static List<FilterDefinition> filters;
@@ -116,7 +118,7 @@ public class RouteServiceImpl implements RouteService {
             String host = interfaceInfo.getHost();
             RouteDefinition routeDefinition = new RouteDefinition();
             routeDefinition.setId(
-                    String.format("api_route_%s", id)
+                    String.format("api:gateway:api_route_%s", id)
             );
             routeDefinition.setUri(URI.create(host));
             routeDefinition.setPredicates(Collections.singletonList(new PredicateDefinition("Path=" + url)));

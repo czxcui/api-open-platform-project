@@ -4,7 +4,7 @@ spring:
   # DataSource Config
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://192.168.140.128:3306/yuapi
+    url: jdbc:mysql://192.168.140.128:3306/api
     username: root
     password: 123456
   elasticsearch:
@@ -28,6 +28,18 @@ spring:
     username: rabbit
     password: 123456
     virtual-host: /
+  mail:
+    host: smtp.qq.com  # QQ邮箱SMTP服务器
+    port: 465   # SSL加密端口
+    username: 1958839382@qq.com  # 你的QQ邮箱
+    protocol: smtps  # 使用SSL加密协议
+    properties:
+      mail:
+        smtp:
+          ssl:
+            enable: true # 启用SSL
+          auth: true # 需要验证
+    default-encoding: UTF-8
 server:
   port: 7529
   servlet:
@@ -49,7 +61,7 @@ mybatis-plus:
 dubbo:
   application:
     # 设置应用的名称
-    name: dubbo-springboot-demo-provider
+    name: api-dubbo-provider
     # 指定使用 Dubbo 协议，且端口设置为 -1，表示随机分配可用端口
   protocol:
     name: dubbo

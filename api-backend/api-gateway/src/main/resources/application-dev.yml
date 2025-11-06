@@ -38,8 +38,8 @@ logging:
     org.springframework.cloud.gateway.filter.ratelimit: DEBUG
 dubbo:
   application:
-    name: dubbo-springboot-demo-provider
-    qosPort: 33333
+    name: api-dubbo-provider
+    qosPort: 33334
   protocol:
     name: dubbo
     port: -1

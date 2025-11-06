@@ -29,7 +29,7 @@ public class RiskConfig {
     private int querySize;
 
     @Value("${risk.rule.entropy:0.3}")
-    private int entropy;
+    private double entropy;
 
     @Bean
     public SlidingWindowStats slidingWindowStats(){ return new SlidingWindowStats(); }

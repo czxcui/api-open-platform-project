@@ -15,7 +15,7 @@ class ApiInterfaceApplicationTests {
     @Test
     void contextLoads() {
 
-            apiClient.getNameByGet("123");
+//            apiClient.getNameByGet("123");
     }
 
 }

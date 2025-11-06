@@ -13,7 +13,7 @@ DB_USER = "root"
 DB_PWD  = "123456"
 DB_HOST = "192.168.140.128"
 DB_PORT = 3306
-DB_NAME = "yuapi"
+DB_NAME = "api"
 
 engine = create_engine(
     f"mysql+mysqlconnector://{DB_USER}:{DB_PWD}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4",

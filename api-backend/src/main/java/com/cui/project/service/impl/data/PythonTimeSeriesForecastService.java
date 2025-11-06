@@ -144,6 +144,7 @@ public class PythonTimeSeriesForecastService {
      * 预测模型：默认使用Prophet模型
      */
     @Scheduled(cron = "0 10 * * * ?")
+//    @Scheduled(fixedRate = 1)
     public void forecastTrafficWithPython(){
         log.info("开始执行Python时间序列流量预测");
         LocalDateTime now=LocalDateTime.now();

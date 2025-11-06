@@ -26,6 +26,9 @@ public class CustomRedisRouteDefinitionRepository implements RouteDefinitionRepo
     private ReactiveRedisTemplate<String, RouteDefinition> reactiveRedisTemplate;
     private ReactiveValueOperations<String, RouteDefinition> routeDefinitionReactiveValueOperations;
     private static final Logger log = LoggerFactory.getLogger(CustomRedisRouteDefinitionRepository.class);
+    // 定义统一的前缀常量
+    private static final String ROUTE_KEY_PREFIX = "api:gateway:route:";
+
     public CustomRedisRouteDefinitionRepository(ReactiveRedisTemplate<String, RouteDefinition> reactiveRedisTemplate) {
         this.reactiveRedisTemplate = reactiveRedisTemplate;
         this.routeDefinitionReactiveValueOperations = reactiveRedisTemplate.opsForValue();
@@ -63,6 +66,8 @@ public class CustomRedisRouteDefinitionRepository implements RouteDefinitionRepo
     }
 
     private String createKey(String routeId) {
-        return "gateway_routedefinition:" + routeId;
+
+        log.error("routerId {}",routeId);
+        return routeId;
     }
 }

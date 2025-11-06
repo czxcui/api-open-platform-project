@@ -25,51 +25,61 @@ public class InterfaceTrafficForecast implements Serializable {
     /**
      * 接口ID
      */
+    @TableField("interface_info_id")
     private Long interfaceInfoId;
 
     /**
      * 预测时间点
      */
+    @TableField("forecast_time")
     private Date forecastTime;
 
     /**
      * 预测请求量
      */
+    @TableField("forecast_request_count")
     private Integer forecastRequestCount;
 
     /**
      * 置信区间下界
      */
+    @TableField("confidence_lower")
     private Integer confidenceLower;
 
     /**
      * 置信区间上界
      */
+    @TableField("confidence_upper")
     private Integer confidenceUpper;
 
     /**
      * 预测模型类型（ARIMA/Prophet/LSTM等）
      */
+    @TableField("model_type")
     private String modelType;
 
     /**
      * 模型版本
      */
+    @TableField("model_version")
     private String modelVersion;
 
     /**
      * 模型准确度评分
      */
+    @TableField("accuracy_score")
     private BigDecimal accuracyScore;
 
     /**
      * 创建时间
      */
+    @TableField("created_at")
     private Date createdAt;
 
     /**
      * 预测日期（用于分区）
      */
+    @TableField("forecast_date")
     private Date forecastDate;
 
     @TableField(exist = false)

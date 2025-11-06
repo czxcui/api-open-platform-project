@@ -125,6 +125,7 @@ public class APIMessageConsumer {
             log.error("消费网关日志消息失败: deliveryTag={}, message={}", deliveryTag, message, e);
             // 判断异常类型，决定是否重入队列
             if (e instanceof JsonSyntaxException) {
+                log.warn("数据格式错误告警");
                 alertHelper.dataFormatError(
                         "GatewayAccessLog",
                         "JSON",
@@ -133,6 +134,7 @@ public class APIMessageConsumer {
                 // 格式错误，不应重试
                 channel.basicNack(deliveryTag, false, false);
             } else {
+                log.warn("MQ消息消费失败告警（指定邮箱）");
                 alertHelper.mqConsumeFailure(
                         APIInterfaceMqConstant.API_GATEWAY_ACCESS_LOG_QUEUE,
                         String.valueOf(deliveryTag),
@@ -140,7 +142,7 @@ public class APIMessageConsumer {
                         "195883938@qq.com"  // 运维团队邮箱
                 );
                 // 业务异常，可以重试（设置最大重试次数）
-                channel.basicNack(deliveryTag, false, true);
+                channel.basicNack(deliveryTag, false, false);
             }
 
             // 或者配置死信队列（DLX）

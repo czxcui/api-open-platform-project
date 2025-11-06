@@ -19,7 +19,7 @@ import org.springframework.data.redis.core.ReactiveRedisTemplate;
 public class RouteConfig {
 
 
-//    @Bean
+//    @Bean("customRedisRouteRepository")
 //    @Primary
     public RouteDefinitionRepository customRedisRouteDefinitionRepository(ReactiveRedisTemplate<String, RouteDefinition> reactiveRedisTemplate){
         return new CustomRedisRouteDefinitionRepository(reactiveRedisTemplate);
