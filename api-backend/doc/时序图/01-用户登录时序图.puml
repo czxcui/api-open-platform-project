@@ -1,0 +1,82 @@
+@startuml 用户登录时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceParticipant {
+    BackgroundColor #E3F2FD
+    BorderColor #1976D2
+}
+
+title API接口开放平台 - 用户登录时序图
+
+actor User as "用户"
+participant "登录页面" as LoginPage
+participant "后端服务\n(UserController)" as Backend
+participant "数据库\n(MySQL)" as DB
+participant "Redis\n缓存" as Redis
+
+autonumber
+
+== 登录流程 ==
+
+User -> LoginPage : 输入账号、密码
+activate LoginPage
+
+LoginPage -> Backend : POST /user/login\n{account, password}
+activate Backend
+
+Backend -> Backend : 验证参数合法性
+note right
+  • 账号不能为空
+  • 密码长度 ≥ 8位
+end note
+
+Backend -> DB : 查询用户信息\nSELECT * FROM user\nWHERE account = ?
+activate DB
+DB --> Backend : 返回用户信息
+deactivate DB
+
+alt 用户不存在
+    Backend --> LoginPage : 返回错误\n{"code": 40000, "msg": "账号不存在"}
+    LoginPage --> User : 提示"账号不存在"
+else 用户存在
+    Backend -> Backend : 验证密码\nBCrypt.checkpw(password, user.password)
+    
+    alt 密码错误
+        Backend -> Redis : 记录错误次数\nINCR login_fail:{account}
+        activate Redis
+        Redis --> Backend : 返回错误次数
+        deactivate Redis
+        
+        alt 错误次数 < 5
+            Backend --> LoginPage : 返回错误\n{"code": 40000, "msg": "密码错误"}
+            LoginPage --> User : 提示"密码错误，还可尝试X次"
+        else 错误次数 ≥ 5
+            Backend -> Redis : 锁定账号30分钟\nSETEX lock:{account} 1800 1
+            Backend --> LoginPage : 返回错误\n{"code": 40000, "msg": "账号已锁定30分钟"}
+            LoginPage --> User : 提示"账号已锁定30分钟"
+        end
+        
+    else 密码正确
+        Backend -> Backend : 生成Session ID
+        Backend -> Redis : 存储Session\nSETEX session:{sessionId} 86400\n{userId, role, ...}
+        activate Redis
+        Redis --> Backend : 存储成功
+        deactivate Redis
+        
+        Backend -> DB : 更新最后登录时间\nUPDATE user SET\nlastLoginTime = NOW()\nWHERE id = ?
+        activate DB
+        DB --> Backend : 更新成功
+        deactivate DB
+        
+        Backend -> Redis : 清除错误次数\nDEL login_fail:{account}
+        
+        Backend --> LoginPage : 返回成功\n{"code": 0, "data": {\n  "token": "xxx",\n  "user": {...}\n}}
+        deactivate Backend
+        
+        LoginPage --> User : 跳转到首页
+        deactivate LoginPage
+    end
+end
+
+@enduml
+

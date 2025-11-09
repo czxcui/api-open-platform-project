@@ -1,6 +1,8 @@
 package com.cui.project.api;
 
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
@@ -62,8 +64,8 @@ public class PythonForecastClient {
      * JSON序列化/反序列化工具
      * 用于请求体和响应体的JSON转换
      */
-    private final Gson gson=new Gson();
-    
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
     /**
      * HTTP客户端实例
      * 使用Apache HttpClient的默认配置
@@ -118,7 +120,7 @@ public class PythonForecastClient {
             httpPost.setConfig(requestConfig);
 
             // 将请求对象序列化为JSON字符串
-            String json = gson.toJson(request);
+            String json = objectMapper.writeValueAsString(request);
             httpPost.setEntity(new StringEntity(json, StandardCharsets.UTF_8));
 
             log.info("调用Python预测服务: interface_id={}, model_type={}",
@@ -136,7 +138,7 @@ public class PythonForecastClient {
                 }
                 
                 // 将JSON响应反序列化为响应对象
-                ForecastResponse forecastResponse = gson.fromJson(responseBody, ForecastResponse.class);
+                ForecastResponse forecastResponse = objectMapper.readValue(responseBody, ForecastResponse.class);
 
                 if (forecastResponse != null && forecastResponse.getPredictions() != null) {
                     log.info("预测完成: 预测点数={}", forecastResponse.getPredictions().size());
@@ -185,7 +187,7 @@ public class PythonForecastClient {
             httpPost.setConfig(requestConfig);
 
             // 序列化批量请求对象
-            String jsonBody = gson.toJson(request);
+            String jsonBody = objectMapper.writeValueAsString(request);
             httpPost.setEntity(new StringEntity(jsonBody, StandardCharsets.UTF_8));
 
             log.info("批量预测: 接口数={}", request.getInterfaces().size());
@@ -195,7 +197,7 @@ public class PythonForecastClient {
                 // 解析响应体
                 String responseBody = EntityUtils.toString(response.getEntity(), StandardCharsets.UTF_8);
 
-                BatchForecastResponse batchResponse = gson.fromJson(
+                BatchForecastResponse batchResponse = objectMapper.readValue(
                         responseBody,
                         BatchForecastResponse.class
                 );
@@ -235,10 +237,19 @@ public class PythonForecastClient {
      */
     @Data
     public static class ForecastRequest {
+        @JsonProperty("interface_id")  // JSON 中字段名为 interface_id
         private Long interfaceId;
+
+        @JsonProperty("historical_data")  // 可不加，默认就是字段名
         private List<Map<String, Object>> historicalData;
+
+        @JsonProperty("forecast_hours")  // JSON 中用 forecast_hours 而不是 forecastHours
         private Integer forecastHours = 24;
+
+        @JsonProperty("model_type")  // JSON 中用 model_type 而不是 modelType
         private String modelType = "prophet";  // prophet/lstm/arima/ensemble
+
+        @JsonProperty("confidence_level")  // JSON 中用 confidence_level
         private Double confidenceLevel = 0.95;
     }
 
@@ -255,11 +266,22 @@ public class PythonForecastClient {
      */
     @Data
     public static class ForecastResponse {
+        @JsonProperty("interface_id")
         private Long interfaceId;
+
+        @JsonProperty("model_type")
         private String modelType;
+
+        @JsonProperty("forecast_hours")
         private Integer forecastHours;
+
+        @JsonProperty("predictions")
         private List<PredictionPoint> predictions;
+
+        @JsonProperty("accuracy_metrics")
         private Map<String, Object> accuracyMetrics;
+
+        @JsonProperty("generated_at")
         private String generatedAt;
     }
 
@@ -277,9 +299,13 @@ public class PythonForecastClient {
      */
     @Data
     public static class PredictionPoint {
+        @JsonProperty("timestamp")
         private String timestamp;
+        @JsonProperty("predicted_value")
         private Integer predictedValue;
+        @JsonProperty("confidence_lower")
         private Integer confidenceLower;
+        @JsonProperty("confidence_upper")
         private Integer confidenceUpper;
     }
 

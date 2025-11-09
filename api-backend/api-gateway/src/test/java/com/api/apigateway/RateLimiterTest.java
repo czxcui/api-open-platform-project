@@ -46,7 +46,7 @@ class RateLimiterTest {
     private WebTestClient webTestClient;
 
     @Autowired
-    @Qualifier("rateLimitRedisTemplate")
+//    @Qualifier("rateLimitRedisTemplate")
     private RedisTemplate<String, Object> redisTemplate;
     @Autowired
     private ReactiveRedisTemplate<String, Object> rateLimitRedisTemplate;
@@ -450,5 +450,12 @@ class RateLimiterTest {
 
         log.info("读取配置: {}", config);
         // 期望输出: {replenishRate=100, burstCapacity=200}
+    }
+
+    @Test
+
+    public void test(){
+        Object o = redisTemplate.opsForValue().get("api:server_ip_list");
+        log.info("redis {}",o);
     }
 }

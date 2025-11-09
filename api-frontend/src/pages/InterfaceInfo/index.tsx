@@ -4,23 +4,27 @@ import {
   getInterfaceInfoByIdUsingGet,
   invokeInterfaceInfoUsingPost,
 } from '@/services/api-backend/interfaceInfoController';
-import {history, useParams} from '@@/exports';
+import {history, useModel, useParams} from '@@/exports';
 import {
-  Statistic,
-  Collapse,
+  Badge,
   Card,
+  Collapse,
   Descriptions,
   Divider,
+  Flex,
   Form,
+  GetProps,
   Input,
   message,
+  Statistic,
+  Table,
+  TableProps,
   Tabs,
-  Badge,
   Tag,
-  Spin, Radio, TableProps, Table, Tooltip, Flex
+  Tooltip
 } from 'antd';
 import React, {useEffect, useRef, useState} from 'react';
-import {CopyTwoTone, CloseCircleFilled, CheckCircleFilled} from '@ant-design/icons';
+import Icon, {CopyTwoTone, HeartOutlined} from '@ant-design/icons';
 import ParamsTable from "@/components/ParamsTable/ParamsTable";
 import JsonView from '@uiw/react-json-view';
 import {githubLightTheme} from '@uiw/react-json-view/githubLight';
@@ -29,6 +33,9 @@ import {listInterfaceInfoLogHistoryByIdUsingGet} from "@/services/api-backend/in
 import moment from "moment";
 import ThrottledButton from "@/components/ThrottledButton";
 import FastTest from "@/pages/InterfaceInfo/components/FastTest";
+import {Favorite} from "@/components/Favorite";
+import {toggleFavoriteUsingPost} from "@/services/api-backend/recommendController";
+
 
 
 const badgeRibbon: React.CSSProperties = {
@@ -61,6 +68,7 @@ interface HistoryDataType {
   time: string;
 }
 
+
 /**
  * 主页
  * @constructor
@@ -84,6 +92,8 @@ const InterfaceInfoIndex: React.FC = () => {
   // 使用 useParams 钩子函数获取动态路由参数
   const params = useParams();
   const {location} = history;
+  //获取当前登录信息
+  const {initialState} = useModel('@@initialState');
   const loadData = async () => {
     if (!params.id) {
       message.error('参数不存在');
@@ -118,6 +128,28 @@ const InterfaceInfoIndex: React.FC = () => {
   };
   const invokeInterfaceCount = async () => {
 
+  }
+
+  /**
+   * 收藏/取消收藏
+   * @param liked
+   */
+  const toggleFavorite=async (liked:boolean)=>{
+    try {
+      const userId=initialState?.loginUser?.id
+      const interfaceId=data?.id
+      const enable=liked;
+      const  {data:response}= await  toggleFavoriteUsingPost({
+        userId,
+        interfaceId,
+        enable
+      })
+      if(response){
+        message.success(liked?"收藏成功":"取消收藏成功")
+      }
+    }catch (e){
+        message.error(liked?"收藏失败":"取消收藏失败，",e)
+    }
   }
 
   const loadHistoryData = async () => {
@@ -259,6 +291,8 @@ const InterfaceInfoIndex: React.FC = () => {
   ];
   return (
     <PageContainer title={'查看接口文档'}>
+
+
       <Badge.Ribbon text="免费" color="green" style={badgeRibbon}>
         <Card>
           {data ? (
@@ -266,16 +300,27 @@ const InterfaceInfoIndex: React.FC = () => {
               <Flex gap="middle" justify={"space-between"}>
                 <Descriptions title={
                   <>
-                    <div className="ellipsis-text ellipsis-text-2"><strong style={{color: "#014CC1"}}>API简介：</strong>
-                      <Tooltip placement="topLeft" title={data.description}>
-                        {data.description}
-                      </Tooltip>
-                    </div>
+                    <Flex align={"center"}>
+                      <div className="ellipsis-text ellipsis-text-2"><strong style={{color: "#014CC1"}}>API简介：</strong>
+                        <Tooltip placement="topLeft" title={data.description}>
+                          {data.description}
+                        </Tooltip>
+                      </div>
+                      <div style={{marginTop:4}}>
+                        <Favorite defaultLiked={data?.liked==1} onLikeChange={toggleFavorite} size={22}/></div>
+                    </Flex>
                   </>}
-                              column={1}>
+                   column={1}>
+
                   {/*<Descriptions.Item label="接口状态"><Tag color="#f50">{data.status ? '开启' : '关闭'}</Tag></Descriptions.Item>*/}
 
-                  <Descriptions.Item label="接口名称"><Tag color="#f50">{data.name}</Tag></Descriptions.Item>
+                  <Descriptions.Item label="接口名称" >
+
+                    <Tag color="#f50">{data.name}</Tag>
+
+
+                  </Descriptions.Item>
+
                   <Descriptions.Item label="请求地址"><Tag color="#f50">
                     {data.host + data.url}
                     {/*http://localhost:8100{data.url}*/}
@@ -309,6 +354,8 @@ const InterfaceInfoIndex: React.FC = () => {
                 {/*<div style={{marginRight: 54}}>*/}
                 {/*  <Radio.Group block options={options} defaultValue="Pear" optionType="button"/>*/}
                 {/*</div>*/}
+
+
               </Flex>
               <div style={{marginTop: 14}}></div>
               {/*测试 历史统计和列表 Tabs*/}

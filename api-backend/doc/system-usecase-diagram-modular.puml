@@ -1,0 +1,205 @@
+@startuml API接口开放平台-分模块用例图
+!define RECTANGLE class
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title API接口开放平台 - 系统用例图
+
+' 左侧参与者
+left to right direction
+
+actor "普通用户" as User
+actor "管理员" as Admin
+actor "系统管理员" as SysAdmin  
+actor "第三方开发者" as Developer
+
+' 建立继承关系
+Admin -up-|> User
+SysAdmin -up-|> Admin
+
+rectangle "API接口开放平台系统" {
+    
+    ' ========== 用户认证模块 ==========
+    package "用户认证与管理" as AuthModule {
+        usecase "用户注册" as UC01
+        usecase "用户登录" as UC02
+        usecase "用户注销" as UC03
+        usecase "查看个人信息" as UC04
+        usecase "刷新密钥" as UC05
+        usecase "管理用户" as UC06
+    }
+    
+    ' ========== 接口管理模块 ==========
+    package "接口管理" as APIModule {
+        usecase "创建接口" as UC11
+        usecase "编辑接口" as UC12
+        usecase "删除接口" as UC13
+        usecase "接口上线" as UC14
+        usecase "接口下线" as UC15
+        usecase "浏览接口" as UC16
+        usecase "搜索接口" as UC17
+        usecase "查看接口详情" as UC18
+    }
+    
+    ' ========== 接口调用模块 ==========
+    package "接口调用" as InvokeModule {
+        usecase "调用接口" as UC21
+        usecase "测试调用" as UC22
+        usecase "SDK调用" as UC23
+        usecase "签名验证" as UC24
+        usecase "限流检查" as UC25
+        usecase "记录日志" as UC26
+    }
+    
+    ' ========== 数据统计与分析 ==========
+    package "数据统计与分析" as AnalysisModule {
+        usecase "查看调用统计" as UC31
+        usecase "调用TOP排行" as UC32
+        usecase "调用趋势分析" as UC33
+        usecase "导出报表" as UC34
+        usecase "查看日志" as UC35
+    }
+    
+    ' ========== 流量预测模块（核心） ==========
+    package "智能流量预测" as ForecastModule #LightBlue {
+        usecase "流量预测图表" as UC41
+        usecase "热门接口预测" as UC42
+        usecase "流量统计摘要" as UC43
+        usecase "实时流量监控" as UC44
+        usecase "资源调度建议" as UC45
+    }
+    
+    ' ========== 推荐系统 ==========
+    package "智能推荐" as RecommendModule {
+        usecase "接口推荐" as UC51
+        usecase "个性化推荐" as UC52
+    }
+    
+    ' ========== 系统配置与监控 ==========
+    package "系统配置与监控" as SystemModule {
+        usecase "配置网关路由" as UC61
+        usecase "配置限流规则" as UC62
+        usecase "配置熔断降级" as UC63
+        usecase "系统日志" as UC64
+        usecase "系统监控" as UC65
+        usecase "告警管理" as UC66
+    }
+}
+
+' ========== 普通用户关联 ==========
+User --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC16
+User --> UC17
+User --> UC18
+User --> UC22
+User --> UC31
+User --> UC51
+
+' ========== 管理员关联 ==========
+Admin --> UC06
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC32
+Admin --> UC33
+Admin --> UC34
+Admin --> UC35
+Admin --> UC41
+Admin --> UC42
+Admin --> UC43
+Admin --> UC44
+
+' ========== 系统管理员关联 ==========
+SysAdmin --> UC61
+SysAdmin --> UC62
+SysAdmin --> UC63
+SysAdmin --> UC64
+SysAdmin --> UC65
+SysAdmin --> UC66
+SysAdmin --> UC45
+
+' ========== 第三方开发者关联 ==========
+Developer --> UC23
+Developer --> UC21
+Developer --> UC35
+Developer --> UC31
+
+' ========== 用例之间的依赖关系 ==========
+
+' 调用接口的依赖关系
+UC21 ..> UC24 : <<include>>
+UC21 ..> UC25 : <<include>>
+UC21 ..> UC26 : <<include>>
+UC22 ..> UC21 : <<include>>
+UC23 ..> UC21 : <<include>>
+
+' 接口管理的依赖
+UC11 ..> UC26 : <<include>>
+UC12 ..> UC26 : <<include>>
+UC14 ..> UC22 : <<include>>
+
+' 推荐系统的扩展
+UC52 .> UC51 : <<extend>>
+
+' 注释说明
+note right of UC21
+  <b>核心调用流程</b>
+  ────────────
+  1. 验证AccessKey/SecretKey
+  2. Redis分布式限流
+  3. 动态路由转发
+  4. 记录网关日志
+  5. 扣减调用次数
+end note
+
+note right of UC41
+  <b>时间序列预测</b>
+  ────────────
+  • Prophet（季节性）
+  • LSTM（非线性）
+  • ARIMA（平稳序列）
+  • Ensemble（集成）
+  ────────────
+  准确率: ≥85%
+  预测范围: 未来24小时
+  置信区间: 95%
+end note
+
+note bottom of UC45
+  <b>智能资源调度</b>
+  ────────────
+  根据流量预测生成
+  扩缩容建议
+  ────────────
+  • 计算所需实例数
+  • 支持K8s集成
+  • 自动应用（可选）
+end note
+
+note top of UC17
+  <b>Elasticsearch全文搜索</b>
+  ────────────
+  • 支持中文分词
+  • Canal实时同步
+  • 高性能检索
+end note
+
+note bottom of SystemModule
+  <b>技术栈</b>
+  ─────────────────
+  Spring Boot + Dubbo
+  Spring Cloud Gateway
+  Redis + MySQL + ES
+  RabbitMQ + Canal
+  Python Flask + ML
+end note
+
+@enduml
+

@@ -1,0 +1,229 @@
+@startuml 软件应用架构图
+
+!define LIGHT_BLUE #E3F2FD
+!define LIGHT_GREEN #E8F5E9
+!define LIGHT_YELLOW #FFF9C4
+!define LIGHT_PINK #FCE4EC
+!define LIGHT_PURPLE #F3E5F5
+!define LIGHT_ORANGE #FFF3E0
+
+skinparam rectangle {
+    BorderColor #333333
+    BackgroundColor LIGHT_BLUE
+    FontSize 14
+}
+
+skinparam note {
+    BorderColor #333333
+    BackgroundColor #FFFACD
+    FontSize 12
+}
+
+title API接口开放平台 - 软件应用架构图\n(三层架构 + 微服务)
+
+' ========== 展示层 ==========
+package "展示层" as presentation LIGHT_GREEN {
+    rectangle "Web前端页面\nReact + Ant Design + Umi" as web
+}
+
+' ========== 网关层 ==========
+package "网关层" as gateway_layer LIGHT_YELLOW {
+    rectangle "API网关\nSpring Cloud Gateway\n负载均衡 | 反向代理 | 限流 | 熔断 | 风控" as gateway
+}
+
+' ========== 应用层 ==========
+package "应用层 (微服务集群)" as application_layer {
+    
+    ' 远程调用
+    rectangle "远程调用\nDubbo 3.0 | HTTP | OpenFeign" as rpc LIGHT_BLUE
+    
+    ' 服务实例
+    package "服务实例" as services {
+        rectangle "主服务\n(api-backend)\n用户管理\n接口管理\n数据分析" as main_service LIGHT_PURPLE
+        
+        rectangle "接口服务1\n(api-interface)\n模拟接口\n业务处理" as interface_service1 LIGHT_PURPLE
+        
+        rectangle "接口服务2\n(api-interface-2)\n模拟接口\n业务处理" as interface_service2 LIGHT_PURPLE
+        
+        rectangle "预测服务\n(Python)\nProphet\nLSTM\nARIMA" as forecast_service LIGHT_PURPLE
+    }
+    
+    ' 基础设施
+    package "基础设施" as infrastructure LIGHT_PINK {
+        rectangle "Nacos\n服务注册\n配置中心" as nacos
+        rectangle "Redis\n缓存\n限流\n会话" as redis
+        rectangle "MySQL\n主数据库\n持久化" as mysql
+        rectangle "Elasticsearch\n全文搜索\n日志存储" as es
+        rectangle "RabbitMQ\n消息队列\n异步处理" as mq
+    }
+}
+
+' ========== 客户端SDK ==========
+package "客户端SDK" as sdk_layer LIGHT_ORANGE {
+    rectangle "API Client SDK\nJava SDK\n签名工具\n请求封装" as sdk
+}
+
+' ========== 连接关系 ==========
+
+' 展示层 -> 网关层
+web -down-> gateway : "HTTPS请求"
+
+' 网关层 -> 应用层
+gateway -down-> rpc : "路由转发"
+
+' 远程调用 -> 服务
+rpc -down-> main_service : "Dubbo RPC"
+rpc -down-> interface_service1 : "HTTP"
+rpc -down-> interface_service2 : "HTTP"
+rpc -down-> forecast_service : "HTTP REST"
+
+' 服务 -> 基础设施
+main_service -down-> nacos : "注册/发现"
+main_service -down-> redis : "缓存/限流"
+main_service -down-> mysql : "数据持久化"
+main_service -down-> es : "搜索/日志"
+main_service -down-> mq : "消息发送"
+
+interface_service1 -down-> nacos : "注册/发现"
+interface_service2 -down-> nacos : "注册/发现"
+
+gateway -down-> nacos : "服务发现"
+gateway -down-> redis : "限流/风控"
+gateway -down-> mq : "日志采集"
+
+forecast_service -down-> redis : "缓存预测"
+forecast_service -down-> mysql : "读取数据"
+
+' SDK连接
+sdk .up.> gateway : "API调用"
+
+' ========== 说明注释 ==========
+
+note right of web
+    <b>前端技术栈：</b>
+    • React 18
+    • Ant Design Pro
+    • Umi 4
+    • ProComponents
+    ────────────────
+    <b>页面：</b>
+    • 用户管理
+    • 接口管理
+    • 数据分析
+    • 流量预测
+end note
+
+note right of gateway
+    <b>三层过滤器：</b>
+    1️⃣ CustomGlobalFilter
+       • ONNX风控检测
+       • 异常行为识别
+    ────────────────
+    2️⃣ RateLimiter
+       • Redis分布式限流
+       • 令牌桶算法
+    ────────────────
+    3️⃣ ApiGlobalFilter
+       • 签名验证
+       • 防重放攻击
+       • 调用次数验证
+    ────────────────
+    <b>性能：</b>
+    • 吞吐量: ≥10000 QPS
+    • P95延迟: <50ms
+end note
+
+note bottom of main_service
+    <b>核心功能：</b>
+    • 用户注册/登录
+    • 接口CRUD管理
+    • 接口上线/下线
+    • 调用统计分析
+    • 接口TOP排行
+    • 流量预测调度
+    ────────────────
+    <b>技术栈：</b>
+    • Spring Boot 2.7
+    • MyBatis Plus
+    • Dubbo 3.0
+    • Spring Session
+end note
+
+note bottom of forecast_service
+    <b>时间序列预测：</b>
+    • Prophet（季节性）
+    • LSTM（非线性）
+    • ARIMA（平稳序列）
+    • Ensemble（集成）
+    ────────────────
+    <b>预测能力：</b>
+    • 准确率: ≥85%
+    • 置信区间: 95%
+    • 预测范围: 24小时
+    ────────────────
+    <b>技术栈：</b>
+    • Python 3.8+
+    • Flask
+    • Pandas/NumPy
+    • TensorFlow/PyTorch
+end note
+
+note bottom of infrastructure
+    <b>基础设施说明：</b>
+    ════════════════════════
+    <b>Nacos</b> - 服务治理
+    • 服务注册与发现
+    • 动态配置管理
+    • 健康检查
+    ────────────────
+    <b>Redis</b> - 缓存与限流
+    • 接口列表缓存
+    • Session存储
+    • 分布式限流
+    • Nonce防重放
+    ────────────────
+    <b>MySQL</b> - 主数据库
+    • 用户数据
+    • 接口信息
+    • 调用统计
+    • 日志记录
+    ────────────────
+    <b>Elasticsearch</b> - 搜索引擎
+    • 接口全文搜索
+    • 中文分词
+    • 日志分析
+    • Canal实时同步
+    ────────────────
+    <b>RabbitMQ</b> - 消息队列
+    • 路由更新通知
+    • 调用日志采集
+    • 补偿消息队列
+    • 异步任务处理
+end note
+
+legend bottom left
+    <b>图例说明</b>
+    ═══════════════════════════
+    <b>层次颜色：</b>
+    □ 绿色 - 展示层（前端）
+    □ 黄色 - 网关层（入口）
+    □ 蓝色 - 应用层（业务）
+    □ 紫色 - 服务实例（微服务）
+    □ 粉色 - 基础设施（中间件）
+    □ 橙色 - 客户端SDK
+    ───────────────────────
+    <b>连接类型：</b>
+    ──> 实线 = 同步调用
+    ..> 虚线 = 异步调用/依赖
+    ───────────────────────
+    <b>架构特点：</b>
+    ✅ 三层架构（展示/网关/应用）
+    ✅ 微服务化部署
+    ✅ 服务注册与发现
+    ✅ 分布式限流与风控
+    ✅ 异步消息处理
+    ✅ 跨语言服务调用
+endlegend
+
+@enduml
+

@@ -1,0 +1,134 @@
+@startuml 接口上线时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceParticipant {
+    BackgroundColor #E1BEE7
+    BorderColor #7B1FA2
+}
+
+title API接口开放平台 - 接口上线时序图
+
+actor Admin as "管理员"
+participant "前端页面" as Frontend
+participant "后端服务\n(InterfaceController)" as Backend
+participant "数据库\n(MySQL)" as DB
+participant "RabbitMQ" as MQ
+participant "API网关\n(Gateway)" as Gateway
+
+autonumber
+
+== 接口上线流程 ==
+
+Admin -> Frontend : 点击"接口上线"按钮
+activate Frontend
+
+Frontend -> Backend : POST /interface/online\n{interfaceId}
+activate Backend
+
+Backend -> Backend : 权限校验\n检查是否为管理员或接口创建者
+note right
+  权限要求：
+  • 管理员（role = admin）
+  • 接口创建者
+end note
+
+alt 无权限
+    Backend --> Frontend : 返回错误\n{"code": 40100, "msg": "无权限操作"}
+    Frontend --> Admin : 提示"无权限操作"
+    deactivate Backend
+    deactivate Frontend
+else 有权限
+    Backend -> DB : 查询接口信息\nSELECT * FROM interface_info\nWHERE id = ?
+    activate DB
+    DB --> Backend : 返回接口信息
+    deactivate DB
+    
+    alt 接口不存在
+        Backend --> Frontend : 返回错误\n{"code": 40400, "msg": "接口不存在"}
+        Frontend --> Admin : 提示"接口不存在"
+        deactivate Backend
+        deactivate Frontend
+    else 接口存在
+        Backend -> Backend : 验证接口信息完整性
+        note right
+          验证项：
+          • 接口名称不为空
+          • 接口URL不为空
+          • 请求方法不为空
+          • 接口描述不为空
+        end note
+        
+        alt 信息不完整
+            Backend --> Frontend : 返回错误\n{"code": 40000, "msg": "接口信息不完整"}
+            Frontend --> Admin : 提示"请完善接口信息"
+            deactivate Backend
+            deactivate Frontend
+        else 信息完整
+            Backend -> Backend : 使用SDK测试接口可用性\nApiClient.testInvoke(interfaceInfo)
+            note right
+              测试流程：
+              1. 构造测试请求
+              2. 调用接口
+              3. 检查响应状态码
+              4. 验证响应格式
+            end note
+            
+            alt 接口测试失败
+                Backend --> Frontend : 返回错误\n{"code": 50000, "msg": "接口不可用"}
+                Frontend --> Admin : 提示"接口不可用，请检查配置"
+                deactivate Backend
+                deactivate Frontend
+            else 接口测试成功
+                Backend -> DB : 更新接口状态为上线\nUPDATE interface_info\nSET status = 1,\n    updateTime = NOW()\nWHERE id = ?
+                activate DB
+                DB --> Backend : 更新成功
+                deactivate DB
+                
+                Backend -> DB : 记录操作日志\nINSERT INTO operation_log\n(userId, operation, interfaceId, createTime)\nVALUES (?, 'interface_online', ?, NOW())
+                activate DB
+                DB --> Backend : 插入成功
+                deactivate DB
+                
+                Backend -> MQ : 发送路由更新通知\nroute_update_queue\n{"action": "online", "interfaceId": xxx, "url": "/api/xxx", "method": "POST"}
+                activate MQ
+                note right
+                  RabbitMQ消息格式：
+                  {
+                    "action": "online",
+                    "interfaceId": 123,
+                    "url": "/api/name/user",
+                    "method": "POST",
+                    "timestamp": 1699350000
+                  }
+                end note
+                MQ --> Backend : 消息发送成功
+                deactivate MQ
+                
+                Backend --> Frontend : 返回成功\n{"code": 0, "msg": "接口上线成功"}
+                deactivate Backend
+                
+                Frontend --> Admin : 提示"接口上线成功"
+                deactivate Frontend
+                
+                MQ -> Gateway : 网关监听消息队列
+                activate Gateway
+                activate MQ
+                Gateway -> Gateway : 动态更新路由配置\naddRoute(interfaceInfo)
+                note right
+                  网关路由更新：
+                  1. 解析消息
+                  2. 构建路由规则
+                  3. 添加到路由表
+                  4. 零停机更新
+                end note
+                
+                MQ --> Gateway : 消息消费成功
+                deactivate MQ
+                deactivate Gateway
+            end
+        end
+    end
+end
+
+@enduml
+

@@ -3,7 +3,7 @@ package com.api.common.common;
 /**
  * 错误码
  *
- * @author yupi
+ * @author cui
  */
 public enum ErrorCode {
 

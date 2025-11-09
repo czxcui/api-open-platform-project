@@ -5,7 +5,7 @@ import '@umijs/max';
 import ReactECharts from 'echarts-for-react';
 import React, {useEffect, useRef, useState} from 'react';
 
-import {message} from "antd";
+import {Card, Col, message, Row} from "antd";
 import {listTopInvokeInterfaceUsingGet} from "@/services/api-backend/analysisController";
 
 
@@ -64,7 +64,33 @@ const InterfaceInfoAnalysis: React.FC = () => {
 
   return (
     <PageContainer>
-      <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+      <Row gutter={[16, 16]} justify="space-between">
+        <Col  span={12}>
+          <Card bordered={false}>
+            <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+          </Card>
+        </Col>
+        <Col  span={12}>
+          <Card bordered={false}>
+            <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+          </Card>
+        </Col>
+        <Col  span={12}>
+          <Card bordered={false}>
+            <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+          </Card>
+        </Col>
+        <Col  span={12}>
+          <Card bordered={false}>
+            <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+          </Card>
+        </Col>
+        <Col  span={12}>
+          <Card bordered={false}>
+            <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+          </Card>
+        </Col>
+      </Row>
     </PageContainer>
   );
 };

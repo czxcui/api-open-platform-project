@@ -1,0 +1,376 @@
+@startuml 数据库表关系类图
+
+!define TABLE_COLOR #E3F2FD
+!define PK_COLOR #FFD54F
+!define FK_COLOR #81C784
+
+skinparam class {
+    BackgroundColor TABLE_COLOR
+    BorderColor #1976D2
+    ArrowColor #1976D2
+}
+
+title API接口开放平台 - 数据库表关系类图（基于实际SQL）
+
+' ========== 用户相关表 ==========
+
+class user {
+    + id: BIGINT <<PK>>
+    --
+    userName: VARCHAR(256)
+    userAccount: VARCHAR(256) <<UK>>
+    userAvatar: VARCHAR(1024)
+    gender: TINYINT
+    userRole: VARCHAR(256)
+    userPassword: VARCHAR(512)
+    accessKey: VARCHAR(512) <<UK>>
+    secretKey: VARCHAR(512) <<UK>>
+    createTime: DATETIME
+    updateTime: DATETIME
+    isDelete: TINYINT
+}
+
+' ========== 接口相关表 ==========
+
+class interface_info {
+    + id: BIGINT <<PK>>
+    --
+    name: VARCHAR(256)
+    description: VARCHAR(256)
+    host: VARCHAR(255)
+    url: VARCHAR(512)
+    requestHeader: TEXT
+    responseHeader: TEXT
+    requestParams: VARCHAR(512)
+    result: VARCHAR(512)
+    resultType: VARCHAR(32)
+    imageUrl: VARCHAR(512)
+    status: INT
+    method: VARCHAR(256)
+    userId: BIGINT <<FK>>
+    createTime: DATETIME
+    updateTime: DATETIME
+    isDelete: TINYINT
+}
+
+class user_interface_info {
+    + id: BIGINT <<PK>>
+    --
+    userId: BIGINT <<FK>>
+    interfaceInfoId: BIGINT <<FK>>
+    totalNum: INT
+    leftNum: INT
+    status: INT
+    createTime: DATETIME
+    updateTime: DATETIME
+    isDelete: TINYINT
+}
+
+class user_interface_favorite {
+    + id: BIGINT <<PK>>
+    --
+    user_id: BIGINT <<FK>>
+    interface_id: BIGINT <<FK>>
+    status: TINYINT
+    createTime: DATETIME
+    updateTime: DATETIME
+}
+
+' ========== 日志相关表 ==========
+
+class interface_info_log {
+    + id: BIGINT <<PK>>
+    --
+    code: INT
+    message: VARCHAR(512)
+    interface_info_id: BIGINT <<FK>>
+    user_id: BIGINT <<FK>>
+    createTime: DATETIME
+    updateTime: DATETIME
+    isDelete: TINYINT
+}
+
+class gateway_access_log {
+    + id: BIGINT <<PK>>
+    --
+    request_id: VARCHAR(64) <<UK>>
+    created_at: DATETIME
+    user_id: BIGINT <<FK>>
+    ak: VARCHAR(64)
+    interface_info_id: BIGINT <<FK>>
+    path: VARCHAR(256)
+    method: VARCHAR(10)
+    ip: VARCHAR(64)
+    ua: VARCHAR(256)
+    header_cnt: INT
+    param_cnt: INT
+    query_size: INT
+    body_size: INT
+    code: INT
+    latency_ms: INT
+    success: TINYINT
+}
+
+' ========== 流量统计表（分钟级） ==========
+
+class interface_traffic_metrics {
+    + id: BIGINT <<PK>>
+    --
+    interface_info_id: BIGINT <<FK>>
+    time_bucket: DATETIME <<UK>>
+    request_count: INT
+    success_count: INT
+    fail_count: INT
+    avg_latency_ms: INT
+    max_latency_ms: INT
+    total_body_size: BIGINT
+    unique_users: INT
+    unique_ips: INT
+    created_at: DATETIME
+}
+
+' ========== 流量统计表（小时级） ==========
+
+class interface_traffic_metrics_hourly {
+    + id: BIGINT <<PK>>
+    --
+    interface_info_id: BIGINT <<FK>>
+    time_bucket: DATETIME <<UK>>
+    request_count: INT
+    success_count: INT
+    fail_count: INT
+    avg_latency_ms: INT
+    p95_latency_ms: INT
+    p99_latency_ms: INT
+    total_body_size: BIGINT
+    unique_users: INT
+    unique_ips: INT
+    created_at: DATETIME
+}
+
+' ========== 流量预测表 ==========
+
+class interface_traffic_forecast {
+    + id: BIGINT <<PK>>
+    --
+    interface_info_id: BIGINT <<FK>>
+    forecast_time: DATETIME
+    forecast_request_count: INT
+    confidence_lower: INT
+    confidence_upper: INT
+    model_type: VARCHAR(50)
+    model_version: VARCHAR(50)
+    accuracy_score: DECIMAL(5,4)
+    created_at: DATETIME
+    forecast_date: DATE
+}
+
+' ========== 资源调度建议表 ==========
+
+class resource_schedule_recommendation {
+    + id: BIGINT <<PK>>
+    --
+    interface_info_id: BIGINT
+    recommendation_time: DATETIME
+    current_capacity: INT
+    recommended_capacity: INT
+    predicted_qps: INT
+    confidence_level: DECIMAL(5,4)
+    reason: VARCHAR(512)
+    status: TINYINT
+    applied_at: DATETIME
+    created_at: DATETIME
+}
+
+' ========== 帖子表 ==========
+
+class post {
+    + id: BIGINT <<PK>>
+    --
+    age: INT
+    gender: TINYINT
+    education: VARCHAR(512)
+    place: VARCHAR(512)
+    job: VARCHAR(512)
+    contact: VARCHAR(512)
+    loveExp: VARCHAR(512)
+    content: TEXT
+    photo: VARCHAR(1024)
+    reviewStatus: INT
+    reviewMessage: VARCHAR(512)
+    viewNum: INT
+    thumbNum: INT
+    userId: BIGINT <<FK>>
+    createTime: DATETIME
+    updateTime: DATETIME
+    isDelete: TINYINT
+}
+
+' ========== 关系定义 ==========
+
+' user 与 interface_info（1对多）
+user "1" -- "0..*" interface_info : creates >
+
+' user 与 user_interface_info（1对多）
+user "1" -- "0..*" user_interface_info : has >
+
+' interface_info 与 user_interface_info（1对多）
+interface_info "1" -- "0..*" user_interface_info : used by >
+
+' user 与 user_interface_favorite（1对多）
+user "1" -- "0..*" user_interface_favorite : favorites >
+
+' interface_info 与 user_interface_favorite（1对多）
+interface_info "1" -- "0..*" user_interface_favorite : favorited by >
+
+' user 与 interface_info_log（1对多）
+user "1" -- "0..*" interface_info_log : generates >
+
+' interface_info 与 interface_info_log（1对多）
+interface_info "1" -- "0..*" interface_info_log : logs >
+
+' user 与 gateway_access_log（1对多）
+user "1" -- "0..*" gateway_access_log : accesses >
+
+' interface_info 与 gateway_access_log（1对多）
+interface_info "1" -- "0..*" gateway_access_log : accessed via >
+
+' interface_info 与 interface_traffic_metrics（1对多）
+interface_info "1" -- "0..*" interface_traffic_metrics : has metrics(min) >
+
+' interface_info 与 interface_traffic_metrics_hourly（1对多）
+interface_info "1" -- "0..*" interface_traffic_metrics_hourly : has metrics(hour) >
+
+' interface_info 与 interface_traffic_forecast（1对多）
+interface_info "1" -- "0..*" interface_traffic_forecast : has forecast >
+
+' interface_info 与 resource_schedule_recommendation（1对多）
+interface_info "1" -- "0..*" resource_schedule_recommendation : has recommendation >
+
+' user 与 post（1对多）
+user "1" -- "0..*" post : creates >
+
+' ========== 注释说明 ==========
+
+note right of user
+    <b>用户表（核心表）</b>
+    ────────────────
+    • 存储用户基本信息
+    • accessKey/secretKey用于API调用
+    • userRole: user/admin
+    • 软删除：isDelete=1
+    • 唯一约束：userAccount, accessKey, secretKey
+end note
+
+note right of interface_info
+    <b>接口信息表</b>
+    ────────────────
+    • 存储接口元数据
+    • status: 0关闭，1开启
+    • userId: 接口创建者
+    • host: 接口主机地址
+    • imageUrl: 接口展示图片
+end note
+
+note right of user_interface_info
+    <b>用户接口关系表</b>
+    ────────────────
+    • 记录用户调用接口的次数
+    • totalNum: 总调用次数
+    • leftNum: 剩余调用次数
+    • status: 0正常，1禁用
+end note
+
+note right of user_interface_favorite
+    <b>用户接口收藏表</b>
+    ────────────────
+    • 记录用户收藏的接口
+    • status: 1有效，0取消/失效
+    • 唯一约束：(user_id, interface_id)
+end note
+
+note right of interface_info_log
+    <b>接口调用日志表</b>
+    ────────────────
+    • 记录每次接口调用
+    • code: 响应状态码
+    • message: 错误信息
+end note
+
+note right of gateway_access_log
+    <b>网关访问日志表（详细）</b>
+    ────────────────
+    • 记录网关层所有请求
+    • 包含请求特征（IP/UA/参数）
+    • latency_ms: 响应时间
+    • success: 1成功，0失败
+    • 唯一约束：request_id
+end note
+
+note right of interface_traffic_metrics
+    <b>流量统计表（分钟级）</b>
+    ────────────────
+    • 按分钟聚合流量数据
+    • 独立用户数/IP数统计
+    • 唯一约束：(interface_info_id, time_bucket)
+end note
+
+note right of interface_traffic_metrics_hourly
+    <b>流量统计表（小时级）</b>
+    ────────────────
+    • 按小时聚合流量数据
+    • p95/p99延迟统计
+    • 用于流量预测的历史数据
+end note
+
+note right of interface_traffic_forecast
+    <b>流量预测表</b>
+    ────────────────
+    • 存储预测结果
+    • model_type: ARIMA/Prophet/LSTM
+    • 包含置信区间
+    • accuracy_score: 模型准确度
+end note
+
+note right of resource_schedule_recommendation
+    <b>资源调度建议表</b>
+    ────────────────
+    • 基于流量预测生成
+    • status: 0待处理，1已应用，2已忽略
+    • 支持全局建议（interface_info_id为null）
+end note
+
+note right of post
+    <b>帖子表</b>
+    ────────────────
+    • 用户发布的帖子/征友信息
+    • reviewStatus: 0待审核，1通过，2拒绝
+    • viewNum/thumbNum: 浏览/点赞数
+end note
+
+legend bottom left
+    <b>图例说明</b>
+    ═══════════════════════
+    <b>关系类型：</b>
+    user "1" -- "0..*" Table : 一对多关系
+    
+    <b>字段类型：</b>
+    <<PK>> = Primary Key（主键）
+    <<FK>> = Foreign Key（外键）
+    <<UK>> = Unique Key（唯一键）
+    
+    <b>表分类：</b>
+    • 核心表：user, interface_info, post
+    • 关系表：user_interface_info, user_interface_favorite
+    • 日志表：interface_info_log, gateway_access_log
+    • 统计表：interface_traffic_metrics, interface_traffic_metrics_hourly
+    • 预测表：interface_traffic_forecast
+    • 调度表：resource_schedule_recommendation
+    
+    <b>数据库版本：</b> MySQL 8.0.27
+    <b>字符集：</b> utf8mb4
+    <b>存储引擎：</b> InnoDB
+endlegend
+
+@enduml
+

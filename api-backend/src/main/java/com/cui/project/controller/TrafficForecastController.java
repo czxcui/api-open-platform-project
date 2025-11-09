@@ -1,4 +1,5 @@
 package com.cui.project.controller;
+import java.util.Date;
 
 
 import com.api.common.common.BaseResponse;
@@ -13,11 +14,15 @@ import com.cui.project.exception.BusinessException;
 import com.cui.project.model.dto.trafficForecast.TrafficForecastQueryRequest;
 import com.cui.project.model.entity.InterfaceTrafficForecast;
 import com.cui.project.model.entity.InterfaceTrafficMetrics;
+import com.cui.project.model.enums.ForecastModelTypeEnum;
+import com.cui.project.model.enums.ForecastQueryTypeEnum;
+import com.cui.project.model.enums.ForecastTimeGranularityEnum;
 import com.cui.project.model.vo.TrafficForecastChartVO;
 import com.cui.project.model.vo.TrafficForecastVo;
 import com.cui.project.service.InterfaceInfoService;
 import com.cui.project.service.InterfaceTrafficForecastService;
 import com.cui.project.service.InterfaceTrafficMetricsService;
+import com.cui.project.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.repository.query.Param;
@@ -61,6 +66,9 @@ public class TrafficForecastController {
     @Resource
     private InterfaceTrafficForecastService forecastService;
 
+    @Resource
+    private UserService userService;
+
     private final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
     private final SimpleDateFormat sdf_hh_mm = new SimpleDateFormat("HH:mm");
 
@@ -75,12 +83,38 @@ public class TrafficForecastController {
      * @return 图表数据
      */
     @PostMapping("/chart")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
+    @AuthCheck(anyRole = {UserConstant.ADMIN_ROLE,UserConstant.DEFAULT_ROLE})
     public BaseResponse<TrafficForecastChartVO> getTrafficForecastChart(@RequestBody TrafficForecastQueryRequest queryRequest, HttpServletRequest request){
         //1.参数校验
         if(queryRequest==null||queryRequest.getInterfaceId()==null){
             throw new BusinessException(ErrorCode.PARAMS_ERROR,"接口id不能为空");
         }
+
+        String queryType = queryRequest.getQueryType();
+        boolean boolQT=StringUtils.isNotBlank(queryType);
+        ForecastQueryTypeEnum typeEnum = ForecastQueryTypeEnum.get(queryType);
+        if(boolQT&&typeEnum==null){
+            throw new BusinessException(ErrorCode.PARAMS_ERROR,"未知预测查询类型，query="+queryType);
+        }
+
+        String timeGranularity = queryRequest.getTimeGranularity();
+        boolean boolTG=StringUtils.isNotBlank(timeGranularity);
+        if(boolTG){
+            ForecastTimeGranularityEnum granularityEnum = ForecastTimeGranularityEnum.get(timeGranularity);
+            if(granularityEnum==null){
+                throw new BusinessException(ErrorCode.PARAMS_ERROR,"未知预测时间粒度类型，time="+timeGranularity);
+            }
+        }
+
+        String modelType = queryRequest.getModelType();
+        boolean boolMT=StringUtils.isNotBlank(modelType);
+        if(boolMT){
+            ForecastModelTypeEnum modelTypeEnum = ForecastModelTypeEnum.get(modelType);
+            if(modelTypeEnum==null){
+                throw new BusinessException(ErrorCode.PARAMS_ERROR,"未知预测模型类型，model="+modelType);
+            }
+        }
+
 
         Long interfaceId = queryRequest.getInterfaceId();
         InterfaceInfo interfaceInfo = interfaceInfoService.getById(interfaceId);
@@ -95,6 +129,7 @@ public class TrafficForecastController {
         LocalDateTime endTime=queryRequest.getEndTime()!=null?LocalDateTime.ofInstant(queryRequest.getEndTime().toInstant(), ZoneId.systemDefault())
                 :now.plus(1, ChronoUnit.DAYS);// 默认预测未来1天
 
+
         //3. 查询历史流量数据（当前到前7天等）
         LambdaQueryWrapper<InterfaceTrafficMetrics> metricsQuery= new LambdaQueryWrapper<>();
         metricsQuery.eq(InterfaceTrafficMetrics::getInterfaceInfoId,interfaceId);
@@ -102,8 +137,14 @@ public class TrafficForecastController {
                 Date.from(startTime.atZone(ZoneId.systemDefault()).toInstant()),
                 Date.from(now.atZone(ZoneId.systemDefault()).toInstant())
                 );
+
         metricsQuery.orderByAsc(InterfaceTrafficMetrics::getTimeBucket);
-        List<InterfaceTrafficMetrics> historicalData = metricsService.list(metricsQuery);
+        List<InterfaceTrafficMetrics> historicalData =null;
+        if(boolQT&&(ForecastQueryTypeEnum.ALL.getName().equals(typeEnum.getName())||
+                ForecastQueryTypeEnum.HISTORICAL.equals(typeEnum.getName()))){
+            historicalData=metricsService.list(metricsQuery);
+        }
+
 
         //4.查询预测数据（当前时间到后1天等）
         LambdaQueryWrapper<InterfaceTrafficForecast> forecastQuery= new LambdaQueryWrapper<>();
@@ -112,19 +153,21 @@ public class TrafficForecastController {
                 Date.from(now.atZone(ZoneId.systemDefault()).toInstant()),
                 Date.from(endTime.atZone(ZoneId.systemDefault()).toInstant())
         );
-       //如果指定了模型类型，按模型类型过滤
-        if(StringUtils.isNotBlank(queryRequest.getModelType())){
-            forecastQuery.eq(InterfaceTrafficForecast::getModelType,queryRequest.getModelType());
-        }
-        forecastQuery.orderByAsc(InterfaceTrafficForecast::getForecastTime);
-        List<InterfaceTrafficForecast> forecastData = forecastService.list(forecastQuery);
+        //如果指定了模型类型，按模型类型过滤
+        forecastQuery.eq(boolMT,InterfaceTrafficForecast::getModelType,modelType);
 
+        forecastQuery.orderByAsc(InterfaceTrafficForecast::getForecastTime);
+        List<InterfaceTrafficForecast> forecastData=null;
+        if(boolQT&&(ForecastQueryTypeEnum.ALL.getName().equals(typeEnum.getName())||
+                ForecastQueryTypeEnum.FORECAST.equals(typeEnum.getName()))){
+            forecastData=forecastService.list(forecastQuery);
+        }
 
         // 6. 构造图表数据
         TrafficForecastChartVO chartVO = buildChartData(
                 interfaceInfo,
-                historicalData,
-                forecastData,
+                historicalData==null?Collections.emptyList():historicalData,
+                forecastData==null?Collections.emptyList():forecastData,
                 queryRequest.getIncludeConfidence() != null && queryRequest.getIncludeConfidence()
         );
 
@@ -160,6 +203,10 @@ public class TrafficForecastController {
         );
         forecastQuery.orderByDesc(InterfaceTrafficForecast::getForecastTime);
         List<InterfaceTrafficForecast> forecasts = forecastService.list(forecastQuery);
+
+        if(forecasts.isEmpty()){
+            return ResultUtils.success(Collections.emptyList());
+        }
 
         // 3. 按接口ID分组，计算每个接口的总预测流量
         Map<Long, Integer> interfaceTrafficMap = forecasts.stream()
@@ -334,8 +381,12 @@ public class TrafficForecastController {
     @GetMapping("/realtime")
     @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<List<TrafficForecastVo>> getRealtimeTraffic(
-            @RequestParam(required = false) Long interfaceId
+            @RequestParam(required = false) Long interfaceId,
+            HttpServletRequest request
     ){
+        User user = userService.getLoginUser(request);
+
+
         // 1. 计算查询时间范围（最近1小时）
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime startTime = now.minus(1, ChronoUnit.HOURS);
@@ -406,6 +457,8 @@ public class TrafficForecastController {
                 Long iid = entry.getKey();
                 InterfaceTrafficMetrics actual = entry.getValue();
                 InterfaceTrafficForecast forecast = forecastAtTime.get(iid);
+                InterfaceInfo info = interfaceInfoMap.get(iid);
+                if(info==null) continue;
 
                 TrafficForecastVo vo = new TrafficForecastVo();
                 vo.setInterfaceInfoId(iid);
@@ -420,10 +473,9 @@ public class TrafficForecastController {
                 }
 
                 // 填充接口名称
-                InterfaceInfo info = interfaceInfoMap.get(iid);
-                if(info!=null){
-                    vo.setInterfaceName(info.getName());
-                }
+                vo.setInterfaceName(info.getName());
+
+
 
                 // 填充预测数据
                 if(forecast!=null){
@@ -522,7 +574,7 @@ public class TrafficForecastController {
         summary.setAvgHistorical(BigDecimal.valueOf(avgHistorical).setScale(2, RoundingMode.HALF_UP).doubleValue());
 
         // 预测平均
-        double avgForecast = actualValues.stream()
+        double avgForecast = predictedValues.stream()
                 .filter(Objects::nonNull)
                 .mapToInt(Integer::intValue)
                 .average()

@@ -25,7 +25,7 @@ import javax.servlet.http.HttpServletRequest;
 /**
  * 帖子接口
  *
- * @author yupi
+ * @author cui
  */
 @RestController
 @RequestMapping("/interface_info_log")

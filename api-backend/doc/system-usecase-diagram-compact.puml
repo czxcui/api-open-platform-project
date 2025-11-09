@@ -1,0 +1,230 @@
+@startuml API接口开放平台-紧凑版用例图
+
+skinparam actorStyle awesome
+skinparam monochrome false
+skinparam shadowing false
+
+title API接口开放平台 - 系统用例图
+
+' 定义参与者
+actor 普通用户 as user
+actor 管理员 as admin  
+actor 系统管理员 as sysadmin
+actor 第三方开发者 as developer
+
+' 定义继承关系
+admin --|> user
+sysadmin --|> admin
+
+' 系统边界
+rectangle "API接口开放平台" {
+
+  ' 第一行：用户认证
+  (用户注册) as uc_register
+  (用户登录) as uc_login
+  (用户注销) as uc_logout
+  (查看个人信息) as uc_profile
+  (刷新密钥) as uc_refresh
+  (管理用户) as uc_manage_user
+  
+  ' 第二行：接口管理
+  (创建接口) as uc_create_api
+  (编辑接口) as uc_update_api
+  (删除接口) as uc_delete_api
+  (接口上线) as uc_online_api
+  (接口下线) as uc_offline_api
+  (浏览接口) as uc_list_api
+  (搜索接口) as uc_search_api
+  (查看接口详情) as uc_view_api
+  (测试调用) as uc_test_invoke
+  
+  ' 第三行：接口调用
+  (调用接口) as uc_invoke_api
+  (SDK调用) as uc_sdk_invoke
+  (验证签名) as uc_verify_sign
+  (限流检查) as uc_rate_limit
+  (记录日志) as uc_record_log
+  (扣减次数) as uc_deduct_count
+  
+  ' 第四行：数据分析
+  (查看调用统计) as uc_view_stats
+  (查看调用日志) as uc_view_logs
+  (调用TOP排行) as uc_top_ranking
+  (调用趋势分析) as uc_trend_analysis
+  (导出报表) as uc_export_report
+  
+  ' 第五行：流量预测（核心功能）
+  (流量预测图表) as uc_forecast_chart
+  (热门接口预测) as uc_top_forecast
+  (流量统计摘要) as uc_traffic_summary
+  (实时流量监控) as uc_realtime_monitor
+  (资源调度建议) as uc_resource_schedule
+  
+  ' 第六行：推荐与配置
+  (接口推荐) as uc_recommend
+  (个性化推荐) as uc_personal_recommend
+  (配置网关路由) as uc_config_route
+  (配置限流规则) as uc_config_rate_limit
+  (配置熔断降级) as uc_config_circuit_breaker
+  (系统日志) as uc_system_logs
+  (系统监控) as uc_system_monitor
+  (告警管理) as uc_alert_config
+
+  ' 布局调整
+  uc_register -[hidden]right-> uc_login
+  uc_login -[hidden]right-> uc_logout
+  uc_logout -[hidden]right-> uc_profile
+  uc_profile -[hidden]right-> uc_refresh
+  uc_refresh -[hidden]right-> uc_manage_user
+  
+  uc_create_api -[hidden]right-> uc_update_api
+  uc_update_api -[hidden]right-> uc_delete_api
+  uc_delete_api -[hidden]right-> uc_online_api
+  uc_online_api -[hidden]right-> uc_offline_api
+  uc_offline_api -[hidden]right-> uc_list_api
+  uc_list_api -[hidden]right-> uc_search_api
+  uc_search_api -[hidden]right-> uc_view_api
+  uc_view_api -[hidden]right-> uc_test_invoke
+  
+  uc_invoke_api -[hidden]right-> uc_sdk_invoke
+  uc_sdk_invoke -[hidden]right-> uc_verify_sign
+  uc_verify_sign -[hidden]right-> uc_rate_limit
+  uc_rate_limit -[hidden]right-> uc_record_log
+  uc_record_log -[hidden]right-> uc_deduct_count
+  
+  uc_view_stats -[hidden]right-> uc_view_logs
+  uc_view_logs -[hidden]right-> uc_top_ranking
+  uc_top_ranking -[hidden]right-> uc_trend_analysis
+  uc_trend_analysis -[hidden]right-> uc_export_report
+  
+  uc_forecast_chart -[hidden]right-> uc_top_forecast
+  uc_top_forecast -[hidden]right-> uc_traffic_summary
+  uc_traffic_summary -[hidden]right-> uc_realtime_monitor
+  uc_realtime_monitor -[hidden]right-> uc_resource_schedule
+  
+  uc_recommend -[hidden]right-> uc_personal_recommend
+  uc_personal_recommend -[hidden]right-> uc_config_route
+  uc_config_route -[hidden]right-> uc_config_rate_limit
+  uc_config_rate_limit -[hidden]right-> uc_config_circuit_breaker
+  uc_config_circuit_breaker -[hidden]right-> uc_system_logs
+  uc_system_logs -[hidden]right-> uc_system_monitor
+  uc_system_monitor -[hidden]right-> uc_alert_config
+}
+
+' 普通用户的关联
+user --> uc_register
+user --> uc_login
+user --> uc_logout
+user --> uc_profile
+user --> uc_refresh
+user --> uc_list_api
+user --> uc_search_api
+user --> uc_view_api
+user --> uc_test_invoke
+user --> uc_view_stats
+user --> uc_recommend
+
+' 管理员的关联
+admin --> uc_manage_user
+admin --> uc_create_api
+admin --> uc_update_api
+admin --> uc_delete_api
+admin --> uc_online_api
+admin --> uc_offline_api
+admin --> uc_view_logs
+admin --> uc_top_ranking
+admin --> uc_trend_analysis
+admin --> uc_export_report
+admin --> uc_forecast_chart
+admin --> uc_top_forecast
+admin --> uc_traffic_summary
+admin --> uc_realtime_monitor
+
+' 系统管理员的关联
+sysadmin --> uc_config_route
+sysadmin --> uc_config_rate_limit
+sysadmin --> uc_config_circuit_breaker
+sysadmin --> uc_system_logs
+sysadmin --> uc_system_monitor
+sysadmin --> uc_alert_config
+sysadmin --> uc_resource_schedule
+
+' 第三方开发者的关联
+developer --> uc_sdk_invoke
+developer --> uc_invoke_api
+developer --> uc_view_logs
+developer --> uc_view_stats
+
+' 用例之间的依赖关系
+uc_invoke_api ..> uc_verify_sign : <<include>>
+uc_invoke_api ..> uc_rate_limit : <<include>>
+uc_invoke_api ..> uc_record_log : <<include>>
+uc_invoke_api ..> uc_deduct_count : <<include>>
+
+uc_test_invoke ..> uc_invoke_api : <<include>>
+uc_sdk_invoke ..> uc_invoke_api : <<include>>
+
+uc_create_api ..> uc_record_log : <<include>>
+uc_update_api ..> uc_record_log : <<include>>
+uc_online_api ..> uc_test_invoke : <<include>>
+
+uc_personal_recommend .> uc_recommend : <<extend>>
+
+' 添加注释
+note right of uc_invoke_api
+  <b>接口调用核心流程：</b>
+  1. 验证AccessKey/SecretKey签名
+  2. Redis分布式限流检查
+  3. 动态路由转发到后端服务
+  4. 记录网关访问日志
+  5. 通过Dubbo RPC扣减调用次数
+end note
+
+note right of uc_forecast_chart
+  <b>智能流量预测（核心亮点）：</b>
+  • 支持4种预测模型：
+    - Prophet（季节性数据）
+    - LSTM（非线性模式）
+    - ARIMA（平稳序列）
+    - Ensemble（集成模型）
+  • 预测准确率：≥85%
+  • 预测范围：未来24小时
+  • 置信区间：95%
+end note
+
+note bottom of uc_resource_schedule
+  <b>智能资源调度：</b>
+  基于流量预测自动生成
+  扩缩容建议
+  • 计算所需实例数
+  • 支持K8s/Docker集成
+  • 高置信度自动应用
+end note
+
+note top of uc_search_api
+  <b>Elasticsearch全文搜索</b>
+  • 支持中文分词（结巴）
+  • Canal实时数据同步
+  • 高性能检索
+end note
+
+legend right
+  <b>技术栈</b>
+  ────────────────────
+  • 后端：Spring Boot + Dubbo
+  • 网关：Spring Cloud Gateway
+  • 数据：MySQL + Redis + ES
+  • 消息：RabbitMQ + Canal
+  • 预测：Python Flask + ML
+  ────────────────────
+  <b>系统亮点</b>
+  ────────────────────
+  ⭐ 智能流量预测
+  ⭐ 弹性资源调度
+  ⭐ 实时监控分析
+  ⭐ 跨语言架构
+  ⭐ 高可用设计
+endlegend
+
+@enduml
+

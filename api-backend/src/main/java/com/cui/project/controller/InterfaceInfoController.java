@@ -8,14 +8,18 @@ import com.api.common.constant.RedisConstant;
 import com.api.common.model.dto.ServerDto;
 import com.api.common.model.entity.InterfaceInfo;
 import com.api.common.model.entity.User;
+import com.api.common.model.entity.UserInterfaceFavorite;
 import com.api.common.model.entity.UserInterfaceInfo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.cui.project.manager.APIDynamicRouteManager;
+import com.cui.project.mapper.UserInterfaceFavoriteMapper;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoAddRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoInvokeRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoQueryRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoUpdateRequest;
+import com.cui.project.recommend.service.RecommendService;
 import com.cui.project.service.UserInterfaceInfoService;
 import com.google.gson.Gson;
 import com.cui.project.annotation.AuthCheck;
@@ -39,16 +43,18 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import java.util.stream.Collectors;
 
 /**
  * 帖子接口
  *
- * @author yupi
+ * @author cui
  */
 @RestController
 @RequestMapping("/interfaceInfo")
@@ -71,11 +77,14 @@ public class InterfaceInfoController {
     @Resource
     private RedisLimiterManager redisLimiterManager;
 
-    @Resource
+    @Resource(name = "alertExecutor")
     private Executor executor;
 
     @Resource
     private CommonAlertHelper alertHelper;
+
+    @Resource
+    private UserInterfaceFavoriteMapper userInterfaceFavoriteMapper;
 
     // region 增删改查
 
@@ -230,6 +239,15 @@ public class InterfaceInfoController {
         ServerDto serverDto = serverDtoList.get(0);
 
         interfaceInfoVO.setHost(serverDto.getUrl());
+
+        //获取收藏信息
+        LambdaQueryWrapper<UserInterfaceFavorite> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(UserInterfaceFavorite::getUserId,loginUser.getId());
+        wrapper.eq(UserInterfaceFavorite::getInterfaceInfoId,interfaceInfo.getId());
+        wrapper.select(UserInterfaceFavorite::getStatus);
+        UserInterfaceFavorite favorite = userInterfaceFavoriteMapper.selectOne(wrapper);
+        interfaceInfoVO.setLiked(favorite.getStatus());
+
         return ResultUtils.success(interfaceInfoVO);
     }
 
@@ -520,4 +538,25 @@ public class InterfaceInfoController {
         return ResultUtils.success(interfaceInfoService.rand(size));
     }
 
+
+    /**
+     * 获取当前用户上传接口的接口id和name
+     * @param request
+     * @return
+     */
+    @GetMapping("/interface/names")
+    public BaseResponse<List<InterfaceInfoVO>> getInterfaceNames(HttpServletRequest request){
+        User user = userService.getLoginUser(request);
+        LambdaQueryWrapper<InterfaceInfo> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(InterfaceInfo::getUserId,user.getId());
+        queryWrapper.select(InterfaceInfo::getId,InterfaceInfo::getName);
+        List<InterfaceInfo> interfaceInfos = interfaceInfoService.list(queryWrapper);
+        if(interfaceInfos.isEmpty()){
+            log.debug("当前用户上传接口为空");
+            return ResultUtils.success(Collections.emptyList());
+        }
+        List<InterfaceInfoVO> result = interfaceInfos.stream().map(InterfaceInfoVO::getToVo).collect(Collectors.toList());
+        return ResultUtils.success(result);
+
+    }
 }

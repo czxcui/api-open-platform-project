@@ -22,8 +22,8 @@ import org.apache.dubbo.rpc.RpcContext;
 /**
  * 示例服务实现类
  *
- * @author <a href="https://github.com/liyupi">程序员鱼皮</a>
- * @from <a href="https://yupi.icu">编程导航知识星球</a>
+ * @author <a href="https://github.com/licui">程序员鱼皮</a>
+ * @from <a href="https://cui.icu">编程导航知识星球</a>
  */
 //@DubboService
 public class DemoServiceImpl implements DemoService {
@@ -37,7 +37,7 @@ public class DemoServiceImpl implements DemoService {
 
     @Override
     public String sayHello2(String name) {
-        return "yupi";
+        return "cui";
     }
 
 

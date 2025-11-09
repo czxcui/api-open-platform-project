@@ -1,0 +1,233 @@
+@startuml 管理员用例图
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+skinparam backgroundColor #FEFEFE
+
+title API接口开放平台 - 管理员用例图
+
+' 定义参与者
+actor "管理员" as Admin #LightBlue
+
+' 系统边界
+rectangle "API接口开放平台" {
+    
+    ' ========== 用户管理模块 ==========
+    package "用户管理" #LightYellow {
+        usecase "管理用户" as UC_ManageUser
+        usecase "添加用户" as UC_AddUser
+        usecase "编辑用户" as UC_EditUser
+        usecase "删除用户" as UC_DeleteUser
+        usecase "查询用户" as UC_QueryUser
+    }
+    
+    ' ========== 接口管理模块 ==========
+    package "接口管理" #LightGreen {
+        usecase "创建接口" as UC_CreateAPI
+        usecase "编辑接口" as UC_EditAPI
+        usecase "删除接口" as UC_DeleteAPI
+        usecase "接口上线" as UC_OnlineAPI
+        usecase "接口下线" as UC_OfflineAPI
+        usecase "查看接口列表" as UC_ListAPI
+        usecase "搜索接口" as UC_SearchAPI
+        usecase "查看接口详情" as UC_ViewAPI
+        usecase "测试接口可用性" as UC_TestAPI
+    }
+    
+    ' ========== 数据分析模块 ==========
+    package "数据分析与统计" #LightCoral {
+        usecase "查看接口调用TOP排行" as UC_TopRanking
+        usecase "查看调用趋势分析" as UC_TrendAnalysis
+        usecase "导出统计报表" as UC_ExportReport
+        usecase "查看用户调用统计" as UC_UserStats
+        usecase "查看接口调用日志" as UC_ViewLogs
+    }
+    
+    ' ========== 流量预测模块（核心功能）==========
+    package "智能流量预测 (核心亮点)" #LightBlue {
+        usecase "查看流量预测图表" as UC_ForecastChart
+        usecase "查看热门接口预测排行" as UC_TopForecast
+        usecase "查看流量统计摘要" as UC_TrafficSummary
+        usecase "实时流量监控" as UC_RealtimeMonitor
+        usecase "对比预测准确性" as UC_CompareAccuracy
+    }
+    
+    ' ========== 继承的普通用户功能 ==========
+    package "用户基础功能" #WhiteSmoke {
+        usecase "查看个人信息" as UC_Profile
+        usecase "刷新AccessKey" as UC_RefreshKey
+        usecase "修改个人信息" as UC_UpdateProfile
+        usecase "查看个人调用统计" as UC_MyStats
+        usecase "获取接口推荐" as UC_Recommend
+    }
+    
+    ' ========== 内部用例（支撑功能）==========
+    usecase "验证接口可用性" as UC_VerifyAPI
+    usecase "通知网关更新路由" as UC_NotifyGateway
+    usecase "记录操作日志" as UC_RecordLog
+}
+
+' ========== 管理员关联所有用例 ==========
+
+' 用户管理
+Admin --> UC_ManageUser
+Admin --> UC_AddUser
+Admin --> UC_EditUser
+Admin --> UC_DeleteUser
+Admin --> UC_QueryUser
+
+' 接口管理
+Admin --> UC_CreateAPI
+Admin --> UC_EditAPI
+Admin --> UC_DeleteAPI
+Admin --> UC_OnlineAPI
+Admin --> UC_OfflineAPI
+Admin --> UC_ListAPI
+Admin --> UC_SearchAPI
+Admin --> UC_ViewAPI
+Admin --> UC_TestAPI
+
+' 数据分析
+Admin --> UC_TopRanking
+Admin --> UC_TrendAnalysis
+Admin --> UC_ExportReport
+Admin --> UC_UserStats
+Admin --> UC_ViewLogs
+
+' 流量预测
+Admin --> UC_ForecastChart
+Admin --> UC_TopForecast
+Admin --> UC_TrafficSummary
+Admin --> UC_RealtimeMonitor
+Admin --> UC_CompareAccuracy
+
+' 用户基础功能
+Admin --> UC_Profile
+Admin --> UC_RefreshKey
+Admin --> UC_UpdateProfile
+Admin --> UC_MyStats
+Admin --> UC_Recommend
+
+' ========== 用例之间的关系 ==========
+
+' 接口管理的依赖关系
+UC_CreateAPI ..> UC_RecordLog : <<include>>
+UC_CreateAPI ..> UC_NotifyGateway : <<include>>
+UC_EditAPI ..> UC_RecordLog : <<include>>
+UC_EditAPI ..> UC_NotifyGateway : <<include>>
+UC_DeleteAPI ..> UC_RecordLog : <<include>>
+UC_OnlineAPI ..> UC_VerifyAPI : <<include>>
+UC_OnlineAPI ..> UC_RecordLog : <<include>>
+UC_OfflineAPI ..> UC_RecordLog : <<include>>
+
+' 用户管理的依赖
+UC_AddUser .> UC_ManageUser : <<extend>>
+UC_EditUser .> UC_ManageUser : <<extend>>
+UC_DeleteUser .> UC_ManageUser : <<extend>>
+UC_QueryUser .> UC_ManageUser : <<extend>>
+
+' 流量预测的关系
+UC_CompareAccuracy .> UC_RealtimeMonitor : <<extend>>
+
+' ========== 注释说明 ==========
+
+note right of UC_CreateAPI
+  <b>接口创建流程：</b>
+  1. 填写接口基本信息
+  2. 配置请求参数和响应格式
+  3. 保存到数据库
+  4. 通过RabbitMQ通知网关
+  5. 网关自动更新路由配置
+  ────────────────────
+  <b>权限要求：</b>管理员
+end note
+
+note right of UC_OnlineAPI
+  <b>接口上线流程：</b>
+  1. 验证接口基本信息完整
+  2. 调用SDK测试接口可用性
+  3. 测试通过后更新状态为"上线"
+  4. 记录操作日志
+  5. 接口对外开放调用
+  ────────────────────
+  <b>注意：</b>只能上线通过测试的接口
+end note
+
+note right of UC_ForecastChart
+  <b>智能流量预测（核心亮点）</b>
+  ════════════════════════
+  <b>预测模型：</b>
+  • Prophet - 适合季节性数据
+  • LSTM - 适合复杂非线性模式  
+  • ARIMA - 适合平稳时间序列
+  • Ensemble - 集成多模型提高准确度
+  ────────────────────
+  <b>预测能力：</b>
+  • 预测范围：未来24小时
+  • 预测准确率：≥85%
+  • 置信区间：95%
+  • 数据粒度：分钟级/小时级
+  ────────────────────
+  <b>应用价值：</b>
+  • 提前识别流量高峰
+  • 自动生成扩缩容建议
+  • 优化资源配置
+  • 降低运维成本
+end note
+
+note bottom of UC_TopRanking
+  <b>数据分析功能：</b>
+  ────────────────────
+  • 接口调用TOP排行
+  • 用户调用统计分析
+  • 调用成功率/失败率
+  • 响应时间分析（P95/P99）
+  • 流量趋势图表
+  • 支持多维度筛选
+  • 支持自定义时间范围
+end note
+
+note top of UC_SearchAPI
+  <b>Elasticsearch全文搜索</b>
+  ────────────────────
+  • 支持接口名称搜索
+  • 支持接口描述搜索
+  • 支持中文分词（结巴）
+  • Canal实时数据同步
+  • 搜索结果高亮显示
+end note
+
+note bottom of UC_ManageUser
+  <b>用户管理功能：</b>
+  ────────────────────
+  • 查看所有用户列表
+  • 添加新用户
+  • 编辑用户信息
+  • 删除用户（软删除）
+  • 重置用户密码
+  • 分配用户权限
+  • 查看用户调用统计
+end note
+
+legend right
+  <b>图例说明</b>
+  ═══════════════════════
+  <b>模块颜色：</b>
+  □ 黄色 - 用户管理
+  □ 绿色 - 接口管理  
+  □ 粉色 - 数据分析
+  □ 蓝色 - 流量预测（核心）
+  □ 灰色 - 基础功能
+  ───────────────────────
+  <b>关系类型：</b>
+  ---> 关联关系
+  ..> <<include>> 包含关系
+  .> <<extend>> 扩展关系
+  ───────────────────────
+  <b>权限级别：</b>
+  本用例图仅展示管理员权限
+  管理员继承所有普通用户功能
+endlegend
+
+@enduml
+

@@ -81,6 +81,7 @@ public class InterfaceTrafficMetrics implements Serializable {
     @TableField("unique_ips")
     private Integer uniqueIps;
 
+
     /**
      * 创建时间
      */
@@ -90,71 +91,5 @@ public class InterfaceTrafficMetrics implements Serializable {
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 
-    @Override
-    public boolean equals(Object that) {
-        if (this == that) {
-            return true;
-        }
-        if (that == null) {
-            return false;
-        }
-        if (getClass() != that.getClass()) {
-            return false;
-        }
-        InterfaceTrafficMetrics other = (InterfaceTrafficMetrics) that;
-        return (this.getId() == null ? other.getId() == null : this.getId().equals(other.getId()))
-            && (this.getInterfaceInfoId() == null ? other.getInterfaceInfoId() == null : this.getInterfaceInfoId().equals(other.getInterfaceInfoId()))
-            && (this.getTimeBucket() == null ? other.getTimeBucket() == null : this.getTimeBucket().equals(other.getTimeBucket()))
-            && (this.getRequestCount() == null ? other.getRequestCount() == null : this.getRequestCount().equals(other.getRequestCount()))
-            && (this.getSuccessCount() == null ? other.getSuccessCount() == null : this.getSuccessCount().equals(other.getSuccessCount()))
-            && (this.getFailCount() == null ? other.getFailCount() == null : this.getFailCount().equals(other.getFailCount()))
-            && (this.getAvgLatencyMs() == null ? other.getAvgLatencyMs() == null : this.getAvgLatencyMs().equals(other.getAvgLatencyMs()))
-            && (this.getMaxLatencyMs() == null ? other.getMaxLatencyMs() == null : this.getMaxLatencyMs().equals(other.getMaxLatencyMs()))
-            && (this.getTotalBodySize() == null ? other.getTotalBodySize() == null : this.getTotalBodySize().equals(other.getTotalBodySize()))
-            && (this.getUniqueUsers() == null ? other.getUniqueUsers() == null : this.getUniqueUsers().equals(other.getUniqueUsers()))
-            && (this.getUniqueIps() == null ? other.getUniqueIps() == null : this.getUniqueIps().equals(other.getUniqueIps()))
-            && (this.getCreatedAt() == null ? other.getCreatedAt() == null : this.getCreatedAt().equals(other.getCreatedAt()));
-    }
 
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((getId() == null) ? 0 : getId().hashCode());
-        result = prime * result + ((getInterfaceInfoId() == null) ? 0 : getInterfaceInfoId().hashCode());
-        result = prime * result + ((getTimeBucket() == null) ? 0 : getTimeBucket().hashCode());
-        result = prime * result + ((getRequestCount() == null) ? 0 : getRequestCount().hashCode());
-        result = prime * result + ((getSuccessCount() == null) ? 0 : getSuccessCount().hashCode());
-        result = prime * result + ((getFailCount() == null) ? 0 : getFailCount().hashCode());
-        result = prime * result + ((getAvgLatencyMs() == null) ? 0 : getAvgLatencyMs().hashCode());
-        result = prime * result + ((getMaxLatencyMs() == null) ? 0 : getMaxLatencyMs().hashCode());
-        result = prime * result + ((getTotalBodySize() == null) ? 0 : getTotalBodySize().hashCode());
-        result = prime * result + ((getUniqueUsers() == null) ? 0 : getUniqueUsers().hashCode());
-        result = prime * result + ((getUniqueIps() == null) ? 0 : getUniqueIps().hashCode());
-        result = prime * result + ((getCreatedAt() == null) ? 0 : getCreatedAt().hashCode());
-        return result;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", interfaceInfoId=").append(interfaceInfoId);
-        sb.append(", timeBucket=").append(timeBucket);
-        sb.append(", requestCount=").append(requestCount);
-        sb.append(", successCount=").append(successCount);
-        sb.append(", failCount=").append(failCount);
-        sb.append(", avgLatencyMs=").append(avgLatencyMs);
-        sb.append(", maxLatencyMs=").append(maxLatencyMs);
-        sb.append(", totalBodySize=").append(totalBodySize);
-        sb.append(", uniqueUsers=").append(uniqueUsers);
-        sb.append(", uniqueIps=").append(uniqueIps);
-        sb.append(", createdAt=").append(createdAt);
-        sb.append(", serialVersionUID=").append(serialVersionUID);
-        sb.append("]");
-        return sb.toString();
-    }
 }

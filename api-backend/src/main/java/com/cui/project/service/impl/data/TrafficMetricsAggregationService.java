@@ -191,6 +191,7 @@ public class TrafficMetricsAggregationService {
                 metrics.setTimeBucket( Date.from(startTime.atZone(ZoneId.systemDefault()).toInstant()));
                 metrics.setRequestCount(accessLogs.size()); // 总请求数
 
+
                 // 初始化统计变量
                 int successCount=0; // 成功请求数
                 long totalLatencyMs=0; // 总延迟时间（毫秒）

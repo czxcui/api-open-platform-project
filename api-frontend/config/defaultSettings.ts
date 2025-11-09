@@ -19,7 +19,7 @@ const Settings: ProLayoutProps & {
   colorWeak: false,
   title: 'API 开发接口平台',
   pwa: true,
-  logo: 'https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png',
+  logo: 'https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg',
   iconfontUrl: '',
   token: {
     // 参见ts声明，demo 见文档，通过token 修改样式

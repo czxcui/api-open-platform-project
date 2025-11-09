@@ -21,9 +21,9 @@ import java.util.Map;
  * Date: 2024/10/26 11:26
  * @Description:
  */
-@Configuration
-@ConfigurationProperties(prefix = "spring")
-@Slf4j
+//@Configuration
+//@ConfigurationProperties(prefix = "spring")
+//@Slf4j
 public class RedisTemplateConfig {
     /**
      * redis端口

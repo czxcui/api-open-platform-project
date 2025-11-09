@@ -157,7 +157,7 @@ const Login: React.FC = () => {
             minWidth: 280,
             maxWidth: '75vw',
           }}
-          logo={<img alt="logo" src="https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"/>}
+          logo={<img alt="logo" src="https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg"/>}
           title="API 开发接口平台"
           subTitle={'API 开发接口平台提供丰富接口'}
           initialValues={{

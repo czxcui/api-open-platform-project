@@ -7,5 +7,5 @@ package com.api.common.constant;
  */
 public interface RedisConstant {
 
- String SERVER_IP_LIST_KEY = "server_ip_list";
+ String SERVER_IP_LIST_KEY = "api:server_ip_list";
 }

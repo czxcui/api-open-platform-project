@@ -1,0 +1,121 @@
+@startuml 普通用户用例图
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title API接口开放平台 - 普通用户用例图
+
+actor "普通用户" as User
+
+rectangle "API接口开放平台" {
+    
+    package "用户认证" #LightYellow {
+        usecase "用户注册" as UC_Register
+        usecase "用户登录" as UC_Login
+        usecase "用户注销" as UC_Logout
+        usecase "找回密码" as UC_ResetPassword
+    }
+    
+    package "个人信息管理" #LightBlue {
+        usecase "查看个人信息" as UC_ViewProfile
+        usecase "修改个人信息" as UC_UpdateProfile
+        usecase "修改密码" as UC_ChangePassword
+        usecase "刷新AccessKey" as UC_RefreshKey
+        usecase "查看密钥信息" as UC_ViewKeys
+    }
+    
+    package "接口浏览与搜索" #LightGreen {
+        usecase "浏览接口列表" as UC_ListAPI
+        usecase "搜索接口" as UC_SearchAPI
+        usecase "查看接口详情" as UC_ViewAPI
+        usecase "查看接口文档" as UC_ViewAPIDoc
+        usecase "查看接口示例" as UC_ViewExample
+        usecase "获取随机接口" as UC_GetRandomAPI
+    }
+    
+    package "接口调用" #LightCoral {
+        usecase "测试调用接口" as UC_TestInvoke
+        usecase "正式调用接口" as UC_InvokeAPI
+        usecase "查看调用结果" as UC_ViewResult
+        usecase "下载SDK" as UC_DownloadSDK
+    }
+    
+    package "调用统计" #Lavender {
+        usecase "查看个人调用统计" as UC_ViewMyStats
+        usecase "查看剩余调用次数" as UC_ViewLeftNum
+        usecase "查看调用历史" as UC_ViewHistory
+        usecase "查看调用成功率" as UC_ViewSuccessRate
+    }
+    
+    package "智能推荐" #LightPink {
+        usecase "获取接口推荐" as UC_GetRecommend
+        usecase "获取热门接口" as UC_GetHotAPI
+        usecase "获取相似接口" as UC_GetSimilarAPI
+    }
+    
+    usecase "验证用户身份" as UC_VerifyUser
+    usecase "验证签名" as UC_VerifySign
+    usecase "检查调用次数" as UC_CheckLimit
+    usecase "记录调用日志" as UC_RecordLog
+    usecase "扣减调用次数" as UC_DeductNum
+}
+
+User --> UC_Register
+User --> UC_Login
+User --> UC_Logout
+User --> UC_ResetPassword
+User --> UC_ViewProfile
+User --> UC_UpdateProfile
+User --> UC_ChangePassword
+User --> UC_RefreshKey
+User --> UC_ViewKeys
+User --> UC_ListAPI
+User --> UC_SearchAPI
+User --> UC_ViewAPI
+User --> UC_ViewAPIDoc
+User --> UC_ViewExample
+User --> UC_GetRandomAPI
+User --> UC_TestInvoke
+User --> UC_InvokeAPI
+User --> UC_ViewResult
+User --> UC_DownloadSDK
+User --> UC_ViewMyStats
+User --> UC_ViewLeftNum
+User --> UC_ViewHistory
+User --> UC_ViewSuccessRate
+User --> UC_GetRecommend
+User --> UC_GetHotAPI
+User --> UC_GetSimilarAPI
+
+UC_Login ..> UC_VerifyUser : <<include>>
+UC_Register ..> UC_RecordLog : <<include>>
+UC_InvokeAPI ..> UC_VerifySign : <<include>>
+UC_InvokeAPI ..> UC_CheckLimit : <<include>>
+UC_InvokeAPI ..> UC_RecordLog : <<include>>
+UC_InvokeAPI ..> UC_DeductNum : <<include>>
+UC_TestInvoke ..> UC_InvokeAPI : <<include>>
+UC_TestInvoke ..> UC_ViewResult : <<include>>
+UC_ViewAPIDoc .> UC_ViewAPI : <<extend>>
+UC_ViewExample .> UC_ViewAPI : <<extend>>
+UC_GetSimilarAPI .> UC_GetRecommend : <<extend>>
+UC_UpdateProfile ..> UC_VerifyUser : <<include>>
+UC_ChangePassword ..> UC_VerifyUser : <<include>>
+UC_RefreshKey ..> UC_VerifyUser : <<include>>
+
+note right of UC_InvokeAPI
+  接口调用核心流程：
+  1. 生成签名（AccessKey/SecretKey）
+  2. 通过API网关发起请求
+  3. 验证签名和限流检查
+  4. 记录日志并扣减次数
+  限流：测试10次/10秒
+end note
+
+legend right
+  黄色-用户认证 | 蓝色-个人信息
+  绿色-接口浏览 | 粉色-接口调用
+  紫色-调用统计 | 粉红-智能推荐
+endlegend
+
+@enduml
+

@@ -1,0 +1,196 @@
+@startuml 接口调用时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceParticipant {
+    BackgroundColor #FFF9C4
+    BorderColor #F57C00
+}
+
+title API接口开放平台 - 接口调用时序图（三层过滤器）
+
+actor User as "用户/开发者"
+participant "API网关\n(Gateway)" as Gateway
+box "三层过滤器" #LightYellow
+    participant "CustomGlobalFilter\n(风控)" as Filter1
+    participant "RateLimiter\n(限流)" as Filter2
+    participant "ApiGlobalFilter\n(鉴权)" as Filter3
+end box
+participant "接口服务\n(Interface)" as Interface
+participant "Redis" as Redis
+participant "数据库\n(MySQL)" as DB
+participant "RabbitMQ" as MQ
+
+autonumber
+
+== 第一层：风控检测 ==
+
+User -> Gateway : 发送API请求\nPOST /api/xxx\nHeaders: {accessKey, timestamp, nonce, sign, body}
+activate Gateway
+
+Gateway -> Filter1 : 进入CustomGlobalFilter\n(Order=-10)
+activate Filter1
+
+Filter1 -> Filter1 : 提取请求特征\n• IP、UA、参数\n• 请求频率、时序特征
+note right
+  特征提取：
+  • IP地址
+  • User-Agent
+  • 请求路径
+  • 参数数量
+  • 请求体大小
+  • 滑窗统计
+end note
+
+Filter1 -> Filter1 : ONNX模型推理\nIsolation Forest异常检测
+note right
+  风控模型：
+  • 模型：iforest.onnx
+  • 推理时间：<10ms
+  • 风险评分：0-100
+end note
+
+alt 风险得分 > 80（高风险）
+    Filter1 -> MQ : 发送风控日志\ngateway_access_log
+    activate MQ
+    MQ --> Filter1 : 消息发送成功
+    deactivate MQ
+    
+    Filter1 --> Gateway : 返回403 Forbidden\n{"code": 403, "msg": "Blocked by risk control"}
+    deactivate Filter1
+    Gateway --> User : 返回403错误
+    deactivate Gateway
+else 风险得分 ≤ 80（正常）
+    Filter1 --> Filter2 : 放行到限流过滤器
+    deactivate Filter1
+
+== 第二层：限流检查 ==
+
+    Filter2 -> Redis : 获取令牌桶\nlua script: ratelimit:{userId}
+    activate Redis
+    activate Filter2
+    Redis --> Filter2 : 返回剩余令牌数
+    deactivate Redis
+    
+    alt 触发限流（令牌不足）
+        Filter2 -> MQ : 发送告警邮件\nemail_queue
+        activate MQ
+        MQ --> Filter2 : 消息发送成功
+        deactivate MQ
+        
+        Filter2 --> Gateway : 返回429 Too Many Requests\n{"code": 429, "msg": "请求过于频繁"}
+        deactivate Filter2
+        Gateway --> User : 返回429错误
+        deactivate Gateway
+    else 未触发限流
+        Filter2 --> Filter3 : 放行到鉴权过滤器
+        deactivate Filter2
+
+== 第三层：身份验证 ==
+
+        activate Filter3
+        
+        Filter3 -> Redis : 检查Nonce是否已存在\nGET api:gateway:nonce:{nonce}
+        activate Redis
+        Redis --> Filter3 : 返回查询结果
+        deactivate Redis
+        
+        alt Nonce已存在（重放攻击）
+            Filter3 -> MQ : 发送可疑IP告警
+            activate MQ
+            MQ --> Filter3 : 消息发送成功
+            deactivate MQ
+            
+            Filter3 --> Gateway : 返回403 Forbidden
+            deactivate Filter3
+            Gateway --> User : 返回403错误
+            deactivate Gateway
+        else Nonce不存在
+            Filter3 -> Redis : 存储Nonce（10分钟TTL）\nSETEX api:gateway:nonce:{nonce} 600 {timestamp}
+            activate Redis
+            Redis --> Filter3 : 存储成功
+            deactivate Redis
+            
+            Filter3 -> Filter3 : 验证时间戳\ncurrentTime - timestamp < 300s
+            
+            alt 时间戳过期
+                Filter3 --> Gateway : 返回403 Forbidden
+                deactivate Filter3
+                Gateway --> User : 返回403错误
+                deactivate Gateway
+            else 时间戳有效
+                Filter3 -> DB : 根据AccessKey查询用户\nSELECT * FROM user WHERE accessKey = ?
+                activate DB
+                DB --> Filter3 : 返回用户信息
+                deactivate DB
+                
+                alt 用户不存在
+                    Filter3 --> Gateway : 返回401 Unauthorized
+                    deactivate Filter3
+                    Gateway --> User : 返回401错误
+                    deactivate Gateway
+                else 用户存在
+                    Filter3 -> Filter3 : 签名验证\nserverSign = HMAC_SHA256(body, secretKey)\nif (sign != serverSign) reject
+                    
+                    alt 签名验证失败
+                        Filter3 --> Gateway : 返回401 Unauthorized
+                        deactivate Filter3
+                        Gateway --> User : 返回401错误
+                        deactivate Gateway
+                    else 签名验证成功
+                        Filter3 -> DB : 查询剩余调用次数\nSELECT leftNum FROM user_interface_info\nWHERE userId = ? AND interfaceId = ?
+                        activate DB
+                        DB --> Filter3 : 返回剩余次数
+                        deactivate DB
+                        
+                        alt 调用次数不足
+                            Filter3 -> MQ : 发送配额告警邮件
+                            activate MQ
+                            MQ --> Filter3 : 消息发送成功
+                            deactivate MQ
+                            
+                            Filter3 --> Gateway : 返回500错误\n{"code": 500, "msg": "调用次数已用尽"}
+                            deactivate Filter3
+                            Gateway --> User : 返回500错误
+                            deactivate Gateway
+                        else 调用次数充足
+                            Filter3 --> Gateway : 鉴权通过，放行
+                            deactivate Filter3
+
+== 路由转发与响应 ==
+
+                            Gateway -> Interface : 路由转发请求\nHTTP POST
+                            activate Interface
+                            
+                            Interface -> Interface : 处理业务逻辑
+                            note right
+                              接口服务处理：
+                              • 解析请求参数
+                              • 执行业务逻辑
+                              • 返回响应结果
+                            end note
+                            
+                            Interface --> Gateway : 返回响应结果\n{"code": 0, "data": {...}}
+                            deactivate Interface
+                            
+                            Gateway -> MQ : 发送调用日志\ninterface_info_log
+                            activate MQ
+                            MQ --> Gateway : 消息发送成功
+                            deactivate MQ
+                            
+                            Gateway -> DB : Dubbo RPC扣减调用次数\ninnerUserInterfaceInfoService.invokeCount(interfaceId, userId)
+                            activate DB
+                            DB --> Gateway : 扣款成功
+                            deactivate DB
+                            
+                            Gateway --> User : 返回响应给用户
+                            deactivate Gateway
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+@enduml
+

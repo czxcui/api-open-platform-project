@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 /**
  * MyBatis Plus 配置
  *
- * @author yupi
+ * @author cui
  */
 @Configuration
 @MapperScan("com.cui.project.mapper")

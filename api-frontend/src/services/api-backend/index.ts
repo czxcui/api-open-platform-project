@@ -8,6 +8,7 @@ import * as interfaceInfoController from './interfaceInfoController';
 import * as interfaceInfoLogController from './interfaceInfoLogController';
 import * as postController from './postController';
 import * as recommendController from './recommendController';
+import * as trafficForecastController from './trafficForecastController';
 import * as userController from './userController';
 import * as userInterfaceInfoController from './userInterfaceInfoController';
 export default {
@@ -17,6 +18,7 @@ export default {
   interfaceInfoLogController,
   postController,
   recommendController,
+  trafficForecastController,
   userController,
   userInterfaceInfoController,
 };

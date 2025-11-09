@@ -72,7 +72,7 @@ const ScrollList: React.FC<Props> = (props) => {
                       }} title={item.name}>
                         <Avatar
                           size={100}
-                          src={"https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"}
+                          src={"https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg"}
                         />
                       </Link>
                       <Button  onClick={() => history.push(toInterfaceRoute)}
@@ -94,7 +94,7 @@ const ScrollList: React.FC<Props> = (props) => {
                       }}>
                         <Avatar
                           size={100}
-                          src={"https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"}
+                          src={"https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg"}
                         />
                       </Link>
                       <Tooltip className="ellipsis-text ellipsis-text-2" placement="top"

@@ -8,7 +8,7 @@ import lombok.EqualsAndHashCode;
 /**
  * 帖子视图
  *
- * @author yupi
+ * @author cui
  * @TableName product
  */
 @EqualsAndHashCode(callSuper = true)

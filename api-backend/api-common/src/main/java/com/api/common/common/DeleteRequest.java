@@ -7,7 +7,7 @@ import java.io.Serializable;
 /**
  * 删除请求
  *
- * @author yupi
+ * @author cui
  */
 @Data
 public class DeleteRequest implements Serializable {

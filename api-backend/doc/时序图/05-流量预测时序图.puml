@@ -1,0 +1,182 @@
+@startuml 流量预测时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceParticipant {
+    BackgroundColor #BBDEFB
+    BorderColor #1976D2
+}
+
+title API接口开放平台 - 流量预测时序图
+
+actor Admin as "管理员"
+participant "前端页面\n(React)" as Frontend
+participant "后端服务\n(TrafficController)" as Backend
+participant "数据库\n(MySQL)" as DB
+participant "Redis\n缓存" as Redis
+participant "Python服务\n(Flask)" as PythonService
+
+autonumber
+
+== 查看流量预测 ==
+
+Admin -> Frontend : 进入流量预测页面\n选择接口和时间范围
+activate Frontend
+
+Frontend -> Backend : GET /traffic/forecast\n?interfaceId=123&days=7
+activate Backend
+
+Backend -> Redis : 检查缓存\nGET forecast:123:7d
+activate Redis
+Redis --> Backend : 缓存未命中
+deactivate Redis
+
+Backend -> DB : 查询历史流量数据\nSELECT date, requestCount\nFROM interface_traffic_metrics\nWHERE interfaceId = ?\nAND date >= DATE_SUB(NOW(), INTERVAL 7 DAY)\nORDER BY date
+activate DB
+note right
+  历史数据要求：
+  • 至少7天数据
+  • 按天/小时聚合
+  • 包含请求数、成功数、失败数
+end note
+DB --> Backend : 返回历史数据\n[{date, requestCount}, ...]
+deactivate DB
+
+alt 历史数据不足7天
+    Backend --> Frontend : 返回错误\n{"code": 40000, "msg": "历史数据不足"}
+    Frontend --> Admin : 提示"数据不足，无法预测"
+    deactivate Backend
+    deactivate Frontend
+else 历史数据充足
+    Backend -> Backend : 构造预测请求参数
+    note right
+      请求参数：
+      {
+        "interface_id": 123,
+        "historical_data": [...],
+        "forecast_periods": 24,
+        "model": "ensemble"
+      }
+    end note
+    
+    Backend -> PythonService : HTTP POST /api/forecast\n发送预测请求
+    activate PythonService
+    
+    PythonService -> PythonService : 数据预处理\n• 缺失值填充\n• 异常值处理\n• 归一化
+    note right
+      数据预处理：
+      • 时间序列对齐
+      • 移动平均平滑
+      • 特征工程
+    end note
+    
+    PythonService -> PythonService : Prophet模型预测\n适合季节性数据
+    note right
+      Prophet模型：
+      • 处理季节性
+      • 节假日效应
+      • 趋势变化点检测
+    end note
+    
+    PythonService -> PythonService : LSTM模型预测\n适合非线性模式
+    note right
+      LSTM模型：
+      • 深度学习模型
+      • 处理长期依赖
+      • 复杂非线性关系
+    end note
+    
+    PythonService -> PythonService : ARIMA模型预测\n适合平稳序列
+    note right
+      ARIMA模型：
+      • 经典统计模型
+      • 适合平稳序列
+      • p、d、q参数自动选择
+    end note
+    
+    PythonService -> PythonService : Ensemble集成预测\n加权平均提高准确度
+    note right
+      集成策略：
+      • 加权平均
+      • Prophet权重: 0.4
+      • LSTM权重: 0.3
+      • ARIMA权重: 0.3
+    end note
+    
+    PythonService -> PythonService : 计算置信区间\n95%置信度
+    note right
+      置信区间计算：
+      • 上界 = 预测值 + 1.96 × 标准差
+      • 下界 = 预测值 - 1.96 × 标准差
+    end note
+    
+    PythonService --> Backend : 返回预测结果\n{"code": 0, "data": {\n  "forecast": [...],\n  "confidence_lower": [...],\n  "confidence_upper": [...],\n  "model_accuracy": 0.87\n}}
+    deactivate PythonService
+    
+    Backend -> DB : 保存预测结果\nINSERT INTO interface_traffic_forecast\n(interfaceId, forecastTime, predictedValue,\n confidenceLower, confidenceUpper, model, accuracy)\nVALUES (?, ?, ?, ?, ?, ?, ?)
+    activate DB
+    DB --> Backend : 保存成功
+    deactivate DB
+    
+    Backend -> Redis : 缓存预测结果（1小时）\nSETEX forecast:123:7d 3600 {...}
+    activate Redis
+    Redis --> Backend : 缓存成功
+    deactivate Redis
+    
+    Backend -> Backend : 构造图表数据
+    note right
+      图表数据：
+      • 历史数据（过去7天）
+      • 预测数据（未来24小时）
+      • 置信区间（阴影区域）
+      • 分界线标注
+    end note
+    
+    Backend --> Frontend : 返回预测数据\n{"code": 0, "data": {\n  "historical": [...],\n  "forecast": [...],\n  "statistics": {...}\n}}
+    deactivate Backend
+    
+    Frontend -> Frontend : 渲染ECharts图表\n• 双线图（历史+预测）\n• 置信区间阴影\n• 交互式展示
+    
+    Frontend --> Admin : 展示流量预测图表
+    deactivate Frontend
+end
+
+== 生成资源调度建议 ==
+
+Admin -> Frontend : 点击"生成调度建议"
+activate Frontend
+
+Frontend -> Backend : POST /traffic/schedule\n{interfaceId, forecastData}
+activate Backend
+
+Backend -> Backend : 计算预测QPS\npredictedQPS = sum(forecastData) / 3600
+note right
+  QPS计算：
+  • 预测请求数 / 3600秒
+  • 考虑峰值QPS
+end note
+
+Backend -> Backend : 计算所需实例数\nrequiredInstances = ceil(predictedQPS / 100 × 1.2)
+note right
+  实例数计算：
+  • 单实例处理能力: 100 QPS
+  • 冗余系数: 1.2（预留20%）
+  • 向上取整
+end note
+
+Backend -> DB : 保存调度建议\nINSERT INTO resource_schedule_suggestion\n(interfaceId, currentInstances, suggestedInstances,\n predictedQPS, confidence, createTime)\nVALUES (?, ?, ?, ?, ?, NOW())
+activate DB
+DB --> Backend : 保存成功
+deactivate DB
+
+alt 置信度 ≥ 80%
+    Backend -> Backend : 标记为高置信度建议\n可自动应用（需配置）
+end
+
+Backend --> Frontend : 返回调度建议\n{"code": 0, "data": {\n  "currentInstances": 3,\n  "suggestedInstances": 5,\n  "predictedQPS": 450,\n  "confidence": 0.87,\n  "action": "scale_up"\n}}
+deactivate Backend
+
+Frontend --> Admin : 展示调度建议
+deactivate Frontend
+
+@enduml
+

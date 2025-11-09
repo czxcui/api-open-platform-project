@@ -1,0 +1,66 @@
+@startuml API接口开放平台-简化用例图
+!define RECTANGLE class
+
+skinparam actorStyle awesome
+left to right direction
+
+' 定义参与者
+actor "普通用户" as User
+actor "管理员" as Admin
+actor "第三方开发者" as Developer
+
+rectangle "API接口开放平台" {
+    
+    ' 核心功能
+    usecase "用户注册登录" as UC_Auth
+    usecase "浏览接口" as UC_Browse
+    usecase "调用接口" as UC_Invoke
+    usecase "接口管理" as UC_Manage
+    usecase "数据分析" as UC_Analysis
+    usecase "流量预测" as UC_Forecast
+    usecase "智能推荐" as UC_Recommend
+    usecase "系统配置" as UC_Config
+}
+
+' 普通用户
+User --> UC_Auth
+User --> UC_Browse
+User --> UC_Invoke
+User --> UC_Recommend
+
+' 管理员（继承普通用户）
+Admin --|> User
+Admin --> UC_Manage
+Admin --> UC_Analysis
+Admin --> UC_Forecast
+Admin --> UC_Config
+
+' 第三方开发者
+Developer --> UC_Invoke
+
+' 用例说明
+note right of UC_Invoke
+  • 通过网关调用
+  • 签名验证
+  • 限流保护
+  • 日志记录
+end note
+
+note right of UC_Forecast
+  核心亮点：
+  • 时间序列预测
+  • 资源调度建议
+  • 实时监控
+end note
+
+note bottom of "API接口开放平台"
+  技术栈：
+  Spring Boot + Dubbo + Nacos
+  Spring Cloud Gateway
+  Redis + MySQL + ES
+  RabbitMQ + Canal
+  Python Flask + Prophet/LSTM
+end note
+
+@enduml
+

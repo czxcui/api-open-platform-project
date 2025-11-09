@@ -1,0 +1,84 @@
+@startuml user表结构图
+
+!define TABLE_COLOR #E3F2FD
+!define PK_COLOR #FFD54F
+!define FK_COLOR #81C784
+
+skinparam class {
+    BackgroundColor TABLE_COLOR
+    BorderColor #1976D2
+    ArrowColor #1976D2
+    FontSize 14
+}
+
+title 表 4.1 用户表 user - 详细结构设计
+
+' ========== 用户表结构 ==========
+
+class user <<table>> {
+    {field} **序号 | 字段名 | 数据类型 | 长度 | 允许空值 | 主键 | 含义**
+    ──────────────────────────────────────────
+    {field} 1 | **id** | **int** | - | **N** | **Y** | **Id**
+    {field} 2 | username | varchar | 100 | N | N | 用户名
+    {field} 3 | password | varchar | 255 | N | N | 用户密码
+    {field} 4 | face_token | varchar | 100 | Y | N | 人脸信息
+    {field} 5 | phone | varchar | 15 | Y | N | 手机号码
+    {field} 6 | email | varchar | 255 | Y | N | 邮箱
+}
+
+note right of user
+    <b>主键约束：</b>
+    PRIMARY KEY (id)
+    
+    <b>唯一约束：</b>
+    UNIQUE KEY uk_username (username)
+    
+    <b>普通索引：</b>
+    KEY idx_phone (phone)
+    KEY idx_email (email)
+    
+    <b>表注释：</b>
+    用户表，存储用户基本信息
+    支持用户名密码登录和人脸识别登录
+    
+    <b>字符集：</b> UTF-8
+    <b>存储引擎：</b> InnoDB
+end note
+
+note bottom of user
+    <b>字段说明：</b>
+    
+    • <b>id</b> - 用户唯一标识，自增主键
+    • <b>username</b> - 用户登录账号，必须唯一
+    • <b>password</b> - 用户密码，BCrypt加密存储
+    • <b>face_token</b> - 人脸识别特征Token（可选）
+    • <b>phone</b> - 手机号码，用于短信验证和找回密码
+    • <b>email</b> - 邮箱地址，用于邮件通知和找回密码
+    
+    <b>安全设计：</b>
+    • 密码采用BCrypt加密，前端HTTPS+RSA传输
+    • 支持人脸识别二次验证
+    • 登录失败5次锁定15分钟
+    • 敏感字段日志脱敏
+end note
+
+legend bottom left
+    <b>图例说明</b>
+    ═══════════════════════════
+    <b>主键标识：</b> Y = 主键，N = 非主键
+    <b>允许空值：</b> Y = 允许NULL，N = NOT NULL
+    
+    <b>数据类型说明：</b>
+    • int - 整数类型（用于主键ID）
+    • varchar(n) - 可变长度字符串
+    
+    <b>字段长度限制：</b>
+    • username: 建议3-20字符
+    • password: BCrypt加密后约60字符
+    • face_token: 100字符
+    • phone: 15字符（支持国际号码）
+    • email: 255字符（标准邮箱长度）
+endlegend
+
+@enduml
+

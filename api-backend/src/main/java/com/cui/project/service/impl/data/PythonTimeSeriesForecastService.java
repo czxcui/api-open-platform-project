@@ -144,7 +144,7 @@ public class PythonTimeSeriesForecastService {
      * 预测模型：默认使用Prophet模型
      */
     @Scheduled(cron = "0 10 * * * ?")
-//    @Scheduled(fixedRate = 1)
+//    @Scheduled(cron = "0 * * * * ?")
     public void forecastTrafficWithPython(){
         log.info("开始执行Python时间序列流量预测");
         LocalDateTime now=LocalDateTime.now();
@@ -181,7 +181,7 @@ public class PythonTimeSeriesForecastService {
                     // 如果历史数据量不足168小时（7天），跳过该接口
                     // 数据量不足会导致预测不准确
                     if(historicalData.size()<MIN_FORECAST_SIZE){
-                        log.warn("接口 {} 历史数据不足，跳过预测", interfaceId);
+                        log.warn("接口 {} 历史数据不足，跳过预测，size={}", interfaceId,historicalData.size());
                         continue;
                     }
 

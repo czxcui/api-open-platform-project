@@ -1,0 +1,280 @@
+@startuml 软件部署架构图
+
+!define CLOUD_BLUE #E3F2FD
+!define SERVER_GREEN #E8F5E9
+!define DB_YELLOW #FFF9C4
+!define MQ_PINK #FCE4EC
+
+skinparam node {
+    BorderColor #333333
+    BackgroundColor CLOUD_BLUE
+    FontSize 13
+}
+
+skinparam database {
+    BorderColor #333333
+    BackgroundColor DB_YELLOW
+    FontSize 13
+}
+
+skinparam queue {
+    BorderColor #333333
+    BackgroundColor MQ_PINK
+    FontSize 13
+}
+
+title API接口开放平台 - 软件部署架构图\n(生产环境部署方案)
+
+' ========== 外部用户 ==========
+actor "用户/开发者" as user #LightBlue
+
+' ========== 负载均衡 ==========
+node "负载均衡器\nNginx / ALB" as lb #LightCoral {
+}
+
+' ========== 前端服务器集群 ==========
+cloud "前端服务器集群" as frontend_cluster #E8F5E9 {
+    node "Web Server 1\nNginx" as web1
+    node "Web Server 2\nNginx" as web2
+    node "Web Server N\nNginx" as webN
+}
+
+' ========== 网关服务器集群 ==========
+cloud "网关服务器集群" as gateway_cluster #E3F2FD {
+    node "Gateway 1\n:8090\nSpring Cloud Gateway" as gateway1
+    node "Gateway 2\n:8090\nSpring Cloud Gateway" as gateway2
+    node "Gateway N\n:8090\nSpring Cloud Gateway" as gatewayN
+}
+
+' ========== 应用服务器集群 ==========
+cloud "应用服务器集群" as app_cluster #F3E5F5 {
+    node "App Server 1\n:7529\nSpring Boot" as app1
+    node "App Server 2\n:7529\nSpring Boot" as app2
+    node "App Server N\n:7529\nSpring Boot" as appN
+}
+
+' ========== 接口服务器集群 ==========
+cloud "接口服务器集群" as interface_cluster #E1BEE7 {
+    node "Interface 1\n:8100\nSpring Boot" as interface1
+    node "Interface 2\n:8200\nSpring Boot" as interface2
+    node "Interface N\n:810X\nSpring Boot" as interfaceN
+}
+
+' ========== Python服务集群 ==========
+cloud "Python服务集群" as python_cluster #FFF9C4 {
+    node "Forecast 1\n:5000\nFlask" as python1
+    node "Forecast 2\n:5001\nFlask" as python2
+    node "Forecast N\n:500X\nFlask" as pythonN
+}
+
+' ========== 中间件集群 ==========
+frame "中间件集群" as middleware_cluster {
+    
+    ' Nacos集群
+    cloud "Nacos集群\n服务注册中心" as nacos_cluster #BBDEFB {
+        node "Nacos 1\n:8848" as nacos1
+        node "Nacos 2\n:8848" as nacos2
+        node "Nacos 3\n:8848" as nacos3
+    }
+    
+    ' Redis集群
+    cloud "Redis集群\n主从+哨兵" as redis_cluster #FFCDD2 {
+        database "Redis Master\n:6379" as redis_master
+        database "Redis Slave 1\n:6380" as redis_slave1
+        database "Redis Slave 2\n:6381" as redis_slave2
+    }
+    
+    ' MySQL集群
+    cloud "MySQL集群\n主从复制" as mysql_cluster #FFF9C4 {
+        database "MySQL Master\n:3306" as mysql_master
+        database "MySQL Slave 1\n:3307" as mysql_slave1
+        database "MySQL Slave 2\n:3308" as mysql_slave2
+    }
+    
+    ' Elasticsearch集群
+    cloud "ES集群\n搜索引擎" as es_cluster #C8E6C9 {
+        node "ES Node 1\n:9200" as es1
+        node "ES Node 2\n:9201" as es2
+        node "ES Node 3\n:9202" as es3
+    }
+    
+    ' RabbitMQ集群
+    cloud "RabbitMQ集群\n消息队列" as mq_cluster #FCE4EC {
+        node "RabbitMQ 1\n:5672" as mq1
+        node "RabbitMQ 2\n:5673" as mq2
+        node "RabbitMQ 3\n:5674" as mq3
+    }
+}
+
+' ========== 连接关系 ==========
+
+' 用户 -> 负载均衡
+user --> lb : "HTTPS\n443"
+
+' 负载均衡 -> 前端
+lb --> frontend_cluster : "HTTP\n80/443"
+
+' 前端 -> 网关
+web1 --> gateway_cluster : "HTTP\n8090"
+web2 --> gateway_cluster
+webN --> gateway_cluster
+
+' 网关 -> 应用服务
+gateway1 --> app_cluster : "Dubbo RPC\n20880"
+gateway2 --> app_cluster
+gatewayN --> app_cluster
+
+' 网关 -> 接口服务
+gateway1 --> interface_cluster : "HTTP\n810X"
+gateway2 --> interface_cluster
+gatewayN --> interface_cluster
+
+' 应用服务 -> 接口服务
+app1 --> interface_cluster : "Dubbo RPC"
+app2 --> interface_cluster
+appN --> interface_cluster
+
+' 应用服务 -> Python服务
+app1 --> python_cluster : "HTTP REST\n500X"
+app2 --> python_cluster
+appN --> python_cluster
+
+' 服务 -> Nacos
+gateway_cluster ..> nacos_cluster : "服务注册/发现"
+app_cluster ..> nacos_cluster
+interface_cluster ..> nacos_cluster
+
+' 服务 -> Redis
+gateway_cluster --> redis_cluster : "限流/缓存"
+app_cluster --> redis_cluster
+python_cluster --> redis_cluster
+
+' 服务 -> MySQL
+app_cluster --> mysql_cluster : "读写分离"
+python_cluster --> mysql_cluster : "只读"
+
+' 服务 -> Elasticsearch
+app_cluster --> es_cluster : "搜索/日志"
+
+' 服务 -> RabbitMQ
+gateway_cluster --> mq_cluster : "日志消息"
+app_cluster --> mq_cluster : "异步任务"
+
+' MySQL -> ES (Canal同步)
+mysql_master .right.> es_cluster : "Canal\n实时同步"
+
+' Redis主从复制
+redis_master .down.> redis_slave1 : "主从复制"
+redis_master .down.> redis_slave2 : "主从复制"
+
+' MySQL主从复制
+mysql_master .down.> mysql_slave1 : "Binlog复制"
+mysql_master .down.> mysql_slave2 : "Binlog复制"
+
+' ========== 说明注释 ==========
+
+note top of lb
+    <b>负载均衡：</b>
+    • Nginx / AWS ALB
+    • 轮询 / 最小连接
+    • 健康检查
+    • SSL终止
+end note
+
+note right of gateway_cluster
+    <b>网关集群配置：</b>
+    • 实例数: 3-5个
+    • 端口: 8090
+    • JVM: -Xms2g -Xmx4g
+    • CPU: 4核
+    • 内存: 8GB
+    ────────────────
+    <b>高可用：</b>
+    • 自动故障转移
+    • 滚动更新
+    • 蓝绿部署
+end note
+
+note right of app_cluster
+    <b>应用集群配置：</b>
+    • 实例数: 3-10个
+    • 端口: 7529
+    • JVM: -Xms4g -Xmx8g
+    • CPU: 8核
+    • 内存: 16GB
+    ────────────────
+    <b>弹性扩缩容：</b>
+    • 基于CPU: >70%扩容
+    • 基于内存: >80%扩容
+    • 基于QPS: >5000扩容
+end note
+
+note bottom of nacos_cluster
+    <b>Nacos集群：</b>
+    • 节点数: 3个（奇数）
+    • 持久化: MySQL
+    • 配置: Raft协议
+    ────────────────
+    <b>功能：</b>
+    • 服务注册与发现
+    • 配置中心
+    • 健康检查
+end note
+
+note bottom of redis_cluster
+    <b>Redis高可用：</b>
+    • 1主2从
+    • 哨兵模式（3节点）
+    • 自动故障转移
+    ────────────────
+    <b>性能：</b>
+    • QPS: >100000
+    • 延迟: <1ms
+end note
+
+note bottom of mysql_cluster
+    <b>MySQL读写分离：</b>
+    • 1主2从
+    • 主库: 写操作
+    • 从库: 读操作
+    • Binlog异步复制
+    ────────────────
+    <b>性能：</b>
+    • 连接池: 100
+    • 慢查询: >1s告警
+end note
+
+legend bottom left
+    <b>部署环境说明</b>
+    ═══════════════════════════
+    <b>服务器规格：</b>
+    • 前端: 2核4GB × 2台
+    • 网关: 4核8GB × 3台
+    • 应用: 8核16GB × 3台
+    • 接口: 4核8GB × 2台
+    • Python: 4核8GB × 2台
+    ───────────────────────
+    <b>中间件规格：</b>
+    • Nacos: 2核4GB × 3台
+    • Redis: 4核8GB × 3台
+    • MySQL: 8核16GB × 3台
+    • ES: 8核16GB × 3台
+    • RabbitMQ: 4核8GB × 3台
+    ───────────────────────
+    <b>总计：</b>
+    服务器数量: ~25台
+    总CPU: ~150核
+    总内存: ~300GB
+    ───────────────────────
+    <b>高可用特性：</b>
+    ✅ 负载均衡（Nginx/ALB）
+    ✅ 服务注册与发现（Nacos）
+    ✅ 数据库主从复制
+    ✅ 缓存主从复制
+    ✅ 消息队列集群
+    ✅ 自动故障转移
+    ✅ 滚动更新部署
+endlegend
+
+@enduml
+

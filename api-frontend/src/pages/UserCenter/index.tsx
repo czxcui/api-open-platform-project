@@ -2,7 +2,7 @@ import {PageContainer} from '@ant-design/pro-components';
 
 import React, {useEffect, useState, useRef} from 'react';
 
-import {Descriptions, Avatar, Card, message, Divider, Button, Space, Form, Input, Upload} from "antd"
+import {Descriptions, Avatar, Card, message, Divider, Button, Space, Form, Input, Upload, Alert, Row, Col} from "antd"
 import {
   getLoginUserUsingGet,
   refreshAccessKeyUsingPost,
@@ -26,11 +26,13 @@ const UserCenter: React.FC = () => {
     const res = await getLoginUserUsingGet()
     try {
       if (res?.data) {
+        console.log(res.data)
         setData(res.data)
         if (formRef) {
           formRef.setFieldsValue({
             userName: res?.data.userName,
-            // userAvatar: [data?.userAvatar],
+            email:res?.data.email,
+            userAvatar: [data?.userAvatar],
             // fileList: [data?.userAvatar]
           })
         }
@@ -72,7 +74,7 @@ const UserCenter: React.FC = () => {
     try {
       if (res?.data) {
         loadData()
-        message.success('签名更新成功')
+        message.success('更新成功')
       }
     } catch (e) {
       message.error('更新失败.' + e.message);
@@ -108,6 +110,22 @@ const UserCenter: React.FC = () => {
                 },
                 {whitespace: true}]}>
               <Input allowClear={true}/>
+            </Form.Item>
+            <Form.Item
+              name="email"
+              label="邮箱"
+              required={false}
+              rules={[
+                {
+                  type: 'email',
+                  message: '请输入正确的邮箱格式！',
+                },
+                {whitespace: true}]}>
+
+              <Row gutter={[16, 16]} justify="space-between">
+                <Col span={24}><Input allowClear={true}/></Col>
+                <Col span={24}><Alert message="填写邮件信息，会开启告警功能对接口使用异常进行邮件告警！" type="warning" showIcon  /></Col>
+              </Row>
             </Form.Item>
             <Form.Item label="头像" valuePropName="fileList">
               <Upload maxCount={1} name="userAvatar" action="/upload.do" listType="picture-card">

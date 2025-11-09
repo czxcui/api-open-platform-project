@@ -62,6 +62,14 @@ export async function getInterfaceInfoRandUsingGet(
   });
 }
 
+/** getInterfaceNames GET /api/interfaceInfo/interface/names */
+export async function getInterfaceNamesUsingGet(options?: { [key: string]: any }) {
+  return request<API.BaseResponseListInterfaceInfoVO>('/api/interfaceInfo/interface/names', {
+    method: 'GET',
+    ...(options || {}),
+  });
+}
+
 /** invokeInterfaceInfo POST /api/interfaceInfo/invoke */
 export async function invokeInterfaceInfoUsingPost(
   body: API.InterfaceInfoInvokeRequest,

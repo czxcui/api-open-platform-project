@@ -7,7 +7,7 @@ export async function toggleFavoriteUsingPost(
   body: Record<string, any>,
   options?: { [key: string]: any },
 ) {
-  return request<string>('/api/reco/favorite/toggle', {
+  return request<API.BaseResponsestring>('/api/reco/favorite/toggle', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

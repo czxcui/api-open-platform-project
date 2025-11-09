@@ -1,0 +1,175 @@
+@startuml API接口开放平台-系统用例图
+!define RECTANGLE class
+
+skinparam actorStyle awesome
+left to right direction
+
+' 定义参与者
+actor "普通用户" as User
+actor "管理员" as Admin
+actor "第三方开发者" as Developer
+actor "系统管理员" as SysAdmin
+
+rectangle "API接口开放平台" {
+    
+    ' 用户管理模块
+    package "用户管理" {
+        usecase "用户注册" as UC_Register
+        usecase "用户登录" as UC_Login
+        usecase "用户注销" as UC_Logout
+        usecase "查看个人信息" as UC_ViewProfile
+        usecase "刷新AccessKey" as UC_RefreshKey
+        usecase "管理用户" as UC_ManageUsers
+    }
+    
+    ' 接口管理模块
+    package "接口管理" {
+        usecase "创建接口" as UC_CreateAPI
+        usecase "编辑接口" as UC_UpdateAPI
+        usecase "删除接口" as UC_DeleteAPI
+        usecase "查看接口详情" as UC_ViewAPI
+        usecase "浏览接口列表" as UC_ListAPI
+        usecase "搜索接口" as UC_SearchAPI
+        usecase "接口上线" as UC_OnlineAPI
+        usecase "接口下线" as UC_OfflineAPI
+        usecase "测试调用接口" as UC_TestInvoke
+    }
+    
+    ' 接口调用模块
+    package "接口调用" {
+        usecase "通过网关调用接口" as UC_InvokeAPI
+        usecase "查看调用日志" as UC_ViewLogs
+        usecase "查看调用统计" as UC_ViewStats
+        usecase "SDK集成调用" as UC_SDKInvoke
+    }
+    
+    ' 数据分析模块
+    package "数据分析" {
+        usecase "查看接口调用TOP排行" as UC_TopRanking
+        usecase "查看调用趋势分析" as UC_TrendAnalysis
+        usecase "导出统计报表" as UC_ExportReport
+    }
+    
+    ' 流量预测模块（新功能）
+    package "智能流量预测" {
+        usecase "查看流量预测图表" as UC_ForecastChart
+        usecase "查看热门接口预测" as UC_TopForecast
+        usecase "查看流量统计摘要" as UC_TrafficSummary
+        usecase "实时流量监控" as UC_RealtimeMonitor
+        usecase "智能资源调度建议" as UC_ResourceSchedule
+    }
+    
+    ' 推荐系统
+    package "智能推荐" {
+        usecase "获取接口推荐" as UC_Recommend
+        usecase "基于行为的个性化推荐" as UC_PersonalRecommend
+    }
+    
+    ' 系统管理
+    package "系统管理" {
+        usecase "配置网关路由" as UC_ConfigRoute
+        usecase "配置限流规则" as UC_ConfigRateLimit
+        usecase "配置熔断降级" as UC_ConfigCircuitBreaker
+        usecase "查看系统日志" as UC_SystemLogs
+        usecase "监控系统状态" as UC_MonitorSystem
+        usecase "管理告警规则" as UC_AlertConfig
+    }
+}
+
+' 外部系统
+rectangle "外部系统" {
+    usecase "API网关服务" as SYS_Gateway
+    usecase "Python预测服务" as SYS_Python
+    usecase "消息队列(RabbitMQ)" as SYS_MQ
+    usecase "搜索引擎(ES)" as SYS_ES
+    usecase "缓存服务(Redis)" as SYS_Redis
+}
+
+' 普通用户关联
+User --> UC_Register
+User --> UC_Login
+User --> UC_Logout
+User --> UC_ViewProfile
+User --> UC_RefreshKey
+User --> UC_ListAPI
+User --> UC_SearchAPI
+User --> UC_ViewAPI
+User --> UC_TestInvoke
+User --> UC_ViewStats
+User --> UC_Recommend
+
+' 管理员关联（继承普通用户权限）
+Admin --|> User
+Admin --> UC_ManageUsers
+Admin --> UC_CreateAPI
+Admin --> UC_UpdateAPI
+Admin --> UC_DeleteAPI
+Admin --> UC_OnlineAPI
+Admin --> UC_OfflineAPI
+Admin --> UC_TopRanking
+Admin --> UC_TrendAnalysis
+Admin --> UC_ForecastChart
+Admin --> UC_TopForecast
+Admin --> UC_TrafficSummary
+Admin --> UC_RealtimeMonitor
+Admin --> UC_ExportReport
+Admin --> UC_ViewLogs
+
+' 系统管理员关联
+SysAdmin --|> Admin
+SysAdmin --> UC_ConfigRoute
+SysAdmin --> UC_ConfigRateLimit
+SysAdmin --> UC_ConfigCircuitBreaker
+SysAdmin --> UC_SystemLogs
+SysAdmin --> UC_MonitorSystem
+SysAdmin --> UC_AlertConfig
+SysAdmin --> UC_ResourceSchedule
+
+' 第三方开发者关联
+Developer --> UC_SDKInvoke
+Developer --> UC_InvokeAPI
+Developer --> UC_ViewLogs
+Developer --> UC_ViewStats
+
+' 用例之间的关系
+UC_TestInvoke ..> UC_InvokeAPI : <<include>>
+UC_InvokeAPI ..> SYS_Gateway : <<调用>>
+UC_SearchAPI ..> SYS_ES : <<使用>>
+UC_ForecastChart ..> SYS_Python : <<调用>>
+UC_TopForecast ..> SYS_Python : <<调用>>
+UC_ResourceSchedule ..> SYS_Python : <<调用>>
+UC_CreateAPI ..> SYS_MQ : <<通知>>
+UC_UpdateAPI ..> SYS_MQ : <<通知>>
+UC_ConfigRoute ..> SYS_MQ : <<通知>>
+UC_InvokeAPI ..> SYS_Redis : <<缓存>>
+UC_PersonalRecommend ..> UC_Recommend : <<extend>>
+UC_TrendAnalysis <.. UC_TopRanking : <<include>>
+
+' 注释
+note right of UC_ForecastChart
+  支持多种时间序列预测模型：
+  - Prophet（季节性数据）
+  - LSTM（复杂非线性）
+  - ARIMA（平稳序列）
+  - Ensemble（集成模型）
+end note
+
+note right of SYS_Gateway
+  API网关功能：
+  - 统一路由转发
+  - 分布式限流
+  - 熔断降级
+  - 智能路由
+  - 日志记录
+end note
+
+note bottom of UC_InvokeAPI
+  接口调用需要：
+  1. AccessKey/SecretKey签名验证
+  2. 通过限流检查
+  3. 记录调用日志
+  4. 扣减调用次数
+end note
+
+@enduml
+

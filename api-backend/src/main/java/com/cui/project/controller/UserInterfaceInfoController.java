@@ -33,7 +33,7 @@ import java.util.List;
 /**
  * 帖子接口
  *
- * @author yupi
+ * @author cui
  */
 @RestController
 @RequestMapping("/userInterfaceInfo")

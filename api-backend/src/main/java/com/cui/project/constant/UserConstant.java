@@ -3,7 +3,7 @@ package com.cui.project.constant;
 /**
  * 用户常量
  *
- * @author yupi
+ * @author cui
  */
 public interface UserConstant {
 

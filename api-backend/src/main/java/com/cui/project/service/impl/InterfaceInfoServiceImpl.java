@@ -4,16 +4,20 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import cn.hutool.core.collection.CollUtil;
 import com.api.apiclientsdk.model.enums.APIConstant;
 import com.api.common.constant.CommonConstant;
 import com.api.common.model.entity.InterfaceInfo;
+import com.api.common.model.entity.User;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
+import com.cui.project.mapper.UserMapper;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoQueryRequest;
 import com.google.gson.Gson;
 import com.api.common.common.ErrorCode;
@@ -63,6 +67,9 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
 
     @Resource
     private ElasticsearchRestTemplate elasticsearchRestTemplate;
+
+    @Resource
+    private UserMapper userMapper;
 
     @Override
     public void validInterfaceInfo(InterfaceInfo interfaceInfo, boolean add) {
@@ -157,13 +164,23 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
             if (CollUtil.isEmpty(interfaceInfos)) {
                 return resourceList;
             }
+            Set<Long> userIdSet = interfaceInfos.stream().map(InterfaceInfoRandVO::getUserId).collect(Collectors.toSet());
+            LambdaQueryWrapper<User> queryWrapper = new LambdaQueryWrapper<>();
+            queryWrapper.in(User::getId,userIdSet);
+            queryWrapper.select(User::getId,User::getUserName);
+            List<User> userList = userMapper.selectList(queryWrapper);
+            Map<Long, List<User>> userMap = userList.stream().collect(Collectors.groupingBy(User::getId));
 
             Map<Long, List<InterfaceInfoRandVO>> idInterfaceInfoMap = interfaceInfos.stream().collect(Collectors.groupingBy(InterfaceInfoRandVO::getId));
 
             //按ES查询顺序返回结果
             interfaceIdList.forEach(interfaceInfoId -> {
                 if (idInterfaceInfoMap.containsKey(interfaceInfoId)) {
-                    resourceList.add(idInterfaceInfoMap.get(interfaceInfoId).get(0));
+                    InterfaceInfoRandVO interfaceInfoRandVO = idInterfaceInfoMap.get(interfaceInfoId).get(0);
+                    Long userId = interfaceInfoRandVO.getUserId();
+                    List<User> users = userMap.get(userId);
+                    if(users!=null&&users.isEmpty())interfaceInfoRandVO.setUserName(users.get(0).getUserName());
+                    resourceList.add(interfaceInfoRandVO);
                 }
 //                else {
 //                    String delete = elasticsearchRestTemplate.delete(String.valueOf(interfaceInfoId), InterfaceInfoEsDTO.class);

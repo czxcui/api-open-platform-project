@@ -18,7 +18,7 @@ import java.util.Map;
 /**
  * 全局异常处理器
  *
- * @author yupi
+ * @author cui
  */
 @RestControllerAdvice
 @Slf4j

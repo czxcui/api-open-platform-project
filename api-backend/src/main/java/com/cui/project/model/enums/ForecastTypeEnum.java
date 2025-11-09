@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 帖子性别枚举
+ * 模型类型
  *
- * @author yupi
+ * @author cui
  */
 public enum ForecastTypeEnum {
 

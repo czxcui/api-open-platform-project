@@ -1,22 +1,29 @@
 package com.cui.project.service;
 
+import com.api.common.constant.RedisConstant;
 import com.api.common.model.entity.User;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.redis.core.RedisTemplate;
 
 import javax.annotation.Resource;
 
 /**
  * 用户服务测试
  *
- * @author yupi
+ * @author cui
  */
 @SpringBootTest
+@Slf4j
 class UserServiceTest {
 
     @Resource
     private UserService userService;
+
+    @Resource
+    private RedisTemplate<String,Object> redisTemplate;
 
     @Test
     void testAddUser() {
@@ -47,7 +54,7 @@ class UserServiceTest {
 
     @Test
     void userRegister() {
-        String userAccount = "yupi";
+        String userAccount = "cui";
         String userPassword = "";
         String checkPassword = "123456";
         try {
@@ -56,7 +63,7 @@ class UserServiceTest {
             userAccount = "yu";
             result = userService.userRegister(userAccount, userPassword, checkPassword);
             Assertions.assertEquals(-1, result);
-            userAccount = "yupi";
+            userAccount = "cui";
             userPassword = "123456";
             result = userService.userRegister(userAccount, userPassword, checkPassword);
             Assertions.assertEquals(-1, result);
@@ -71,11 +78,16 @@ class UserServiceTest {
             checkPassword = "12345678";
             result = userService.userRegister(userAccount, userPassword, checkPassword);
             Assertions.assertEquals(-1, result);
-            userAccount = "yupi";
+            userAccount = "cui";
             result = userService.userRegister(userAccount, userPassword, checkPassword);
             Assertions.assertEquals(-1, result);
         } catch (Exception e) {
 
         }
+    }
+
+    @Test
+    public void  test(){
+        log.info("redis {}",redisTemplate.opsForValue().get(RedisConstant.SERVER_IP_LIST_KEY));
     }
 }

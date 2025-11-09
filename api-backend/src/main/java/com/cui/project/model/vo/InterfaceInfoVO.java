@@ -1,19 +1,24 @@
 package com.cui.project.model.vo;
 
+import com.api.common.common.ErrorCode;
 import com.api.common.model.entity.InterfaceInfo;
+import com.cui.project.exception.BusinessException;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.springframework.beans.BeanUtils;
 
 import java.util.Date;
 
 /**
  * 帖子视图
  *
- * @author yupi
+ * @author cui
  * @TableName product
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class InterfaceInfoVO extends InterfaceInfo {
     private Long id;
 
@@ -76,5 +81,21 @@ public class InterfaceInfoVO extends InterfaceInfo {
      */
     private Integer totalNum;
 
+    /**
+     * 是否收藏
+     */
+    private Integer liked;
+
     private static final long serialVersionUID = 1L;
+
+
+
+    public static InterfaceInfoVO getToVo(InterfaceInfo info){
+        if(info==null){
+            throw new BusinessException(ErrorCode.OPERATION_ERROR);
+        }
+        InterfaceInfoVO vo = new InterfaceInfoVO();
+        BeanUtils.copyProperties(info,vo);
+        return vo;
+    }
 }

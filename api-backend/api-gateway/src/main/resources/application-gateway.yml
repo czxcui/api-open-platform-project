@@ -20,7 +20,7 @@ spring:
           # Key为空响应状态码
           empty-key-status-code: 400
       default-filters:
-        - AddResponseHeader=source, yupi
+        - AddResponseHeader=source, cui
           #假设有两个用户同时访问接口：
           # 用户 A（Key: userA）
           #   拥有自己的令牌桶，replenishRate: 5，burstCapacity: 5。

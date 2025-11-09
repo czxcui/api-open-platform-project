@@ -47,6 +47,12 @@ declare namespace API {
     message?: string;
   };
 
+  type BaseResponseListTrafficForecastVo = {
+    code?: number;
+    data?: TrafficForecastVo[];
+    message?: string;
+  };
+
   type BaseResponseListUserInterfaceInfo = {
     code?: number;
     data?: UserInterfaceInfo[];
@@ -107,9 +113,15 @@ declare namespace API {
     message?: string;
   };
 
-  type BaseResponseUser = {
+  type BaseResponseTrafficForecastChartVO = {
     code?: number;
-    data?: User;
+    data?: TrafficForecastChartVO;
+    message?: string;
+  };
+
+  type BaseResponseTrafficSummary = {
+    code?: number;
+    data?: TrafficSummary;
     message?: string;
   };
 
@@ -147,6 +159,25 @@ declare namespace API {
   type getPostByIdUsingGETParams = {
     /** id */
     id?: number;
+  };
+
+  type getRealtimeTrafficUsingGETParams = {
+    /** interfaceId */
+    interfaceId?: number;
+  };
+
+  type getTopForecastInterfacesUsingGETParams = {
+    /** topN */
+    topN?: number;
+    /** hours */
+    hours?: number;
+  };
+
+  type getTrafficSummaryUsingGETParams = {
+    /** interfaceId */
+    interfaceId: number;
+    /** days */
+    days?: number;
   };
 
   type getUserByIdUsingGETParams = {
@@ -383,6 +414,7 @@ declare namespace API {
   type listUserByPageUsingGETParams = {
     createTime?: string;
     current?: number;
+    email?: string;
     gender?: number;
     id?: number;
     pageSize?: number;
@@ -424,6 +456,7 @@ declare namespace API {
   type listUserUsingGETParams = {
     createTime?: string;
     current?: number;
+    email?: string;
     gender?: number;
     id?: number;
     pageSize?: number;
@@ -671,22 +704,64 @@ declare namespace API {
     userId?: number;
   };
 
-  type User = {
-    accessKey?: string;
-    createTime?: string;
-    gender?: number;
-    id?: number;
-    isDelete?: number;
-    secretKey?: string;
-    updateTime?: string;
-    userAccount?: string;
-    userAvatar?: string;
-    userName?: string;
-    userPassword?: string;
-    userRole?: string;
+  type TrafficForecastChartVO = {
+    accuracyScore?: string;
+    actualValues?: number[];
+    confidenceLower?: number[];
+    confidenceUpper?: number[];
+    interfaceId?: number;
+    interfaceName?: string;
+    method?: string;
+    modelType?: string;
+    path?: string;
+    predictedValues?: number[];
+    splitIndex?: number;
+    summary?: TrafficSummary;
+    timeLabels?: string[];
+  };
+
+  type TrafficForecastQueryRequest = {
+    current?: number;
+    endTime?: string;
+    includeConfidence?: boolean;
+    interfaceId?: number;
+    modelType?: string;
+    pageSize?: number;
+    queryType?: string;
+    sortField?: string;
+    sortOrder?: string;
+    startTime?: string;
+    timeGranularity?: string;
+  };
+
+  type TrafficForecastVo = {
+    accuracyScore?: number;
+    actualRequestCount?: number;
+    avgLatency?: number;
+    confidenceLower?: number;
+    confidenceUpper?: number;
+    dataType?: string;
+    interfaceInfoId?: number;
+    interfaceName?: string;
+    modelType?: string;
+    modelVersion?: string;
+    predictedRequestCount?: number;
+    successRate?: number;
+    timeLabel?: string;
+    timestamp?: string;
+  };
+
+  type TrafficSummary = {
+    avgForecast?: number;
+    avgHistorical?: number;
+    growthRate?: number;
+    maxForecast?: number;
+    maxHistorical?: number;
+    peakTime?: string;
   };
 
   type UserAddRequest = {
+    email?: string;
     gender?: number;
     userAccount?: string;
     userAvatar?: string;
@@ -734,6 +809,7 @@ declare namespace API {
   };
 
   type UserUpdateRequest = {
+    email?: string;
     gender?: number;
     id?: number;
     userAccount?: string;
@@ -746,6 +822,7 @@ declare namespace API {
   type UserVO = {
     accessKey?: string;
     createTime?: string;
+    email?: string;
     gender?: number;
     id?: number;
     updateTime?: string;

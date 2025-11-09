@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 用户服务实现类
  *
- * @author yupi
+ * @author cui
  */
 @Service
 @Slf4j
@@ -226,7 +226,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
     public User getLoginUser(HttpServletRequest request) {
         // 先判断是否已登录
         HttpSession session = request.getSession();
-//        log.info("session Id: {}",session.getId());
+
         Object userObj = session.getAttribute(UserConstant.USER_LOGIN_STATE);
         User currentUser = (User) userObj;
         if (currentUser == null || currentUser.getId() == null) {

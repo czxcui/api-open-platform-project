@@ -1,0 +1,166 @@
+@startuml API接口开放平台-标准用例图
+!define RECTANGLE class
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+' 定义参与者（在系统边界外）
+:普通用户: as User
+:管理员: as Admin  
+:系统管理员: as SysAdmin
+:第三方开发者: as Developer
+
+' 系统边界
+package "API接口开放平台" {
+    
+    ' 用户管理相关用例
+    (用户注册) as register
+    (用户登录) as login
+    (用户注销) as logout
+    (查看个人信息) as viewProfile
+    (刷新AccessKey) as refreshKey
+    (管理用户) as manageUser
+    
+    ' 接口管理相关用例
+    (创建接口) as createAPI
+    (编辑接口) as updateAPI
+    (删除接口) as deleteAPI
+    (查看接口详情) as viewAPI
+    (浏览接口列表) as listAPI
+    (搜索接口) as searchAPI
+    (接口上线) as onlineAPI
+    (接口下线) as offlineAPI
+    (测试调用接口) as testInvoke
+    
+    ' 接口调用相关用例
+    (调用接口) as invokeAPI
+    (SDK调用) as sdkInvoke
+    (查看调用日志) as viewLogs
+    (查看调用统计) as viewStats
+    
+    ' 签名验证（内部用例）
+    (验证签名) as verifySign
+    (限流检查) as rateLimit
+    (记录日志) as recordLog
+    (扣减次数) as deductCount
+    
+    ' 数据分析相关用例
+    (接口调用TOP排行) as topRanking
+    (调用趋势分析) as trendAnalysis
+    (导出统计报表) as exportReport
+    
+    ' 流量预测相关用例（核心功能）
+    (查看流量预测图表) as forecastChart
+    (查看热门接口预测) as topForecast
+    (查看流量统计摘要) as trafficSummary
+    (实时流量监控) as realtimeMonitor
+    (智能资源调度) as resourceSchedule
+    
+    ' 智能推荐相关用例
+    (获取接口推荐) as recommend
+    (个性化推荐) as personalRecommend
+    
+    ' 系统配置相关用例
+    (配置网关路由) as configRoute
+    (配置限流规则) as configRateLimit
+    (配置熔断降级) as configCircuitBreaker
+    (查看系统日志) as systemLogs
+    (监控系统状态) as monitorSystem
+    (管理告警规则) as alertConfig
+}
+
+' 普通用户的用例关联
+User --> register
+User --> login
+User --> logout
+User --> viewProfile
+User --> refreshKey
+User --> listAPI
+User --> searchAPI
+User --> viewAPI
+User --> testInvoke
+User --> viewStats
+User --> recommend
+
+' 管理员的用例关联（包含普通用户权限）
+Admin --> manageUser
+Admin --> createAPI
+Admin --> updateAPI
+Admin --> deleteAPI
+Admin --> onlineAPI
+Admin --> offlineAPI
+Admin --> topRanking
+Admin --> trendAnalysis
+Admin --> exportReport
+Admin --> forecastChart
+Admin --> topForecast
+Admin --> trafficSummary
+Admin --> realtimeMonitor
+Admin --> viewLogs
+
+' 系统管理员的用例关联
+SysAdmin --> configRoute
+SysAdmin --> configRateLimit
+SysAdmin --> configCircuitBreaker
+SysAdmin --> systemLogs
+SysAdmin --> monitorSystem
+SysAdmin --> alertConfig
+SysAdmin --> resourceSchedule
+
+' 第三方开发者的用例关联
+Developer --> sdkInvoke
+Developer --> invokeAPI
+Developer --> viewLogs
+Developer --> viewStats
+
+' 用例之间的关系
+
+' include关系（必须包含的功能）
+testInvoke .> invokeAPI : <<include>>
+invokeAPI .> verifySign : <<include>>
+invokeAPI .> rateLimit : <<include>>
+invokeAPI .> recordLog : <<include>>
+invokeAPI .> deductCount : <<include>>
+sdkInvoke .> invokeAPI : <<include>>
+createAPI .> recordLog : <<include>>
+updateAPI .> recordLog : <<include>>
+
+' extend关系（可选扩展）
+personalRecommend .> recommend : <<extend>>
+
+' 继承关系
+Admin -|> User
+SysAdmin -|> Admin
+
+' 注释
+note right of invokeAPI
+  核心流程：
+  1. 验证签名
+  2. 限流检查
+  3. 路由转发
+  4. 记录日志
+  5. 扣减次数
+end note
+
+note right of forecastChart
+  支持预测模型：
+  • Prophet
+  • LSTM  
+  • ARIMA
+  • Ensemble
+end note
+
+note bottom of resourceSchedule
+  基于流量预测
+  自动生成扩缩容建议
+  支持K8s集成
+end note
+
+note top of searchAPI
+  使用Elasticsearch
+  支持中文分词
+  实时数据同步
+end note
+
+@enduml
+

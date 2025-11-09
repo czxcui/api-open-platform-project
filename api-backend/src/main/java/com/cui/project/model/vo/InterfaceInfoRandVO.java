@@ -1,6 +1,7 @@
 package com.cui.project.model.vo;
 
 import com.api.common.model.entity.InterfaceInfo;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -9,10 +10,11 @@ import java.util.Date;
 /**
  * 帖子视图
  *
- * @author yupi
+ * @author cui
  * @TableName product
  */
 @Data
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class InterfaceInfoRandVO  {
 
     private Long id;

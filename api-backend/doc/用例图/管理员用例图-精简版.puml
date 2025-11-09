@@ -1,0 +1,119 @@
+@startuml 管理员用例图
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title API接口开放平台 - 管理员用例图
+
+actor "管理员" as Admin
+
+rectangle "API接口开放平台" {
+    
+    package "用户管理" #LightYellow {
+        usecase "管理用户" as UC_ManageUser
+        usecase "添加用户" as UC_AddUser
+        usecase "编辑用户" as UC_EditUser
+        usecase "删除用户" as UC_DeleteUser
+        usecase "查询用户" as UC_QueryUser
+    }
+    
+    package "接口管理" #LightGreen {
+        usecase "创建接口" as UC_CreateAPI
+        usecase "编辑接口" as UC_EditAPI
+        usecase "删除接口" as UC_DeleteAPI
+        usecase "接口上线" as UC_OnlineAPI
+        usecase "接口下线" as UC_OfflineAPI
+        usecase "查看接口列表" as UC_ListAPI
+        usecase "搜索接口" as UC_SearchAPI
+        usecase "查看接口详情" as UC_ViewAPI
+        usecase "测试接口可用性" as UC_TestAPI
+    }
+    
+    package "数据分析与统计" #LightCoral {
+        usecase "查看接口调用TOP排行" as UC_TopRanking
+        usecase "查看调用趋势分析" as UC_TrendAnalysis
+        usecase "导出统计报表" as UC_ExportReport
+        usecase "查看用户调用统计" as UC_UserStats
+        usecase "查看接口调用日志" as UC_ViewLogs
+    }
+    
+    package "智能流量预测" #LightBlue {
+        usecase "查看流量预测图表" as UC_ForecastChart
+        usecase "查看热门接口预测排行" as UC_TopForecast
+        usecase "查看流量统计摘要" as UC_TrafficSummary
+        usecase "实时流量监控" as UC_RealtimeMonitor
+        usecase "对比预测准确性" as UC_CompareAccuracy
+    }
+    
+    package "用户基础功能" #WhiteSmoke {
+        usecase "查看个人信息" as UC_Profile
+        usecase "刷新AccessKey" as UC_RefreshKey
+        usecase "修改个人信息" as UC_UpdateProfile
+        usecase "查看个人调用统计" as UC_MyStats
+        usecase "获取接口推荐" as UC_Recommend
+    }
+    
+    usecase "验证接口可用性" as UC_VerifyAPI
+    usecase "通知网关更新路由" as UC_NotifyGateway
+    usecase "记录操作日志" as UC_RecordLog
+}
+
+Admin --> UC_ManageUser
+Admin --> UC_AddUser
+Admin --> UC_EditUser
+Admin --> UC_DeleteUser
+Admin --> UC_QueryUser
+Admin --> UC_CreateAPI
+Admin --> UC_EditAPI
+Admin --> UC_DeleteAPI
+Admin --> UC_OnlineAPI
+Admin --> UC_OfflineAPI
+Admin --> UC_ListAPI
+Admin --> UC_SearchAPI
+Admin --> UC_ViewAPI
+Admin --> UC_TestAPI
+Admin --> UC_TopRanking
+Admin --> UC_TrendAnalysis
+Admin --> UC_ExportReport
+Admin --> UC_UserStats
+Admin --> UC_ViewLogs
+Admin --> UC_ForecastChart
+Admin --> UC_TopForecast
+Admin --> UC_TrafficSummary
+Admin --> UC_RealtimeMonitor
+Admin --> UC_CompareAccuracy
+Admin --> UC_Profile
+Admin --> UC_RefreshKey
+Admin --> UC_UpdateProfile
+Admin --> UC_MyStats
+Admin --> UC_Recommend
+
+UC_CreateAPI ..> UC_RecordLog : <<include>>
+UC_CreateAPI ..> UC_NotifyGateway : <<include>>
+UC_EditAPI ..> UC_RecordLog : <<include>>
+UC_EditAPI ..> UC_NotifyGateway : <<include>>
+UC_DeleteAPI ..> UC_RecordLog : <<include>>
+UC_OnlineAPI ..> UC_VerifyAPI : <<include>>
+UC_OnlineAPI ..> UC_RecordLog : <<include>>
+UC_OfflineAPI ..> UC_RecordLog : <<include>>
+UC_AddUser .> UC_ManageUser : <<extend>>
+UC_EditUser .> UC_ManageUser : <<extend>>
+UC_DeleteUser .> UC_ManageUser : <<extend>>
+UC_QueryUser .> UC_ManageUser : <<extend>>
+UC_CompareAccuracy .> UC_RealtimeMonitor : <<extend>>
+
+note right of UC_ForecastChart
+  智能流量预测（核心亮点）
+  支持4种模型：
+  Prophet/LSTM/ARIMA/Ensemble
+  预测准确率≥85%
+end note
+
+legend right
+  黄色-用户管理 | 绿色-接口管理
+  粉色-数据分析 | 蓝色-流量预测（核心）
+  灰色-基础功能
+endlegend
+
+@enduml
+

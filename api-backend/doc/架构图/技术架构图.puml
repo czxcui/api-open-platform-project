@@ -1,0 +1,277 @@
+@startuml 技术架构图
+
+!define LAYER1 #E3F2FD
+!define LAYER2 #E8F5E9
+!define LAYER3 #FFF9C4
+!define LAYER4 #FCE4EC
+!define LAYER5 #F3E5F5
+
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+title API接口开放平台 - 技术架构图\n(Technology Stack)
+
+' ========== 前端技术栈 ==========
+package "前端技术栈 (Frontend)" LAYER1 {
+    rectangle "React 18" as react
+    rectangle "Ant Design Pro" as antd
+    rectangle "Umi 4" as umi
+    rectangle "ProComponents" as procomp
+    rectangle "Axios" as axios
+    rectangle "ECharts" as echarts
+}
+
+' ========== 网关技术栈 ==========
+package "网关技术栈 (API Gateway)" LAYER2 {
+    rectangle "Spring Cloud Gateway" as scg
+    rectangle "Reactor (WebFlux)" as reactor
+    rectangle "Netty" as netty
+    rectangle "Resilience4j\n(熔断降级)" as resilience
+    rectangle "ONNX Runtime\n(风控模型)" as onnx
+}
+
+' ========== 后端技术栈 ==========
+package "后端技术栈 (Backend)" LAYER3 {
+    rectangle "Spring Boot 2.7" as springboot
+    rectangle "MyBatis Plus" as mybatisplus
+    rectangle "Dubbo 3.0" as dubbo
+    rectangle "Spring Session" as session
+    rectangle "Redisson" as redisson
+    rectangle "Hutool" as hutool
+}
+
+' ========== Python技术栈 ==========
+package "Python技术栈 (ML Service)" LAYER4 {
+    rectangle "Flask" as flask
+    rectangle "Prophet" as prophet
+    rectangle "TensorFlow/PyTorch" as ml
+    rectangle "Pandas/NumPy" as pandas
+    rectangle "Scikit-learn" as sklearn
+    rectangle "ONNX" as onnx_py
+}
+
+' ========== 中间件技术栈 ==========
+package "中间件技术栈 (Middleware)" LAYER5 {
+    rectangle "Nacos 2.x\n服务注册+配置" as nacos
+    rectangle "Redis 6.x\n缓存+限流" as redis
+    rectangle "MySQL 8.0\n主数据库" as mysql
+    rectangle "Elasticsearch 7.x\n搜索引擎" as elasticsearch
+    rectangle "RabbitMQ 3.x\n消息队列" as rabbitmq
+    rectangle "Canal\nMySQL同步" as canal
+}
+
+' ========== 开发运维工具 ==========
+package "开发运维工具 (DevOps)" #E0E0E0 {
+    rectangle "Git / GitHub" as git
+    rectangle "Maven / npm" as build
+    rectangle "Docker" as docker
+    rectangle "Kubernetes" as k8s
+    rectangle "Jenkins / GitLab CI" as ci
+    rectangle "Prometheus\nGrafana" as monitor
+}
+
+' ========== 连接关系 ==========
+
+' 前端 -> 网关
+react -down-> scg
+antd -down-> scg
+umi -down-> scg
+
+' 网关 -> 后端
+scg -down-> springboot
+scg -down-> dubbo
+
+' 后端 -> 中间件
+springboot -down-> nacos
+springboot -down-> redis
+springboot -down-> mysql
+springboot -down-> elasticsearch
+springboot -down-> rabbitmq
+mybatisplus -down-> mysql
+dubbo -down-> nacos
+session -down-> redis
+redisson -down-> redis
+
+' 后端 -> Python
+springboot -down-> flask : "HTTP REST"
+
+' Python -> 中间件
+flask -down-> redis
+flask -down-> mysql
+
+' 中间件之间
+canal -down-> mysql
+canal -down-> elasticsearch : "实时同步"
+
+' DevOps
+docker .up.> springboot
+docker .up.> flask
+k8s .up.> docker
+ci .up.> git
+
+' ========== 技术说明 ==========
+
+note top of react
+    <b>前端技术选型：</b>
+    ════════════════════════
+    <b>React 18</b>
+    • 函数组件 + Hooks
+    • 并发模式
+    • Suspense异步渲染
+    ────────────────────
+    <b>Ant Design Pro</b>
+    • 企业级UI组件库
+    • ProTable高级表格
+    • ProForm高级表单
+    ────────────────────
+    <b>Umi 4</b>
+    • React应用框架
+    • 约定式路由
+    • 插件化架构
+    ────────────────────
+    <b>ECharts</b>
+    • 流量预测图表
+    • 统计分析可视化
+end note
+
+note top of scg
+    <b>网关技术选型：</b>
+    ════════════════════════
+    <b>Spring Cloud Gateway</b>
+    • 响应式编程（Reactor）
+    • 高性能（Netty）
+    • 动态路由
+    ────────────────────
+    <b>三层过滤器：</b>
+    1️⃣ CustomGlobalFilter
+       • ONNX Runtime推理
+       • Isolation Forest
+    2️⃣ RateLimiter
+       • Redis令牌桶
+       • 分布式限流
+    3️⃣ ApiGlobalFilter
+       • HMAC-SHA256签名
+       • 防重放攻击
+    ────────────────────
+    <b>性能指标：</b>
+    • 吞吐量: ≥10000 QPS
+    • P95延迟: <50ms
+end note
+
+note bottom of springboot
+    <b>后端技术选型：</b>
+    ════════════════════════
+    <b>Spring Boot 2.7</b>
+    • 自动配置
+    • 嵌入式Tomcat
+    • Actuator监控
+    ────────────────────
+    <b>MyBatis Plus</b>
+    • 代码生成器
+    • 分页插件
+    • 逻辑删除
+    ────────────────────
+    <b>Dubbo 3.0</b>
+    • 服务治理
+    • 负载均衡
+    • 熔断降级
+    ────────────────────
+    <b>Redisson</b>
+    • 分布式锁
+    • 分布式限流器
+    • 布隆过滤器
+end note
+
+note bottom of flask
+    <b>Python技术选型：</b>
+    ════════════════════════
+    <b>Flask</b>
+    • 轻量级Web框架
+    • RESTful API
+    ────────────────────
+    <b>时间序列预测：</b>
+    • Prophet（季节性）
+    • LSTM（深度学习）
+    • ARIMA（统计模型）
+    • Ensemble（集成）
+    ────────────────────
+    <b>模型部署：</b>
+    • ONNX格式导出
+    • 跨平台推理
+    • 模型版本管理
+    ────────────────────
+    <b>数据处理：</b>
+    • Pandas数据清洗
+    • NumPy数值计算
+    • Scikit-learn特征工程
+end note
+
+note bottom of nacos
+    <b>中间件技术选型：</b>
+    ════════════════════════
+    <b>Nacos</b>
+    • 服务注册与发现
+    • 动态配置管理
+    • 集群模式（3节点）
+    ────────────────────
+    <b>Redis</b>
+    • 缓存（接口列表、用户信息）
+    • 限流（令牌桶算法）
+    • Session存储
+    • Nonce防重放
+    ────────────────────
+    <b>MySQL</b>
+    • InnoDB引擎
+    • 主从复制（读写分离）
+    • 分库分表（ShardingSphere）
+    ────────────────────
+    <b>Elasticsearch</b>
+    • 全文搜索（中文分词）
+    • 日志分析
+    • Canal实时同步
+    ────────────────────
+    <b>RabbitMQ</b>
+    • 路由更新通知
+    • 调用日志采集
+    • 补偿消息队列
+end note
+
+legend bottom left
+    <b>技术架构特点</b>
+    ═══════════════════════════
+    <b>前端：</b>
+    ✅ React 18 + Umi 4
+    ✅ Ant Design Pro企业级UI
+    ✅ ECharts数据可视化
+    ───────────────────────
+    <b>网关：</b>
+    ✅ Spring Cloud Gateway响应式
+    ✅ ONNX模型风控检测
+    ✅ Redis分布式限流
+    ───────────────────────
+    <b>后端：</b>
+    ✅ Spring Boot微服务
+    ✅ Dubbo 3.0 RPC
+    ✅ MyBatis Plus持久化
+    ───────────────────────
+    <b>AI预测：</b>
+    ✅ Python Flask服务
+    ✅ 4种时间序列模型
+    ✅ ONNX跨平台部署
+    ───────────────────────
+    <b>中间件：</b>
+    ✅ Nacos服务治理
+    ✅ Redis高性能缓存
+    ✅ MySQL主从复制
+    ✅ Elasticsearch全文搜索
+    ✅ RabbitMQ消息队列
+    ───────────────────────
+    <b>DevOps：</b>
+    ✅ Docker容器化
+    ✅ K8s编排
+    ✅ CI/CD自动化
+    ✅ Prometheus监控
+endlegend
+
+@enduml
+

@@ -1,0 +1,318 @@
+@startuml 系统功能架构图
+
+!define MODULE_COLOR #E3F2FD
+!define SUB_MODULE_COLOR #FFF9C4
+!define FUNCTION_COLOR #E8F5E9
+
+skinparam rectangle {
+    BorderColor #333333
+    FontSize 13
+    Shadowing false
+}
+
+skinparam linetype ortho
+
+title API接口开放平台 - 系统功能架构图
+
+' ========== 顶层系统 ==========
+rectangle "API接口开放平台" as system #LightBlue {
+}
+
+' ========== 一级功能模块 ==========
+rectangle "用户管理模块" as user_module MODULE_COLOR
+rectangle "接口管理模块" as api_module MODULE_COLOR
+rectangle "接口调用模块" as invoke_module MODULE_COLOR
+rectangle "数据统计模块" as stats_module MODULE_COLOR
+rectangle "流量预测模块" as forecast_module MODULE_COLOR
+rectangle "系统管理模块" as sys_module MODULE_COLOR
+
+' ========== 二级功能模块 - 用户管理 ==========
+rectangle "用户认证" as user_auth SUB_MODULE_COLOR
+rectangle "用户信息" as user_info SUB_MODULE_COLOR
+rectangle "密钥管理" as key_mgmt SUB_MODULE_COLOR
+rectangle "权限管理" as permission SUB_MODULE_COLOR
+
+' ========== 三级功能 - 用户管理 ==========
+rectangle "用户注册" as func_register FUNCTION_COLOR
+rectangle "用户登录" as func_login FUNCTION_COLOR
+rectangle "用户注销" as func_logout FUNCTION_COLOR
+rectangle "找回密码" as func_reset FUNCTION_COLOR
+
+rectangle "查看信息" as func_view_info FUNCTION_COLOR
+rectangle "修改信息" as func_edit_info FUNCTION_COLOR
+rectangle "修改密码" as func_change_pwd FUNCTION_COLOR
+rectangle "头像上传" as func_avatar FUNCTION_COLOR
+
+rectangle "生成密钥" as func_gen_key FUNCTION_COLOR
+rectangle "刷新密钥" as func_refresh_key FUNCTION_COLOR
+rectangle "查看密钥" as func_view_key FUNCTION_COLOR
+rectangle "密钥加密" as func_encrypt_key FUNCTION_COLOR
+
+rectangle "角色分配" as func_role FUNCTION_COLOR
+rectangle "权限控制" as func_access FUNCTION_COLOR
+rectangle "操作审计" as func_audit FUNCTION_COLOR
+
+' ========== 二级功能模块 - 接口管理 ==========
+rectangle "接口信息" as api_info SUB_MODULE_COLOR
+rectangle "接口上下线" as api_status SUB_MODULE_COLOR
+rectangle "接口测试" as api_test SUB_MODULE_COLOR
+rectangle "接口文档" as api_doc SUB_MODULE_COLOR
+
+' ========== 三级功能 - 接口管理 ==========
+rectangle "创建接口" as func_create_api FUNCTION_COLOR
+rectangle "编辑接口" as func_edit_api FUNCTION_COLOR
+rectangle "删除接口" as func_delete_api FUNCTION_COLOR
+rectangle "查询接口" as func_query_api FUNCTION_COLOR
+
+rectangle "接口上线" as func_online FUNCTION_COLOR
+rectangle "接口下线" as func_offline FUNCTION_COLOR
+rectangle "状态监控" as func_monitor FUNCTION_COLOR
+
+rectangle "在线测试" as func_test_online FUNCTION_COLOR
+rectangle "参数验证" as func_validate FUNCTION_COLOR
+rectangle "结果展示" as func_result FUNCTION_COLOR
+
+rectangle "文档生成" as func_gen_doc FUNCTION_COLOR
+rectangle "示例代码" as func_example FUNCTION_COLOR
+rectangle "SDK下载" as func_sdk FUNCTION_COLOR
+
+' ========== 二级功能模块 - 接口调用 ==========
+rectangle "调用认证" as invoke_auth SUB_MODULE_COLOR
+rectangle "调用处理" as invoke_process SUB_MODULE_COLOR
+rectangle "调用限流" as invoke_limit SUB_MODULE_COLOR
+rectangle "调用监控" as invoke_monitor SUB_MODULE_COLOR
+
+' ========== 三级功能 - 接口调用 ==========
+rectangle "签名验证" as func_sign FUNCTION_COLOR
+rectangle "防重放" as func_replay FUNCTION_COLOR
+rectangle "时间戳验证" as func_timestamp FUNCTION_COLOR
+
+rectangle "请求路由" as func_route FUNCTION_COLOR
+rectangle "负载均衡" as func_balance FUNCTION_COLOR
+rectangle "熔断降级" as func_circuit FUNCTION_COLOR
+
+rectangle "限流控制" as func_ratelimit FUNCTION_COLOR
+rectangle "风控检测" as func_risk FUNCTION_COLOR
+rectangle "黑白名单" as func_blacklist FUNCTION_COLOR
+
+rectangle "调用日志" as func_log FUNCTION_COLOR
+rectangle "性能监控" as func_perf FUNCTION_COLOR
+rectangle "异常告警" as func_alert FUNCTION_COLOR
+
+' ========== 二级功能模块 - 数据统计 ==========
+rectangle "调用统计" as stats_invoke SUB_MODULE_COLOR
+rectangle "接口排行" as stats_rank SUB_MODULE_COLOR
+rectangle "数据分析" as stats_analysis SUB_MODULE_COLOR
+rectangle "报表导出" as stats_export SUB_MODULE_COLOR
+
+' ========== 三级功能 - 数据统计 ==========
+rectangle "个人统计" as func_my_stats FUNCTION_COLOR
+rectangle "接口统计" as func_api_stats FUNCTION_COLOR
+rectangle "用户统计" as func_user_stats FUNCTION_COLOR
+
+rectangle "调用TOP榜" as func_top_invoke FUNCTION_COLOR
+rectangle "热门接口" as func_hot_api FUNCTION_COLOR
+rectangle "活跃用户" as func_active_user FUNCTION_COLOR
+
+rectangle "趋势分析" as func_trend FUNCTION_COLOR
+rectangle "成功率分析" as func_success FUNCTION_COLOR
+rectangle "耗时分析" as func_latency FUNCTION_COLOR
+
+rectangle "Excel导出" as func_excel FUNCTION_COLOR
+rectangle "PDF报表" as func_pdf FUNCTION_COLOR
+rectangle "数据备份" as func_backup FUNCTION_COLOR
+
+' ========== 二级功能模块 - 流量预测 ==========
+rectangle "预测模型" as forecast_model SUB_MODULE_COLOR
+rectangle "预测展示" as forecast_display SUB_MODULE_COLOR
+rectangle "预测分析" as forecast_analysis SUB_MODULE_COLOR
+rectangle "资源调度" as forecast_schedule SUB_MODULE_COLOR
+
+' ========== 三级功能 - 流量预测 ==========
+rectangle "Prophet模型" as func_prophet FUNCTION_COLOR
+rectangle "LSTM模型" as func_lstm FUNCTION_COLOR
+rectangle "ARIMA模型" as func_arima FUNCTION_COLOR
+rectangle "Ensemble集成" as func_ensemble FUNCTION_COLOR
+
+rectangle "预测图表" as func_chart FUNCTION_COLOR
+rectangle "置信区间" as func_confidence FUNCTION_COLOR
+rectangle "历史对比" as func_compare FUNCTION_COLOR
+
+rectangle "准确度评估" as func_accuracy FUNCTION_COLOR
+rectangle "实时监控" as func_realtime FUNCTION_COLOR
+rectangle "偏差分析" as func_deviation FUNCTION_COLOR
+
+rectangle "扩缩容建议" as func_scaling FUNCTION_COLOR
+rectangle "告警触发" as func_trigger FUNCTION_COLOR
+rectangle "自动调度" as func_auto FUNCTION_COLOR
+
+' ========== 二级功能模块 - 系统管理 ==========
+rectangle "配置管理" as sys_config SUB_MODULE_COLOR
+rectangle "日志管理" as sys_log SUB_MODULE_COLOR
+rectangle "监控运维" as sys_ops SUB_MODULE_COLOR
+rectangle "数据管理" as sys_data SUB_MODULE_COLOR
+
+' ========== 三级功能 - 系统管理 ==========
+rectangle "系统配置" as func_sys_config FUNCTION_COLOR
+rectangle "参数设置" as func_param FUNCTION_COLOR
+rectangle "缓存管理" as func_cache FUNCTION_COLOR
+
+rectangle "操作日志" as func_op_log FUNCTION_COLOR
+rectangle "错误日志" as func_error_log FUNCTION_COLOR
+rectangle "访问日志" as func_access_log FUNCTION_COLOR
+
+rectangle "性能监控" as func_monitor_perf FUNCTION_COLOR
+rectangle "服务监控" as func_monitor_service FUNCTION_COLOR
+rectangle "告警管理" as func_alert_mgmt FUNCTION_COLOR
+
+rectangle "数据库管理" as func_db FUNCTION_COLOR
+rectangle "缓存清理" as func_clear_cache FUNCTION_COLOR
+rectangle "数据同步" as func_sync FUNCTION_COLOR
+
+' ========== 连接关系 - 顶层到一级模块 ==========
+system -down-> user_module
+system -down-> api_module
+system -down-> invoke_module
+system -down-> stats_module
+system -down-> forecast_module
+system -down-> sys_module
+
+' ========== 用户管理模块连接 ==========
+user_module -down-> user_auth
+user_module -down-> user_info
+user_module -down-> key_mgmt
+user_module -down-> permission
+
+user_auth -down-> func_register
+user_auth -down-> func_login
+user_auth -down-> func_logout
+user_auth -down-> func_reset
+
+user_info -down-> func_view_info
+user_info -down-> func_edit_info
+user_info -down-> func_change_pwd
+user_info -down-> func_avatar
+
+key_mgmt -down-> func_gen_key
+key_mgmt -down-> func_refresh_key
+key_mgmt -down-> func_view_key
+key_mgmt -down-> func_encrypt_key
+
+permission -down-> func_role
+permission -down-> func_access
+permission -down-> func_audit
+
+' ========== 接口管理模块连接 ==========
+api_module -down-> api_info
+api_module -down-> api_status
+api_module -down-> api_test
+api_module -down-> api_doc
+
+api_info -down-> func_create_api
+api_info -down-> func_edit_api
+api_info -down-> func_delete_api
+api_info -down-> func_query_api
+
+api_status -down-> func_online
+api_status -down-> func_offline
+api_status -down-> func_monitor
+
+api_test -down-> func_test_online
+api_test -down-> func_validate
+api_test -down-> func_result
+
+api_doc -down-> func_gen_doc
+api_doc -down-> func_example
+api_doc -down-> func_sdk
+
+' ========== 接口调用模块连接 ==========
+invoke_module -down-> invoke_auth
+invoke_module -down-> invoke_process
+invoke_module -down-> invoke_limit
+invoke_module -down-> invoke_monitor
+
+invoke_auth -down-> func_sign
+invoke_auth -down-> func_replay
+invoke_auth -down-> func_timestamp
+
+invoke_process -down-> func_route
+invoke_process -down-> func_balance
+invoke_process -down-> func_circuit
+
+invoke_limit -down-> func_ratelimit
+invoke_limit -down-> func_risk
+invoke_limit -down-> func_blacklist
+
+invoke_monitor -down-> func_log
+invoke_monitor -down-> func_perf
+invoke_monitor -down-> func_alert
+
+' ========== 数据统计模块连接 ==========
+stats_module -down-> stats_invoke
+stats_module -down-> stats_rank
+stats_module -down-> stats_analysis
+stats_module -down-> stats_export
+
+stats_invoke -down-> func_my_stats
+stats_invoke -down-> func_api_stats
+stats_invoke -down-> func_user_stats
+
+stats_rank -down-> func_top_invoke
+stats_rank -down-> func_hot_api
+stats_rank -down-> func_active_user
+
+stats_analysis -down-> func_trend
+stats_analysis -down-> func_success
+stats_analysis -down-> func_latency
+
+stats_export -down-> func_excel
+stats_export -down-> func_pdf
+stats_export -down-> func_backup
+
+' ========== 流量预测模块连接 ==========
+forecast_module -down-> forecast_model
+forecast_module -down-> forecast_display
+forecast_module -down-> forecast_analysis
+forecast_module -down-> forecast_schedule
+
+forecast_model -down-> func_prophet
+forecast_model -down-> func_lstm
+forecast_model -down-> func_arima
+forecast_model -down-> func_ensemble
+
+forecast_display -down-> func_chart
+forecast_display -down-> func_confidence
+forecast_display -down-> func_compare
+
+forecast_analysis -down-> func_accuracy
+forecast_analysis -down-> func_realtime
+forecast_analysis -down-> func_deviation
+
+forecast_schedule -down-> func_scaling
+forecast_schedule -down-> func_trigger
+forecast_schedule -down-> func_auto
+
+' ========== 系统管理模块连接 ==========
+sys_module -down-> sys_config
+sys_module -down-> sys_log
+sys_module -down-> sys_ops
+sys_module -down-> sys_data
+
+sys_config -down-> func_sys_config
+sys_config -down-> func_param
+sys_config -down-> func_cache
+
+sys_log -down-> func_op_log
+sys_log -down-> func_error_log
+sys_log -down-> func_access_log
+
+sys_ops -down-> func_monitor_perf
+sys_ops -down-> func_monitor_service
+sys_ops -down-> func_alert_mgmt
+
+sys_data -down-> func_db
+sys_data -down-> func_clear_cache
+sys_data -down-> func_sync
+
+@enduml
+

@@ -3,7 +3,7 @@ package com.api.common.constant;
 /**
  * 通用常量
  *
- * @author yupi
+ * @author cui
  */
 public interface CommonConstant {
 

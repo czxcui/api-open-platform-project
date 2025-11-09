@@ -22,6 +22,8 @@ public class UserVO implements Serializable {
      */
     private String userName;
 
+    private String email;
+
     /**
      * 账号
      */

@@ -8,6 +8,7 @@ import com.api.common.model.entity.InterfaceInfo;
 import com.api.common.model.entity.User;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.cui.project.annotation.AuthCheck;
+import com.cui.project.constant.UserConstant;
 import com.cui.project.service.InterfaceInfoService;
 import com.cui.project.service.UserService;
 import com.cui.project.exception.BusinessException;
@@ -78,11 +79,12 @@ public class RecommendController {
 
     /** 收藏/取消收藏 */
     @PostMapping("/favorite/toggle")
-    public String toggleFavorite(@RequestBody Map<String,Object> body){
+    @AuthCheck(anyRole = {UserConstant.ADMIN_ROLE,UserConstant.DEFAULT_ROLE})
+    public BaseResponse<String> toggleFavorite(@RequestBody Map<String,Object> body){
         Long userId = Long.valueOf(body.get("userId").toString());
         Long interfaceId = Long.valueOf(body.get("interfaceId").toString());
         boolean enable = Boolean.parseBoolean(body.get("enable").toString());
         recommendService.favorite(userId, interfaceId, enable);
-        return "ok";
+        return ResultUtils.success("ok");
     }
 }

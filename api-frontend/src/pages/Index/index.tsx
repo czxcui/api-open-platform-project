@@ -200,7 +200,7 @@ const Index: React.FC = () => {
                           <Badge count={99} overflowCount={10}>
                             <img
                               alt="avatar"
-                              src="https://youke1.picui.cn/s1/2025/09/09/68bfbaea1d431.png"
+                              src="https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg"
                               style={imgStyle}
                             />
                           </Badge>

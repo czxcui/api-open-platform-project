@@ -2,69 +2,75 @@ import {
   PageContainer,
 } from '@ant-design/pro-components';
 import '@umijs/max';
-import ReactECharts from 'echarts-for-react';
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
-import {message} from "antd";
-import {listTopInvokeInterfaceUsingGet} from "@/services/api-backend/analysisController";
+import {Card, Col, message, Row} from "antd";
+import {TopInvoke} from "@/components/analysis/topInvoke";
+import {TrafficForecastChart} from "@/components/analysis/trafficForecastChart";
+import {RealtimeTraffic} from "@/components/analysis/realtimeTraffic";
+import {TrafficSummary} from "@/components/analysis/trafficSummary";
+import {getInterfaceNamesUsingGet} from "@/services/api-backend/interfaceInfoController";
+import {storage} from "@/utils/storage";
+import {LocalStorageKeys} from "@/contants/LocalStorageKeys";
+import {TTL} from "@/contants/CommonContatns";
 
 
 const InterfaceInfoAnalysis: React.FC = () => {
+  const [data,setData]=useState<{id: number, name: string}[]>([])
 
-  const [data, setData] = useState<API.InterfaceInfoVO[]>([])
-  const [loading, setLoading] = useState<boolean>(true)
-  useEffect(() => {
+
+  const loadData=async ()=>{
     try {
-      listTopInvokeInterfaceUsingGet().then(res=>{
-        if(res.data){
-          setData(res.data)
-        }
-      })
+      const key=LocalStorageKeys.INTERFACE_NAMES
 
-    } catch (error) {
-
-      message.error('修改失败');
-
-    }
-  },[])
-  const chartData=data.map(item=>{
-    return {
-      value:item.totalNum,
-      name:item.name
-    }
-  })
-  const option = {
-    title: {
-      text: 'Top3调用次数最多的接口',
-      left: 'center'
-    },
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left'
-    },
-    series: [
-      {
-        name: 'Access From',
-        type: 'pie',
-        radius: '50%',
-        data:chartData,
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        }
+      const storageData=storage.get<{id: number, name: string}[]>(key)
+      if(storageData){
+        setData(storageData)
+        return
       }
-    ]
-  };
+      const {data:response} =await getInterfaceNamesUsingGet()
+      if(response&&response?.length>0){
+        const items=response.map(i=>(
+          {
+            id: i.id!,
+            name: i.name!
+          }
+        ))
+        setData(items)
+        storage.set(key,items,TTL.ONE_DAY)
+      }
+    }catch (e){
+      message.error("接口信息获取失败，",e)
+    }
+  }
+  useEffect(() => {
+    loadData()
+  }, []);
 
   return (
     <PageContainer>
-      <ReactECharts loadingOption={{showLoading: loading}} option={option}/>
+      <Row gutter={[16, 16]} justify="space-between">
+        <Col  span={24}>
+          <Card bordered={false}>
+            <TopInvoke/>
+          </Card>
+        </Col>
+        <Col  span={24}>
+          <Card title={"接口流量预测"} bordered={false}>
+            <TrafficForecastChart infoVo={data}/>
+          </Card>
+        </Col>
+        <Col  span={24}>
+          <Card title={"实时流量监控数据（最近1小时）"} bordered={false}>
+            <RealtimeTraffic infoVo={data}/>
+          </Card>
+        </Col>
+        <Col  span={24}>
+          <Card title={"指定接口流量统计摘要"} bordered={false}>
+            <TrafficSummary infoVo={data}/>
+          </Card>
+        </Col>
+      </Row>
     </PageContainer>
   );
 };

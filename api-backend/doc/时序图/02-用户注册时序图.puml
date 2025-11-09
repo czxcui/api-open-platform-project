@@ -1,0 +1,83 @@
+@startuml 用户注册时序图
+
+skinparam backgroundColor #FEFEFE
+skinparam sequenceParticipant {
+    BackgroundColor #E8F5E9
+    BorderColor #388E3C
+}
+
+title API接口开放平台 - 用户注册时序图
+
+actor User as "用户"
+participant "注册页面" as RegisterPage
+participant "后端服务\n(UserController)" as Backend
+participant "数据库\n(MySQL)" as DB
+
+autonumber
+
+== 注册流程 ==
+
+User -> RegisterPage : 输入账号、密码、确认密码
+activate RegisterPage
+
+RegisterPage -> RegisterPage : 前端验证\n• 密码一致性\n• 密码长度
+note right
+  前端校验规则：
+  • 账号长度 4-16位
+  • 密码长度 8-20位
+  • 两次密码一致
+end note
+
+RegisterPage -> Backend : POST /user/register\n{account, password, checkPassword}
+activate Backend
+
+Backend -> Backend : 后端参数验证
+note right
+  • 账号不能为空
+  • 密码 ≥ 8位
+  • 两次密码一致
+  • 账号格式合法
+end note
+
+Backend -> DB : 检查账号是否存在\nSELECT COUNT(*) FROM user\nWHERE account = ?
+activate DB
+DB --> Backend : 返回查询结果
+deactivate DB
+
+alt 账号已存在
+    Backend --> RegisterPage : 返回错误\n{"code": 40000, "msg": "账号已被注册"}
+    RegisterPage --> User : 提示"账号已被注册"
+    deactivate Backend
+    deactivate RegisterPage
+else 账号不存在
+    Backend -> Backend : 密码加密\npasswordHash = BCrypt.hashpw(password, BCrypt.gensalt())
+    
+    Backend -> Backend : 生成密钥对\naccessKey = UUID.randomUUID()\nsecretKey = UUID.randomUUID()
+    note right
+      密钥生成规则：
+      • AccessKey: UUID格式
+      • SecretKey: UUID格式
+      • 保证全局唯一性
+    end note
+    
+    Backend -> DB : 插入用户记录\nINSERT INTO user\n(account, password, accessKey, secretKey,\n createTime, updateTime)\nVALUES (?, ?, ?, ?, NOW(), NOW())
+    activate DB
+    DB --> Backend : 返回插入结果\nuser_id
+    deactivate DB
+    
+    Backend -> DB : 初始化调用次数\nINSERT INTO user_interface_info\n(userId, totalNum, leftNum)\nVALUES (?, 0, 100)
+    activate DB
+    DB --> Backend : 插入成功
+    deactivate DB
+    
+    Backend --> RegisterPage : 返回成功\n{"code": 0, "data": {\n  "userId": xxx,\n  "accessKey": "xxx"\n}}
+    deactivate Backend
+    
+    RegisterPage --> User : 提示"注册成功"并自动登录
+    deactivate RegisterPage
+    
+    RegisterPage -> User : 跳转到首页
+end
+
+@enduml
+
