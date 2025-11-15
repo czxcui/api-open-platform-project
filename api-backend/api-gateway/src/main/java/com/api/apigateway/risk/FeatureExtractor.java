@@ -1,7 +1,5 @@
 package com.api.apigateway.risk;
 
-import java.util.regex.Pattern;
-
 /**
  * 特征提取
  * 运行逻辑：把请求上下文 + 时序统计转换为稳定的数值特征，供模型与规则使用。

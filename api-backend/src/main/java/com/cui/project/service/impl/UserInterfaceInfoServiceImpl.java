@@ -6,7 +6,7 @@ import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 
 import com.api.common.common.ErrorCode;
-import com.cui.project.constant.RedisLimiterConstant;
+import com.cui.project.constant.RedisConstant;
 import com.cui.project.exception.BusinessException;
 import com.cui.project.mapper.UserInterfaceInfoMapper;
 import com.cui.project.service.UserInterfaceInfoService;
@@ -75,7 +75,7 @@ public class UserInterfaceInfoServiceImpl extends ServiceImpl<UserInterfaceInfoM
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
         //分布式锁
-        String lockKey=String.format(RedisLimiterConstant.USER_INTERFACEINFO_INVOKECOUNT,userId,interfaceInfoId);
+        String lockKey=String.format(RedisConstant.USER_INTERFACEINFO_INVOKECOUNT,userId,interfaceInfoId);
         RLock lock = redissonClient.getLock(lockKey);
         try {
             int waitTime=5;

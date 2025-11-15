@@ -1,15 +1,15 @@
 import {
-  ProColumns, ModalForm, ProFormInstance,
+  ModalForm,
+  ProColumns,
   ProForm,
-
+  ProFormInstance,
   ProFormSelect,
   ProFormText,
   ProFormTextArea
 } from '@ant-design/pro-components';
-import {PlusOutlined} from '@ant-design/icons';
 import '@umijs/max';
-import {Modal, Button, Form, message} from 'antd';
-import React, {useEffect, useRef} from 'react';
+import {Form} from 'antd';
+import React, {useEffect} from 'react';
 
 export type Props = {
   columns: ProColumns<API.InterfaceInfo>[];
@@ -28,6 +28,7 @@ type InterfaceInfo = {
   responseHeader: string;
   requestParams: string;
   method: string;
+  free:string;
 }
 
 const UpdateModal: React.FC<Props> = (props) => {
@@ -41,7 +42,11 @@ const UpdateModal: React.FC<Props> = (props) => {
 
   useEffect(() => {
     if (values) {
-      form.setFieldsValue(values); // 动态更新表单值
+
+      form.setFieldsValue({
+        ...values,
+        free:values.free
+      }); // 动态更新表单值
     }
   }, [values]);
   return (
@@ -50,7 +55,6 @@ const UpdateModal: React.FC<Props> = (props) => {
       title="上传接口"
       open={visible}
       form={form}
-      c
       autoFocusFirstInput
       modalProps={{
         destroyOnClose: true,
@@ -242,9 +246,27 @@ const UpdateModal: React.FC<Props> = (props) => {
             {required: true, message: '请求方法必填项'},
           ]}
         />
+        <ProFormSelect
+          request={async () => [
+            {
+              value: 0,
+              label: '免费',
+            },
+            {
+              value: 1,
+              label: '付费',
+            },
+          ]}
+          initialValue={"0"}
+          width="xs"
+          name="free"
+          label="是否付费"
+          rules={[
+            {required: true, message: '是否付费必填项'},
+          ]}
+        />
 
       </ProForm.Group>
-
     </ModalForm>
 
   );

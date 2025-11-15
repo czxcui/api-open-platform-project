@@ -156,6 +156,11 @@ declare namespace API {
     size?: number;
   };
 
+  type getInterfaceNamesUsingGETParams = {
+    /** type */
+    type: number;
+  };
+
   type getPostByIdUsingGETParams = {
     /** id */
     id?: number;
@@ -164,6 +169,8 @@ declare namespace API {
   type getRealtimeTrafficUsingGETParams = {
     /** interfaceId */
     interfaceId?: number;
+    /** type */
+    type: number;
   };
 
   type getTopForecastInterfacesUsingGETParams = {
@@ -171,6 +178,13 @@ declare namespace API {
     topN?: number;
     /** hours */
     hours?: number;
+    /** type */
+    type: number;
+  };
+
+  type getTrafficForecastChartUsingPOSTParams = {
+    /** type */
+    type: number;
   };
 
   type getTrafficSummaryUsingGETParams = {
@@ -178,6 +192,8 @@ declare namespace API {
     interfaceId: number;
     /** days */
     days?: number;
+    /** type */
+    type: number;
   };
 
   type getUserByIdUsingGETParams = {
@@ -197,6 +213,7 @@ declare namespace API {
   type InterfaceInfo = {
     createTime?: string;
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;
@@ -216,6 +233,7 @@ declare namespace API {
 
   type InterfaceInfoAddRequest = {
     description?: string;
+    free?: number;
     host?: string;
     imageUrl?: string;
     method?: string;
@@ -262,6 +280,7 @@ declare namespace API {
 
   type InterfaceInfoRandVO = {
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     method?: string;
@@ -274,6 +293,7 @@ declare namespace API {
 
   type InterfaceInfoUpdateRequest = {
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;
@@ -289,10 +309,12 @@ declare namespace API {
   type InterfaceInfoVO = {
     createTime?: string;
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;
     isDelete?: number;
+    liked?: number;
     method?: string;
     name?: string;
     requestHeader?: string;
@@ -310,6 +332,7 @@ declare namespace API {
   type listInterfaceInfoByPageUsingGETParams = {
     current?: number;
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;
@@ -358,6 +381,7 @@ declare namespace API {
   type listInterfaceInfoUsingGETParams = {
     current?: number;
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;
@@ -409,6 +433,13 @@ declare namespace API {
     sortField?: string;
     sortOrder?: string;
     userId?: number;
+  };
+
+  type listTopInvokeInterfaceUsingGETParams = {
+    /** size */
+    size?: number;
+    /** type */
+    type: number;
   };
 
   type listUserByPageUsingGETParams = {
@@ -685,6 +716,7 @@ declare namespace API {
   type searchListInterfaceInfoByPageUsingGETParams = {
     current?: number;
     description?: string;
+    free?: number;
     host?: string;
     id?: number;
     imageUrl?: string;

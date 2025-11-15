@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cui.project.mapper.UserInterfaceTrafficForecastMapper">
+
+    <resultMap id="BaseResultMap" type="com.cui.project.model.entity.UserInterfaceTrafficForecast">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="interfaceInfoId" column="interface_info_id" jdbcType="BIGINT"/>
+            <result property="forecastTime" column="forecast_time" jdbcType="TIMESTAMP"/>
+            <result property="forecastRequestCount" column="forecast_request_count" jdbcType="INTEGER"/>
+            <result property="confidenceLower" column="confidence_lower" jdbcType="INTEGER"/>
+            <result property="confidenceUpper" column="confidence_upper" jdbcType="INTEGER"/>
+            <result property="modelType" column="model_type" jdbcType="VARCHAR"/>
+            <result property="modelVersion" column="model_version" jdbcType="VARCHAR"/>
+            <result property="accuracyScore" column="accuracy_score" jdbcType="DECIMAL"/>
+            <result property="createdAt" column="created_at" jdbcType="TIMESTAMP"/>
+            <result property="forecastDate" column="forecast_date" jdbcType="DATE"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,interface_info_id,forecast_time,
+        forecast_request_count,confidence_lower,confidence_upper,
+        model_type,model_version,accuracy_score,
+        created_at,forecast_date,user_id
+    </sql>
+</mapper>

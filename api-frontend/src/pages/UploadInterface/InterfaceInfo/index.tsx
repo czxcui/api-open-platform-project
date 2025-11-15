@@ -351,6 +351,20 @@ const TableList: React.FC = () => {
       },
     },
     {
+      title: '是否付费',
+      dataIndex: 'free',
+      valueEnum: {
+        0: {
+          text: '免费',
+          status: 'Success',
+        },
+        1: {
+          text: '付费',
+          status: 'Processing',
+        },
+      },
+    },
+    {
       title: '创建时间',
       dataIndex: 'createTime',
       valueType: 'dateTime',

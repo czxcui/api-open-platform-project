@@ -20,6 +20,10 @@ public interface InterfaceInfoMapper extends BaseMapper<InterfaceInfo> {
 
     List<InterfaceInfoRandVO> rand(@Param("ids") List<Long> ids);
 
+
+    List<InterfaceInfo> getTags(Long userId);
+
+    List<Long> byUseInterfaceId(Long userId);
 }
 
 

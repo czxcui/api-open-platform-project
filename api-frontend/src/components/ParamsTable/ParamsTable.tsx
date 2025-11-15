@@ -1,6 +1,6 @@
 import {ProColumns,} from '@ant-design/pro-components';
 import '@umijs/max';
-import {Table, Button, Form, GetRef, InputRef, TableProps, Popconfirm, Input} from 'antd';
+import {Button, Form, GetRef, Input, InputRef, Popconfirm, Table} from 'antd';
 import React, {useContext, useEffect, useRef, useState} from 'react';
 import ThrottledButton from "@/components/ThrottledButton";
 

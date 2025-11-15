@@ -16,7 +16,9 @@ import java.util.List;
 public interface UserInterfaceInfoMapper extends BaseMapper<UserInterfaceInfo> {
 
     //select interfaceInfoId, sum(totalNum) as totalNum from user_interface_info group by interfaceInfoId order by totalNum desc limit 3;
-    List<UserInterfaceInfo> listTopInvokeInterface(int limit);
+    List<UserInterfaceInfo> listTopInvokeInterface(Integer limit,Long userId);
+
+
 }
 
 

@@ -293,7 +293,7 @@ const InterfaceInfoIndex: React.FC = () => {
     <PageContainer title={'查看接口文档'}>
 
 
-      <Badge.Ribbon text="免费" color="green" style={badgeRibbon}>
+      <Badge.Ribbon text={data?.free===0?"免费":"付费"} color={data?.free===0?"green":"purple"} style={badgeRibbon}>
         <Card>
           {data ? (
             <>

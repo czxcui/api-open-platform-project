@@ -7,6 +7,7 @@ import {Link} from "@umijs/max";
 import {history} from '@@/exports';
 import {RightCircleFilled, PartitionOutlined, ShopOutlined} from "@ant-design/icons";
 import {listUsingGet} from "@/services/api-backend/recommendController";
+import SeamlessScroll from "@/components/SeamlessScroll";
 
 export type Props = {
   onCancel: () => void;
@@ -26,7 +27,13 @@ const ScrollList: React.FC<Props> = (props) => {
     })
     try {
       if (res.code === 0) {
-        setList(res.data || [])
+        if(res.data.length<30){
+          const tmps=[...res.data,...res.data]
+          setList(tmps)
+        }else{
+          setList(res.data || [])
+        }
+
       }
     } catch (e) {
       message.error("查询失败，" + e.message)
@@ -61,8 +68,13 @@ const ScrollList: React.FC<Props> = (props) => {
           <div className="card-container">
 
             <div className={"tags-group-wrapper"}>
-              {
-                list.map(item => {
+              <SeamlessScroll
+                data={list}
+                direction="horizontal"
+                speed={30}
+                itemWidth={120}
+                hoverPause={false}
+                renderItem={(item) => {
                   const toInterfaceRoute = `/one/interface_info/${item.id}`
                   return <>
                     <div className="tags-icon-item" key={item.id}>
@@ -76,36 +88,11 @@ const ScrollList: React.FC<Props> = (props) => {
                         />
                       </Link>
                       <Button  onClick={() => history.push(toInterfaceRoute)}
-                              color="primary"
-                              variant="filled">{item.name}</Button>
+                               color="primary"
+                               variant="filled">{item.name}</Button>
                     </div>
                   </>
-                })
-              }
-              {
-                list.length !== 20 && list.map((item, index) => {
-                  const toInterfaceRoute = `/one/interface_info/${item.id}`
-                  return <>
-                    <div className="tags-icon-item">
-                      <span className={"dot"}>.{index}</span>
-
-                      <Link to={{
-                        pathname: toInterfaceRoute
-                      }}>
-                        <Avatar
-                          size={100}
-                          src={"https://img.88icon.com/download/jpg/20200917/b356eecbd7466587f2e405572bab885c_512_512.jpg!bg"}
-                        />
-                      </Link>
-                      <Tooltip className="ellipsis-text ellipsis-text-2" placement="top"
-                               title={item.name}>
-                        <Button onClick={() => history.push(toInterfaceRoute)} color="primary"
-                                variant="filled">{item.name}</Button>
-                      </Tooltip>
-                    </div>
-                  </>
-                })
-              }
+                }}/>
             </div>
 
           </div>

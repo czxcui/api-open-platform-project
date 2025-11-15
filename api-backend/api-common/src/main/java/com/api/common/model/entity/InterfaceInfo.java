@@ -75,6 +75,11 @@ public class InterfaceInfo implements Serializable {
     private Date updateTime;
 
     /**
+     * 是否免费（0-免费，1-付费）
+     */
+    private Integer free;
+
+    /**
      * 是否删除(0-未删, 1-已删)
      */
     @TableLogic

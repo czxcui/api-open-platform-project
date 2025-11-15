@@ -22,14 +22,16 @@
             <result property="createTime" column="createTime" jdbcType="TIMESTAMP"/>
             <result property="updateTime" column="updateTime" jdbcType="TIMESTAMP"/>
             <result property="isDelete" column="isDelete" jdbcType="TINYINT"/>
+            <result property="free" column="free" jdbcType="TINYINT"/>
     </resultMap>
 
     <sql id="Base_Column_List">
         id,name,description,
         url,requestHeader,responseHeader,requestParams
         status,method,userId,
-        createTime,updateTime,isDelete
+        createTime,updateTime,isDelete,
     </sql>
+
 
     <!-- ✅ 使用 MyBatis 参数绑定 -->
     <select id="rand" resultType="com.cui.project.model.vo.InterfaceInfoRandVO">
@@ -40,5 +42,19 @@
         </foreach>
         AND isDelete = 0
         AND status = 1
+    </select>
+    <select id="getTags" resultType="com.api.common.model.entity.InterfaceInfo">
+        SELECT DISTINCT ii.id, ii.name
+        FROM interface_info ii
+        INNER JOIN user_interface_info uii ON uii.interfaceInfoId = ii.id
+        WHERE ii.userId =#{userId}
+    </select>
+
+
+    <select id="byUseInterfaceId" resultType="java.lang.Long">
+        select DISTINCT ii.id from interface_info ii
+        INNER JOIN user_interface_info uii on uii.interfaceInfoId=ii.id
+        where ii.userId=#{userId}
+
     </select>
 </mapper>

@@ -27,11 +27,12 @@
         unique_users,unique_ips,created_at
     </sql>
     <select id="selectActiveInterfaceIds" resultType="java.lang.Long">
-        select DISTINCT  interface_info_id from interface_traffic_metrics
-        where interface_info_id in (
-            select id from interface_info
-            where status=1 and isDelete=0
-        )
+        select DISTINCT itm.interface_info_id
+        from interface_traffic_metrics itm
+                 inner join interface_info ii on itm.interface_info_id = ii.id
+        where ii.status = 1
+          and ii.isDelete = 0
+          and itm.time_bucket between #{startTime} and #{endTime}
     </select>
 
 </mapper>

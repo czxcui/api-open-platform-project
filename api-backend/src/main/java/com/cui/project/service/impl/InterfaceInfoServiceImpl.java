@@ -1,10 +1,7 @@
 package com.cui.project.service.impl;
 
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import cn.hutool.core.collection.CollUtil;
@@ -70,6 +67,7 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
 
     @Resource
     private UserMapper userMapper;
+
 
     @Override
     public void validInterfaceInfo(InterfaceInfo interfaceInfo, boolean add) {
@@ -187,7 +185,7 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
 //                    log.info("删除es中interfaceInfo 数据 {}", delete);
 //                }
             });
-
+            Collections.shuffle(resourceList);
             return  resourceList;
 
         }catch (Exception e){
@@ -306,6 +304,33 @@ public class InterfaceInfoServiceImpl extends ServiceImpl<InterfaceInfoMapper, I
         }
         page.setRecords(resourceList);
         return page;
+    }
+
+    @Override
+    public List<InterfaceInfo> getNames(Long userId) {
+        return this.baseMapper.getTags(userId);
+    }
+
+    /**
+     * 判断是否属于当前用户上传的接口
+     * @param userId
+     * @param interfaceId
+     * @return
+     */
+    @Override
+    public boolean isInfo(Long userId, Long interfaceId) {
+        LambdaQueryWrapper<InterfaceInfo> queryWrapper = new LambdaQueryWrapper<>();
+        queryWrapper.eq(InterfaceInfo::getId,interfaceId);
+        queryWrapper.eq(InterfaceInfo::getUserId,userId);
+
+        return this.baseMapper.exists(queryWrapper);
+    }
+
+    @Override
+    public List<Long> useInterfaceIds(Long userId) {
+
+
+        return this.baseMapper.byUseInterfaceId(userId);
     }
 }
 

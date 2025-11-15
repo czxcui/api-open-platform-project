@@ -1,16 +1,16 @@
-import React, {useEffect, useMemo, useRef, useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import {getRealtimeTrafficUsingGet} from "@/services/api-backend/trafficForecastController";
 import ReactECharts from "echarts-for-react";
-import {Button, Card, Col, Collapse, Form, InputNumber, message, Row, Select, Space} from "antd";
-import {token} from "@ant-design/pro-provider/lib/useStyle/token";
+import {Button, Card, Col, Form, message, Row, Select, Space} from "antd";
 
 
 export type Props = {
   infoVo: {id: number, name: string}[];
+  type?:number
 };
 
 export  const RealtimeTraffic:React.FC<Props>=(props)=>{
-  const {infoVo}=props
+  const {infoVo,type}=props
   const [interfaceNameList,setInterfaceNameList]=useState<{value: number, label: string}[]>([])
   const [data ,setData]=useState<API.TrafficForecastVo[]>([])
   const [loading,setLoading]=useState<boolean>(false)
@@ -25,9 +25,7 @@ export  const RealtimeTraffic:React.FC<Props>=(props)=>{
         value:item.id!,
         label:item.name
       }))
-      loadData(infoVo[0].id)
-      // 数据加载完成后设置表单默认值
-      formRef.setFieldsValue({ interfaceId: items[0]?.value })
+      loadData()
       setInterfaceNameList(items)
     }
   }, [infoVo]);
@@ -35,7 +33,7 @@ export  const RealtimeTraffic:React.FC<Props>=(props)=>{
     setLoading(true)
     try {
       const {data}=await getRealtimeTrafficUsingGet({
-        interfaceId:id||undefined
+        interfaceId:id||undefined,type
       })
 
       if(data){
@@ -125,7 +123,7 @@ export  const RealtimeTraffic:React.FC<Props>=(props)=>{
 
   const option = useMemo(() => {
     const { timeLabels, interfaces } = transformData;
-    console.log(interfaces)
+
     if (timeLabels.length === 0) {
       return {
         title: { text: '实时流量监控（最近1小时）', left: 'center' },
@@ -646,7 +644,6 @@ export  const RealtimeTraffic:React.FC<Props>=(props)=>{
           name="interfaceId"
         >
           <Select
-
             placeholder={"请选择接口（不选择则返回所有接口）"}
             allowClear
             style={{ width: 220 }}

@@ -4,7 +4,6 @@ import com.api.apiclientsdk.client.ApiClient;
 import com.api.apiclientsdk.model.InterfaceInfoInvokeParams;
 import com.api.common.alert.CommonAlertHelper;
 import com.api.common.common.*;
-import com.api.common.constant.RedisConstant;
 import com.api.common.model.dto.ServerDto;
 import com.api.common.model.entity.InterfaceInfo;
 import com.api.common.model.entity.User;
@@ -19,13 +18,12 @@ import com.cui.project.model.dto.interfaceInfo.InterfaceInfoAddRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoInvokeRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoQueryRequest;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoUpdateRequest;
-import com.cui.project.recommend.service.RecommendService;
 import com.cui.project.service.UserInterfaceInfoService;
 import com.google.gson.Gson;
 import com.cui.project.annotation.AuthCheck;
 import com.api.common.constant.CommonConstant;
 import com.cui.project.constant.PageConstants;
-import com.cui.project.constant.RedisLimiterConstant;
+import com.cui.project.constant.RedisConstant;
 import com.cui.project.exception.BusinessException;
 import com.cui.project.manager.RedisLimiterManager;
 import com.cui.project.model.enums.InterfaceInfoStatusEnum;
@@ -227,7 +225,7 @@ public class InterfaceInfoController {
         }
 
         //获取api网关地址
-        Object serverList = redisTemplate.opsForValue().get(RedisConstant.SERVER_IP_LIST_KEY);
+        Object serverList = redisTemplate.opsForValue().get(com.api.common.constant.RedisConstant.SERVER_IP_LIST_KEY);
         if(serverList==null){
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "网关服务器列表为空，请联系管理员");
         }
@@ -430,10 +428,21 @@ public class InterfaceInfoController {
 
         User user = userService.getLoginUser(request);
 
+        Long id = interfaceInfoInvokeRequest.getId();
+        InterfaceInfo oldInterfaceInfo = null;
+        if(id!=null&&id<=0)
+            oldInterfaceInfo=interfaceInfoService.getById(id);
+
         // 限流每分钟最多10次，一次一个令牌
-        String limiterKey=String.format(RedisLimiterConstant.INTERFACEINFO_INVOKEINTERFACEINFO,user.getId());
+        String limiterKey=String.format(RedisConstant.INTERFACEINFO_INVOKEINTERFACEINFO,user.getId());
         try {
-            redisLimiterManager.doRateLimit(limiterKey,10,1, RateIntervalUnit.SECONDS,1);
+            //付费免费测试3个小时只能测试100次，免费每秒10次
+            if(oldInterfaceInfo!=null&&oldInterfaceInfo.getFree().equals(InterfaceInfoStatusEnum.PAY.getValue())){
+                redisLimiterManager.doRateLimit(limiterKey,100,3, RateIntervalUnit.HOURS,1);
+            }else{
+                redisLimiterManager.doRateLimit(limiterKey,10,1, RateIntervalUnit.SECONDS,1);
+            }
+
         }catch (BusinessException e){
             //触发限流时发送告警
             if(e.getCode()==ErrorCode.TOO_MANY_REQUEST.getCode()){
@@ -445,11 +454,10 @@ public class InterfaceInfoController {
                 );
             }
         }
-
         // 获取api网关地址
         ServerDto gateway = getAvailableGateway();
 
-        InterfaceInfoInvokeParams params=buildInvokeParams(interfaceInfoInvokeRequest,user);
+        InterfaceInfoInvokeParams params=buildInvokeParams(interfaceInfoInvokeRequest,user,oldInterfaceInfo);
 
         // 调用接口
         String result = apiClient.request(
@@ -469,7 +477,7 @@ public class InterfaceInfoController {
 
     }
 
-    private InterfaceInfoInvokeParams buildInvokeParams(InterfaceInfoInvokeRequest interfaceInfoInvokeRequest, User user) {
+    private InterfaceInfoInvokeParams buildInvokeParams(InterfaceInfoInvokeRequest interfaceInfoInvokeRequest, User user,InterfaceInfo oldInterfaceInfo) {
         Long id = interfaceInfoInvokeRequest.getId();
         String userRequestParams = Optional.ofNullable(interfaceInfoInvokeRequest.getUserRequestParams()).orElse("");
 
@@ -478,9 +486,8 @@ public class InterfaceInfoController {
                 .secretKey(user.getSecretKey());
 
         //todo 调用接口和测试接口要进行分开，因为有的接口是免费的和付费的，付费的接口会提供测试接口
-        if (!(id == null || interfaceInfoInvokeRequest.getId() <= 0)) {
+        if (!(id == null || id <= 0)) {
             // 判断是否存在
-            InterfaceInfo oldInterfaceInfo = interfaceInfoService.getById(id);
             if (oldInterfaceInfo == null) {
                 throw new BusinessException(ErrorCode.NOT_FOUND_ERROR);
             }
@@ -521,7 +528,7 @@ public class InterfaceInfoController {
     }
 
     private ServerDto getAvailableGateway() {
-        List<ServerDto> serverDtoList = (List<ServerDto>) redisTemplate.opsForValue().get(RedisConstant.SERVER_IP_LIST_KEY);
+        List<ServerDto> serverDtoList = (List<ServerDto>) redisTemplate.opsForValue().get(com.api.common.constant.RedisConstant.SERVER_IP_LIST_KEY);
         if(CollectionUtils.isEmpty(serverDtoList)){
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "网关服务器不可用");
         }
@@ -545,18 +552,37 @@ public class InterfaceInfoController {
      * @return
      */
     @GetMapping("/interface/names")
-    public BaseResponse<List<InterfaceInfoVO>> getInterfaceNames(HttpServletRequest request){
+    public BaseResponse<List<InterfaceInfoVO>> getInterfaceNames(
+            @RequestParam Integer type, HttpServletRequest request){
+        TrafficForecastController.AnalysisTypeEnum analysisEnum = TrafficForecastController.AnalysisTypeEnum.get(type);
+        if(analysisEnum==null){
+            throw new BusinessException(ErrorCode.PARAMS_ERROR,"未知 type="+type);
+        }
         User user = userService.getLoginUser(request);
-        LambdaQueryWrapper<InterfaceInfo> queryWrapper = new LambdaQueryWrapper<>();
-        queryWrapper.eq(InterfaceInfo::getUserId,user.getId());
-        queryWrapper.select(InterfaceInfo::getId,InterfaceInfo::getName);
-        List<InterfaceInfo> interfaceInfos = interfaceInfoService.list(queryWrapper);
+
+        List<InterfaceInfo> interfaceInfos = null;
+
+        if(TrafficForecastController.AnalysisTypeEnum.use.getType().equals(type)){
+            interfaceInfos = interfaceInfoService.getNames(user.getId());
+        }else{
+            LambdaQueryWrapper<InterfaceInfo> queryWrapper = new LambdaQueryWrapper<>();
+            boolean all = TrafficForecastController.AnalysisTypeEnum.all.getType().equals(type);
+            if(all&&!userService.isAdmin(request)){
+                throw new BusinessException(ErrorCode.NO_AUTH_ERROR);
+            }
+
+            //当前用户上传的接口 否则就是管理员查询所有数据
+            queryWrapper.eq(!all,InterfaceInfo::getUserId,user.getId());
+
+            queryWrapper.select(InterfaceInfo::getId,InterfaceInfo::getName);
+            interfaceInfos = interfaceInfoService.list(queryWrapper);
+        }
+
         if(interfaceInfos.isEmpty()){
             log.debug("当前用户上传接口为空");
             return ResultUtils.success(Collections.emptyList());
         }
         List<InterfaceInfoVO> result = interfaceInfos.stream().map(InterfaceInfoVO::getToVo).collect(Collectors.toList());
         return ResultUtils.success(result);
-
     }
 }

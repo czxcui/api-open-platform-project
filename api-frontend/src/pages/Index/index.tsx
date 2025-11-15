@@ -13,7 +13,7 @@ import PubSub from 'pubsub-js';
 import {throttle} from "lodash";
 import ScrollList from "@/pages/Index/components/ScrollList/ScrollList";
 import ToTopList from "@/pages/Index/components/ToTopList/ToTopList";
-import {listUsingGet} from "@/services/api-backend/recommendController";
+import ScrollDemo from "@/pages/BidirectionalAnimation/ScrollDemo";
 
 const cardStyle: React.CSSProperties = {
   width: 257,
@@ -88,6 +88,7 @@ const Index: React.FC = () => {
         sortOrder: "descend",
         searchText
       });
+
       setList(res.data?.records ?? []);
       setTotal(res.data?.total ?? 0);
     } catch (error) {
@@ -147,6 +148,7 @@ const Index: React.FC = () => {
     。它提供了一些常用的布局和功能，例如面包屑导航、页面标题、操作区域等，
     可以帮助我们快速搭建页面的基本结构。*/
     <PageContainer title={'在线接口开发平台'}>
+    {/*<ScrollDemo/>*/}
       {/*排行榜*/}
       <ToTopList/>
       <div style={{marginBottom: 24}}></div>
@@ -193,7 +195,7 @@ const Index: React.FC = () => {
               list.map((item) => (
                 // eslint-disable-next-line react/jsx-key
                 <div style={{marginLeft: 4}}>
-                  <Badge.Ribbon text="API">
+                  <Badge.Ribbon text={item?.free===0?"免费":"付费"} color={item?.free===0?"green":"purple"}>
                     <Col style={{paddingRight: 0}} key={item?.id} xs={{span: 24}} sm={{span: 12}} lg={{span: 6}}>
                       <Card onClick={() => goToInterfaceViewById?.(item.id)} hoverable style={cardStyle}>
                         <div style={{display: 'flex', alignItems: 'center'}}>

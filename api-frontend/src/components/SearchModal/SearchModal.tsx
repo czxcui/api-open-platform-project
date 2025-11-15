@@ -1,5 +1,5 @@
 import '@umijs/max';
-import {Input, Modal, Tag, InputRef} from 'antd';
+import {Input, InputRef, Modal} from 'antd';
 import React, {useCallback, useEffect, useRef} from 'react';
 import {DoubleRightOutlined} from "@ant-design/icons";
 import * as console from "console";

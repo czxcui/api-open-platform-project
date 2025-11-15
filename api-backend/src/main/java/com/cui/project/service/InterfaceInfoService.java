@@ -1,6 +1,7 @@
 package com.cui.project.service;
 
 import com.api.common.model.entity.InterfaceInfo;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.cui.project.model.dto.interfaceInfo.InterfaceInfoQueryRequest;
@@ -25,4 +26,10 @@ public interface InterfaceInfoService extends IService<InterfaceInfo> {
     List<InterfaceInfoRandVO> rand(Integer size);
 
     Page<InterfaceInfo> searchFromEs(InterfaceInfoQueryRequest interfaceInfoQueryRequest);
+
+    List<InterfaceInfo> getNames(Long userId);
+
+    boolean isInfo(Long userId,Long interfaceId);
+
+    List<Long> useInterfaceIds(Long userId);
 }

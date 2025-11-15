@@ -63,9 +63,16 @@ export async function getInterfaceInfoRandUsingGet(
 }
 
 /** getInterfaceNames GET /api/interfaceInfo/interface/names */
-export async function getInterfaceNamesUsingGet(options?: { [key: string]: any }) {
+export async function getInterfaceNamesUsingGet(
+  // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
+  params: API.getInterfaceNamesUsingGETParams,
+  options?: { [key: string]: any },
+) {
   return request<API.BaseResponseListInterfaceInfoVO>('/api/interfaceInfo/interface/names', {
     method: 'GET',
+    params: {
+      ...params,
+    },
     ...(options || {}),
   });
 }

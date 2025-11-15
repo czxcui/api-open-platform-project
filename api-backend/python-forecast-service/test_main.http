@@ -197,7 +197,7 @@ Content-Type: application/json
     {"timestamp": "2024-11-01 23:00:00", "request_count": 75}
   ],
   "forecast_hours": 24,
-  "model_type": "ensemble",
+  "model_type": "prophet",
   "confidence_level": 0.95
 }
 

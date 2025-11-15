@@ -23,6 +23,9 @@
     </sql>
     <select id="listTopInvokeInterface" resultType="com.api.common.model.entity.UserInterfaceInfo">
         select interfaceInfoId, sum(totalNum) as totalNum from user_interface_info
+                                                          <if test="userId!=null and userId>0">
+                                                              where interfaceInfoId in (select id from interface_info where userId=#{userId})
+                                                          </if>
                                                           group by interfaceInfoId
                                                           order by totalNum desc
                                                           limit #{limit};

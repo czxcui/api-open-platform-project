@@ -1,22 +1,7 @@
 import React, {useEffect, useMemo, useState} from "react";
 import {getTrafficForecastChartUsingPost} from "@/services/api-backend/trafficForecastController";
 import ReactECharts from "echarts-for-react";
-import {
-  Button,
-  Card,
-  Form,
-  InputNumber,
-  Select,
-  Space,
-  Switch,
-  DatePicker,
-  Radio,
-  Flex,
-  Col,
-  Row,
-  Collapse, message
-} from "antd";
-import {token} from "@ant-design/pro-provider/lib/useStyle/token";
+import {Button, Card, Col, DatePicker, Form, message, Row, Select, Space, Switch} from "antd";
 import moment from "moment";
 // 查询类型选项
 const queryTypeOptions = [
@@ -42,13 +27,15 @@ const modelTypeOptions = [
 
 export type Props = {
   infoVo: {id: number, name: string}[];
+  type?:number
 };
 export  const TrafficForecastChart:React.FC<Props>=(props)=>{
-  const {infoVo}=props
+  const {infoVo,type}=props
   const [interfaceNameList,setInterfaceNameList]=useState<{value: number, label: string}[]>([])
   const [data ,setData]=useState<API.TrafficForecastChartVO>()
   const [loading,setLoading]=useState<boolean>(false)
   const [formRef] = Form.useForm();
+  const [currentId,setCurrentId]=useState<number>()
   const formInitValues={
     queryType: 'all',
     timeGranularity: 'day',
@@ -72,15 +59,17 @@ export  const TrafficForecastChart:React.FC<Props>=(props)=>{
     }
   }, [infoVo]);
 
-    const loadData=async (body:API.TrafficForecastQueryRequest)=>{
+    const loadData=async (values:API.TrafficForecastQueryRequest)=>{
       setLoading(true)
     try {
-      const {data}=await  getTrafficForecastChartUsingPost({
-        ...body
-      })
+        const body={...values}
+      const params={type}
+
+      const {data}=await  getTrafficForecastChartUsingPost(params,body)
       if(data){
         setTimeout(()=> setData(data),2300)
       }
+      setCurrentId(body.interfaceId)
     }catch (error){
       message.error('流量预测查询失败,',error)
     }finally {
@@ -93,7 +82,7 @@ export  const TrafficForecastChart:React.FC<Props>=(props)=>{
       message.warning("流量预测必须填写接口id")
       return
     }
-    console.log(values)
+
     var startTime=null
     var endTime=null
 
@@ -105,10 +94,26 @@ export  const TrafficForecastChart:React.FC<Props>=(props)=>{
     await loadData({
       ...values,
       startTime,
-      endTime
+      endTime,
+      queryType:"all"
     })
 
   }
+
+  const doReset=async ()=>{
+      const  timeRange=[
+            moment().subtract(7, 'days'),
+          moment().add(1,"day")
+      ]
+      const params={
+        ...formInitValues,
+        interfaceId:currentId,
+        timeRange
+      }
+      await loadData(params)
+      formRef.setFieldsValue({interfaceId:currentId,timeRange})
+  }
+
   // 使用 useMemo 动态生成 ECharts 配置
   const option = useMemo(() => {
     if (!data) {
@@ -214,6 +219,7 @@ export  const TrafficForecastChart:React.FC<Props>=(props)=>{
         form={formRef}
         layout="inline"
         onFinish={doSubmit}
+        onReset={doReset}
         initialValues={formInitValues}
       >
         <Row gutter={[16, 16]}>
@@ -221,10 +227,15 @@ export  const TrafficForecastChart:React.FC<Props>=(props)=>{
             <Form.Item
               label="接口"
               name="interfaceId"
+              rules={[
+                {
+                  required: true,
+                  message: "接口不能为空"
+                }]}
             >
               <Select
 
-                placeholder={"请选择接口（不选择则返回所有接口）"}
+                placeholder={"请选择接口"}
                 allowClear
                 style={{ width: 220 }}
                 options={interfaceNameList}></Select>

@@ -80,6 +80,10 @@ public class InterfaceInfoVO extends InterfaceInfo {
      * 调用次数
      */
     private Integer totalNum;
+    /**
+     * 是否免费（0-免费，1-付费）
+     */
+    private Integer free;
 
     /**
      * 是否收藏

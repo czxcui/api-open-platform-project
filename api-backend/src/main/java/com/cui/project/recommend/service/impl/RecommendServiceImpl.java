@@ -306,7 +306,7 @@ public class RecommendServiceImpl implements RecommendService {
      * 4）计算“近7天 调用+收藏 的 EMA 热度”，作为热度兜底
      */
     @Override
-    @Async
+    @Async("recommendExecutor") // 使用专用的推荐计算线程池（CPU密集型）
     @Scheduled(fixedDelay = 5 * 60 * 1000L, initialDelay = 20_000L) //每5分钟自动重建；启动后延迟20秒首次执行
     public void rebuildModels() {
         StopWatch stopWatch=new StopWatch();

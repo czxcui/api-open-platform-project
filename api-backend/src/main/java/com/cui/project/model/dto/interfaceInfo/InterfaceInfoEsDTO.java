@@ -69,6 +69,11 @@ public class InterfaceInfoEsDTO implements Serializable {
     private Long userId;
 
     /**
+     * 是否免费（0-免费，1-付费）
+     */
+    private Integer free;
+
+    /**
      * 创建时间
      */
     @Field(index = false, store = true, type = FieldType.Date, format = {}, pattern = DATE_TIME_PATTERN)

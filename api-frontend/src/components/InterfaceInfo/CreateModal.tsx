@@ -1,17 +1,15 @@
 import {
-  ProColumns, ProTable, ModalForm,
+  ModalForm,
+  ProColumns,
   ProForm,
-  ProFormDateRangePicker,
+  ProFormInstance,
   ProFormSelect,
   ProFormText,
-  ProFormTextArea, ProFormInstance
+  ProFormTextArea
 } from '@ant-design/pro-components';
 import '@umijs/max';
-import {Modal, Button, Form, message} from 'antd';
+import {Button, Form, message} from 'antd';
 import React from 'react';
-import {PlusOutlined} from '@ant-design/icons';
-import {createStyles} from "antd-style";
-import styles from './index.less';
 import {invokeInterfaceInfoUsingPost} from "@/services/api-backend/interfaceInfoController";
 
 export type Props = {
@@ -251,6 +249,26 @@ const CreateModal: React.FC<Props> = (props) => {
           <ProFormSelect
             request={async () => [
               {
+                value: '0',
+                label: '免费',
+              },
+              {
+                value: '1',
+                label: '付费',
+              },
+            ]}
+            initialValue={"0"}
+            width="xs"
+            name="free"
+            label="是否付费"
+            style={{ marginRight: '30px'}}
+            rules={[
+              {required: true, message: '是否付费必填项'},
+            ]}
+          />
+          <ProFormSelect
+            request={async () => [
+              {
                 value: 'POST',
                 label: 'POST',
               },
@@ -259,14 +277,18 @@ const CreateModal: React.FC<Props> = (props) => {
                 label: 'GET',
               },
             ]}
-            style={{flex: 1, marginRight: '30px'}}
+
             width="xs"
             name="method"
+            style={{flex: 1, marginRight: '30px'}}
             label="请求方法"
             rules={[
               {required: true, message: '请求方法必填项'},
             ]}
           />
+
+
+
           <Button
             style={{marginTop: '7px'}}
             htmlType="button"
@@ -292,6 +314,7 @@ const CreateModal: React.FC<Props> = (props) => {
             测试接口
           </Button>
         </div>
+
       </ProForm.Group>
     </ModalForm>
 

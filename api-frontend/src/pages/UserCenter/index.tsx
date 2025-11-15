@@ -2,7 +2,22 @@ import {PageContainer} from '@ant-design/pro-components';
 
 import React, {useEffect, useState, useRef} from 'react';
 
-import {Descriptions, Avatar, Card, message, Divider, Button, Space, Form, Input, Upload, Alert, Row, Col} from "antd"
+import {
+  Descriptions,
+  Avatar,
+  Card,
+  message,
+  Divider,
+  Button,
+  Space,
+  Form,
+  Input,
+  Upload,
+  Alert,
+  Row,
+  Col,
+  UploadProps, UploadFile
+} from "antd"
 import {
   getLoginUserUsingGet,
   refreshAccessKeyUsingPost,
@@ -11,6 +26,8 @@ import {
 import styles from './index.less';
 import {RedoOutlined, CopyTwoTone, PlusOutlined} from '@ant-design/icons';
 import CopyText from "@/components/CopyText/CopyText";
+import useUUID from "rc-menu/es/hooks/useUUID";
+import moment from "moment";
 
 const {Meta} = Card;
 /**
@@ -21,21 +38,27 @@ const UserCenter: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<API.UserVO>()
   const [formRef] = Form.useForm();
+  const [fileList, setFileList] = useState<UploadFile[]>([]);
+  const [previewImage, setPreviewImage] = useState('');
+  // ✅ Upload 组件配置（受控模式）
+  const uploadProps: UploadProps = {
+    maxCount: 1,
+    name: 'userAvatar',
+    action: '/upload.do',
+    listType: 'picture-card',
+    fileList, // ✅ 受控属性，控制显示的文件列表
+    onChange(info) {
+      setFileList(info.fileList); // ✅ 更新 fileList 状态
+    },
+
+  };
+
   const loadData = async () => {
     setLoading(true)
     const res = await getLoginUserUsingGet()
     try {
       if (res?.data) {
-        console.log(res.data)
         setData(res.data)
-        if (formRef) {
-          formRef.setFieldsValue({
-            userName: res?.data.userName,
-            email:res?.data.email,
-            userAvatar: [data?.userAvatar],
-            // fileList: [data?.userAvatar]
-          })
-        }
       }
     } catch (e) {
       message.error('删除失败.' + e.message);
@@ -70,7 +93,6 @@ const UserCenter: React.FC = () => {
       id: data?.id,
       ...values
     })
-    console.log(res)
     try {
       if (res?.data) {
         loadData()
@@ -85,6 +107,29 @@ const UserCenter: React.FC = () => {
   useEffect(() => {
     loadData();
   }, []);
+
+  useEffect(() => {
+    if(data&&formRef){
+      // ✅ 回显普通字段
+      formRef.setFieldsValue({
+        userName: data.userName,
+        email: data.email, // ✅ Input 已正确绑定 name="email"
+      });
+
+      // ✅ 回显头像：构造 UploadFile 格式
+      if (data.userAvatar) {
+        setFileList([
+          {
+            uid: moment().toJSON(), // 唯一ID，可以是后端返回的文件ID
+            name: 'avatar', // 文件名，可自定义
+            status: 'done', // 必须为 'done' 才会显示图片
+            url: data.userAvatar, // 👈 必须有：图片的访问链接，用于显示预览
+          },
+        ]);
+      }
+    }
+
+  }, [data]);
   return (
     <PageContainer title={'个人中心'} loading={loading}>
       <Space direction="vertical" size="middle" style={{display: 'flex'}}>
@@ -102,7 +147,7 @@ const UserCenter: React.FC = () => {
             <Form.Item
               name="userName"
               label="昵称"
-              required={false}
+              required={true}
               rules={[
                 {
                   required: true,
@@ -114,21 +159,26 @@ const UserCenter: React.FC = () => {
             <Form.Item
               name="email"
               label="邮箱"
-              required={false}
               rules={[
                 {
                   type: 'email',
                   message: '请输入正确的邮箱格式！',
                 },
-                {whitespace: true}]}>
+                {whitespace: true}]}
+              extra={
+                <Alert
+                  message="填写邮件信息，会开启告警功能对接口使用异常进行邮件告警！"
+                  type="warning"
+                  showIcon
+                  style={{marginTop: 4}}
+                />}
+            >
+              <Input allowClear={true} style={{marginBottom: 12}}/>
 
-              <Row gutter={[16, 16]} justify="space-between">
-                <Col span={24}><Input allowClear={true}/></Col>
-                <Col span={24}><Alert message="填写邮件信息，会开启告警功能对接口使用异常进行邮件告警！" type="warning" showIcon  /></Col>
-              </Row>
             </Form.Item>
+
             <Form.Item label="头像" valuePropName="fileList">
-              <Upload maxCount={1} name="userAvatar" action="/upload.do" listType="picture-card">
+              <Upload {...uploadProps}>
                 <button style={{border: 0, background: 'none'}} type="button">
                   <PlusOutlined/>
                 </button>

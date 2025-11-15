@@ -3,6 +3,7 @@ package com.cui.project.mapper;
 import com.cui.project.model.entity.InterfaceTrafficMetrics;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ import java.util.List;
 */
 public interface InterfaceTrafficMetricsMapper extends BaseMapper<InterfaceTrafficMetrics> {
 
-    List<Long> selectActiveInterfaceIds();
+    List<Long> selectActiveInterfaceIds(LocalDateTime startTime, LocalDateTime endTime);
 }
 
 

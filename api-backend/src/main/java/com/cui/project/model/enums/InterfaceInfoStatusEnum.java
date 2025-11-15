@@ -12,7 +12,10 @@ import java.util.stream.Collectors;
 public enum InterfaceInfoStatusEnum {
 
     OFFLINE("关闭", 0),
-    ONLINE("上线", 1);
+    ONLINE("上线", 1),
+
+    FREE("免费", 0),
+    PAY("付费", 1);
 
     private final String text;
 

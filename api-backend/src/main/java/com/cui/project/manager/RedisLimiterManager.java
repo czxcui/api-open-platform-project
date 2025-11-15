@@ -3,13 +3,11 @@ package com.cui.project.manager;
 
 import com.api.common.common.ErrorCode;
 import com.cui.project.exception.BusinessException;
-import org.redisson.api.RRateLimiter;
-import org.redisson.api.RateIntervalUnit;
-import org.redisson.api.RateType;
-import org.redisson.api.RedissonClient;
+import org.redisson.api.*;
 import org.springframework.stereotype.Service;
 
 import javax.annotation.Resource;
+import java.time.format.DateTimeFormatter;
 
 /**
  * 专门提供 RedisLimiter 限流基础服务的（提供了通用的能力）
@@ -40,8 +38,10 @@ public class RedisLimiterManager {
         // 每当一个操作来了后，请求一个令牌
         //todo 这边可以扩展，普通用户每秒可以获取2次，会员可以5次
         boolean canOp = rateLimiter.tryAcquire(token);
+        long expireTime = rateLimiter.getExpireTime();
         if(!canOp){
-            throw  new BusinessException(ErrorCode.TOO_MANY_REQUEST);
+            RateLimiterConfig config = rateLimiter.getConfig();
+            throw  new BusinessException(ErrorCode.TOO_MANY_REQUEST,(expireTime / 3600)+"个小时后再次尝试请求");
         }
     }
 }

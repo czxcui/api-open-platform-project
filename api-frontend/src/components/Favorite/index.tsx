@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {CopyTwoTone, HeartFilled, HeartOutlined} from "@ant-design/icons";
+import {HeartFilled, HeartOutlined} from "@ant-design/icons";
 import "./index.less"
 
 type Props = {

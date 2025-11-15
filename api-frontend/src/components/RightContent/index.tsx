@@ -1,4 +1,4 @@
-import {SearchOutlined, MailOutlined} from '@ant-design/icons';
+import {MailOutlined, SearchOutlined} from '@ant-design/icons';
 import '@umijs/max';
 import {Button} from "antd";
 import SearchModal from "@/components/SearchModal/SearchModal";

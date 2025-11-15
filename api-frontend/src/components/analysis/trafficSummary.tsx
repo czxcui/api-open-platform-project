@@ -1,14 +1,15 @@
-import React, {useEffect, useMemo, useRef, useState} from "react";
-import {getRealtimeTrafficUsingGet, getTrafficSummaryUsingGet} from "@/services/api-backend/trafficForecastController";
+import React, {useEffect, useState} from "react";
+import {getTrafficSummaryUsingGet} from "@/services/api-backend/trafficForecastController";
 import ReactECharts from "echarts-for-react";
-import {Button, Card, Col, Collapse, Form, InputNumber, message, Row, Select, Space, Statistic} from "antd";
-import {token} from "@ant-design/pro-provider/lib/useStyle/token";
+import {Button, Card, Col, Form, InputNumber, message, Row, Select, Space, Statistic} from "antd";
 import {ArrowDownOutlined, ArrowUpOutlined, ClockCircleOutlined} from "@ant-design/icons";
+
 export type Props = {
   infoVo: {id: number, name: string}[];
+  type?:number
 };
 export  const TrafficSummary:React.FC<Props>=(props)=>{
-  const {infoVo}=props
+  const {infoVo,type}=props
   const [interfaceNameList,setInterfaceNameList]=useState<{value: number, label: string}[]>([])
   const [data ,setData]=useState<API.TrafficSummary>()
   const [loading,setLoading]=useState<boolean>(false)
@@ -33,7 +34,8 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
     try {
         const {data:response}=await  getTrafficSummaryUsingGet({
           interfaceId:id,
-          days:dayCount
+          days:dayCount,
+          type
         })
       if(response){
         setTimeout(()=>{
@@ -296,11 +298,11 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
             <Card>
               <Statistic
                 title="历史平均流量"
-                value={data.avgHistorical}
+                value={data.avgHistorical|| "暂无数据"}
                 precision={2}
                 valueStyle={{ color: "#5470c6", fontSize: 28 }}
                 prefix={<span style={{ fontSize: 16 }}>📊</span>}
-                suffix="次"
+                suffix={data.avgForecast?"次":""}
               />
             </Card>
           </Col>
@@ -308,11 +310,11 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
             <Card>
               <Statistic
                 title="预测平均流量"
-                value={data.avgForecast}
+                value={data.avgForecast|| "暂无数据"}
                 precision={2}
                 valueStyle={{ color: "#91cc75", fontSize: 28 }}
                 prefix={<span style={{ fontSize: 16 }}>🔮</span>}
-                suffix="次"
+                suffix={data.avgForecast?"次":""}
               />
             </Card>
           </Col>
@@ -320,7 +322,7 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
             <Card>
               <Statistic
                 title="流量增长率"
-                value={data.growthRate}
+                value={data.growthRate|| "暂无数据"}
                 precision={2}
                 valueStyle={{
                   color: (data.growthRate || 0) >= 0 ? "#3f8600" : "#cf1322",
@@ -333,7 +335,7 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
                     <ArrowDownOutlined />
                   )
                 }
-                suffix="%"
+                suffix={data.growthRate?"%":""}
               />
             </Card>
           </Col>
@@ -354,10 +356,10 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
             <Card>
               <Statistic
                 title="历史峰值流量"
-                value={data.maxHistorical}
+                value={data.maxHistorical||"暂无数据"}
                 valueStyle={{ color: "#5470c6", fontSize: 24 }}
                 prefix={<span style={{ fontSize: 14 }}>📈</span>}
-                suffix="次"
+                suffix={data.maxHistorical?"次":""}
               />
             </Card>
           </Col>
@@ -365,10 +367,10 @@ export  const TrafficSummary:React.FC<Props>=(props)=>{
             <Card>
               <Statistic
                 title="预测峰值流量"
-                value={data.maxForecast}
+                value={data.maxForecast||"暂无数据"}
                 valueStyle={{ color: "#91cc75", fontSize: 24 }}
                 prefix={<span style={{ fontSize: 14 }}>🚀</span>}
-                suffix="次"
+                suffix={data.maxForecast?"次":""}
               />
             </Card>
           </Col>

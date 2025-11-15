@@ -1,4 +1,4 @@
-package com.cui.project.service.impl.data;
+package com.cui.project.service.data;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;

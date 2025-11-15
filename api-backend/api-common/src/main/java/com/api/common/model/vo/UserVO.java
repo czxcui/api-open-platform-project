@@ -43,6 +43,12 @@ public class UserVO implements Serializable {
     private Integer gender;
 
     /**
+     * 性别
+     */
+    private Integer free;
+
+
+    /**
      * 用户角色: user, admin
      */
     private String userRole;

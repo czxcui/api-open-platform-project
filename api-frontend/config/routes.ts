@@ -7,7 +7,6 @@ export default [
     layout: false,
     routes: [{name: '登录', path: '/user/login', component: './User/Login'}],
   },
-  // { path: '/welcome', name: '欢迎', icon: 'smile', component: './Index' },
 
   {path: '/user_center', name: '个人中心', icon: 'smile', component: './UserCenter', hideInMenu: true},
 
@@ -20,7 +19,13 @@ export default [
       {
         name: '接口分析',
         icon: 'analysis',
-        path: '/upload/interface_analysis',
+        path: '/upload/interface_analysis/upload',
+        component: './UploadInterface/InterfaceInfoAnalysis'
+      },
+      {
+        name: '接口使用分析',
+        icon: 'analysis',
+        path: '/upload/interface_analysis/use',
         component: './UploadInterface/InterfaceInfoAnalysis'
       },
     ],
@@ -31,16 +36,20 @@ export default [
     icon: 'crown',
     access: 'canAdmin',
     routes: [
+      {
+        name: '用户管理',
+        icon: 'user',
+        path: '/admin/user',
+        component: './Admin/UserAdmin'
+      },
       {name: '接口管理', icon: 'table', path: '/admin/interface_info', component: './Admin/InterfaceInfo'},
       {
-        name: '接口分析',
+        name: '接口总分析',
         icon: 'analysis',
-        path: '/admin/interface_analysis',
-        component: './Admin/InterfaceInfoAnalysis'
+        path: '/admin/interface_analysis/all',
+        component: './UploadInterface/InterfaceInfoAnalysis'
       },
     ],
   },
-  //
-  // { path: '/', redirect: '/welcome' },
   // { path: '*', layout: false, component: './404' },
 ];
